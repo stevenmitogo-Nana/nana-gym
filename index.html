@@ -867,7 +867,7 @@ function buildDay(def,ph,place){const lv=st.level,usedIds=new Set(),bwOnly=def.s
  let main=tMain();const TT=def.tmin||0;const MAXMAIN=TT?Math.max(5,TT-9-5)*60:(50-5-4-6)*60,MINMAIN=TT?Math.max(4,TT-9-12)*60:(45-5-4-14)*60;let guard=0;
  while(main>MAXMAIN&&guard++<40){const r=slots.filter(s=>s.rest>45);if(r.length){r.forEach(s=>s.rest=Math.max(45,s.rest-15))}else{const big=slots.slice().sort((a,b)=>b.sets-a.sets)[0];if(big.sets<=2)break;big.sets--}main=tMain()}
  guard=0;while(main<MINMAIN&&guard++<10){const sm=slots.filter(s=>s.sets<5).sort((a,b)=>a.sets-b.sets)[0];if(!sm)break;sm.sets++;main=tMain()}
- const finMin=TT?Math.max(3,Math.min(12,Math.round(TT-9-main/60))):Math.max((st.ptype==='fat'?8:5),Math.min(14,Math.round(47-9-main/60)));
+ const finMin=TT?Math.max(3,Math.min(12,Math.floor(TT-10-main/60))):Math.max((st.ptype==='fat'?8:5),Math.min(14,Math.round(47-9-main/60)));
  const fin=Object.assign({},(ALTWK()&&def.fin2)?def.fin2:def.fin,{min:finMin});
  if(fin.type==='int')fin.rounds=Math.max(3,Math.floor(finMin*60/(fin.work+fin.rest)));
  const est=Math.round(9+main/60+finMin);
