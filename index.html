@@ -710,15 +710,18 @@ gym:{name:'Gym plan',sub:'Weights & machines – switch to Home any day',place:t
  A:{name:'Lower body & core',w:'lower',slots:[S('bsquat','gsquat',[3,4,4],['10-12','8-10','6-8'],120,{inc:5}),S('rdl','dbrdl',[3,3,4],['10-12','8-10','6-8'],90,{inc:5}),
   S('lunge','lunge',[3,3,3],['8-10','10-12','10-12'],0,{ss:'A',inc:2,note:'each leg',spot:'Same spot: open floor with a mat – lunge with the dumbbells, put them down, plank on the mat'}),S('plank','plank',[3,3,3],['30s','40s','50s'],60,{ss:'A',bw:1}),
   S('hipthrust','glutebr',[3,3,3],['12-15','10-12','8-10'],0,{ss:'B',inc:5,spot:'Same spot: bench + floor mat'}),S('deadbug','deadbug',[3,3,3],['8','10','12'],60,{ss:'B',bw:1,note:'each side'})],
-  fin:F('Fat-burn EMOM','emom','Odd minutes: 12 kettlebell swings. Even minutes: 8 burpees. Rest for what is left of each minute.','Odd minutes: 12 dumbbell swings. Even minutes: 8 burpees.',{mv:['kbswing','burpee'],mvh:['dbswing','burpee']})},
+  fin:F('Fat-burn EMOM','emom','Odd minutes: 12 kettlebell swings. Even minutes: 8 burpees. Rest for what is left of each minute.','Odd minutes: 12 dumbbell swings. Even minutes: 8 burpees.',{mv:['kbswing','burpee'],mvh:['dbswing','burpee']}),
+  fin2:F('Bike sprints','int','Bike or rower: 20 s all-out sprint, 40 s easy.','High knees 20 s fast, march on the spot 40 s.',{work:20,rest:40,mv:['bike','row'],mvh:['mtc']})},
  B:{name:'Upper body & push-up power',w:'upper',slots:[S('bench','dbfloor',[3,4,4],['10-12','8-10','6-8'],120,{inc:2.5}),S('pullup','invrow',[4,4,4],['5-8','6-10','6-10'],120,{bw:1}),
   S('ohp','ohp',[3,3,3],['10-12','8-10','8-10'],0,{ss:'C',inc:2,spot:'Same spot: one bench and one pair of dumbbells'}),S('dbrow','dbrow',[3,3,3],['10-12','10-12','8-10'],75,{ss:'C',inc:2.5,note:'each arm'}),
   S('facepull','bandpa',[3,3,3],['15','15','15'],0,{ss:'D',inc:2.5,spot:'Same spot: one cable station with the rope – face pulls high, then move the pulley up for pushdowns'}),S('tricep','benchdip',[3,3,3],['10-12','12-15','12-15'],60,{ss:'D',inc:2.5})],
-  fin:F('Military test practice','int','Rounds of: 40 s max push-ups · 20 s rest · 40 s max sit-ups · 20 s rest. Count your reps and beat them next time.',null,{mv:['pushup','situp']})},
- C:{name:'Full body & engine',w:'full',slots:[S('trapdl','dbdl',[3,3,4],['8','6','5'],150,{inc:5}),S('pushpress','dbpushpress',[3,3,3],['8-10','6-8','5-6'],120,{inc:2.5}),
-  S('farmer','farmer',[3,3,3],['40m','40m','50m'],0,{ss:'E',inc:2.5,spot:'Same spot: carry the dumbbells up and back, put them down next to your mat'}),S('lyingleg','lyingleg',[3,3,3],['10-12','12-15','15'],60,{ss:'E',bw:1}),
-  S('legpress','stepup',[3,3,3],['10-12','10-12','8-10'],75,{inc:5})],
-  fin:F('Engine intervals','int','Hard 40 s on the rower or bike, 20 s easy. Hard = 8/10 effort.','Run fast or high knees 40 s, walk 20 s.',{mv:['row','bike'],mvh:['run','mtc']})}}},
+  fin:F('Military test practice','int','Rounds of: 40 s max push-ups · 20 s rest · 40 s max sit-ups · 20 s rest. Count your reps and beat them next time.',null,{mv:['pushup','situp']}),
+  fin2:F('Cardio mix','int','Rounds: 40 s rower · 20 s rest · 40 s mountain climbers · 20 s rest.','Rounds: 40 s jumping jacks · 20 s rest · 40 s mountain climbers · 20 s rest.',{mv:['row','mtc'],mvh:['jj','mtc']})},
+ C:{name:'Cardio & conditioning',w:'full',slots:[S('row','run',[3,4,4],['500m','500m','500m'],90,{bw:1,note:'steady-hard pace – write your time and beat it next week'}),S('bike','mtc',[3,3,3],['60s','60s','60s'],60,{bw:1,note:'hard effort, 8/10'}),
+  S('kbswing','dbswing',[3,3,4],['15','15','20'],0,{ss:'E',inc:4,spot:'Same spot: kettlebell or dumbbell and some floor space'}),S('burpee','burpee',[3,3,3],['8','10','12'],60,{ss:'E',bw:1}),
+  S('trapdl','dbdl',[2,3,3],['8','6','5'],120,{inc:5,note:'one strength lift to keep your power'})],
+  fin:F('Engine intervals','int','Hard 40 s on the rower or bike, 20 s easy. Hard = 8/10 effort.','Run fast or high knees 40 s, walk 20 s.',{mv:['row','bike'],mvh:['run','mtc']}),
+  fin2:F('Steady cardio','amrap','Steady pace you can still talk at – rower, bike, cross-trainer or incline walk. Great for your heart and fat loss.','Brisk walk or easy jog outside at a pace you can talk at.',{mv:['row','bike','walk'],mvh:['walk','run']})}}},
 cal:{name:'Calisthenics',sub:'Bodyweight only – home, park or gym',days:{
  A:{name:'Push & core',w:'upper',slots:[S('pushup',0,[3,4,4],['8-12','10-15','12-20'],75,{bw:1}),S('pikepu',0,[3,3,4],['6-8','8-10','8-12'],75,{bw:1}),
   S('benchdip',0,[3,3,3],['8-12','10-15','12-15'],0,{ss:'A',bw:1,spot:'Same spot: one chair or bench'}),S('hollow',0,[3,3,3],['20s','30s','40s'],60,{ss:'A',bw:1}),
@@ -823,6 +826,10 @@ const idOf=(slot,place)=>place==='home'?slot.h:slot.g;
 function lastOf(id){const L=st.log[id];return L&&L.length?L[L.length-1]:null}
 function workSecs(r,note){const t=String(r).match(/^(\d+)s$/);if(t)return+t[1]*(note&&/each/.test(note)?2:1);if(/m$/.test(r))return 50;const rg=parseRange(r);let s=rg?Math.min(70,rg.hi*3+10):45;if(note&&/each leg|each side/.test(note))s=Math.min(90,s*1.7);return s}
 /* Build today's session and fit it into 45–50 min */
+/* Variation: every other week some exercises swap for a similar move (each keeps its own weight history) */
+const ALTWK=()=>week()%2===0;
+const VARG={bsquat:'legpress',rdl:'dbrdl',lunge:'revlunge',hipthrust:'glutebr',deadbug:'hollow',bench:'chestpress',dbrow:'cablerow',facepull:'bandpa',trapdl:'dbdl',pushpress:'dbpushpress',lyingleg:'hkr',bwlunge:'revlunge',hollow:'deadbug',flutter:'lyingleg',revcrunch:'hkr'};
+const VARH={gsquat:'dbsquat',lunge:'revlunge',glutebr:'bridge',deadbug:'hollow',bwlunge:'revlunge',hollow:'deadbug',flutter:'lyingleg',revcrunch:'hkr'};
 function buildDay(def,ph,place){const lv=st.level;
  const slots=def.slots.map(s=>{let sets=s.s[ph]+(lv==='beg'?-1:lv==='adv'?1:0);sets=Math.max(2,Math.min(5,sets));
   let rest=s.rest;if(rest>0){if(st.restPref)rest=st.restPref;else rest=Math.max(30,rest+(lv==='beg'?30:lv==='adv'?-15:0))}
@@ -832,16 +839,17 @@ function buildDay(def,ph,place){const lv=st.level;
   else if(num&&!s.bw&&pt==='strength'&&main){reps=ph===0?'6':ph===1?'5':'4-5';if(rest>0)rest=180;sets=Math.min(5,sets+1)}
   else if(pt==='fat'&&rest>0)rest=Math.max(30,rest-15);
   if(isDeload())sets=Math.max(2,sets-1);
-  return Object.assign({},s,{id:idOf(s,place),sets,reps,rest})});
+  let id=idOf(s,place);if(ALTWK()){const v=(place==='home'?VARH:VARG)[id];if(v&&EX[v])id=v}
+  return Object.assign({},s,{id,sets,reps,rest})});
  const tMain=()=>slots.reduce((a,s)=>a+45+s.sets*(workSecs(s.reps,s.note)+(s.ss&&!s.rest?15:s.rest)),0);
  let main=tMain();const MAXMAIN=(50-5-4-6)*60,MINMAIN=(45-5-4-14)*60;let guard=0;
  while(main>MAXMAIN&&guard++<40){const r=slots.filter(s=>s.rest>45);if(r.length){r.forEach(s=>s.rest=Math.max(45,s.rest-15))}else{const big=slots.slice().sort((a,b)=>b.sets-a.sets)[0];if(big.sets<=2)break;big.sets--}main=tMain()}
  guard=0;while(main<MINMAIN&&guard++<10){const sm=slots.filter(s=>s.sets<5).sort((a,b)=>a.sets-b.sets)[0];if(!sm)break;sm.sets++;main=tMain()}
  const finMin=Math.max((st.ptype==='fat'?8:5),Math.min(14,Math.round(47-9-main/60)));
- const fin=Object.assign({},def.fin,{min:finMin});
+ const fin=Object.assign({},(ALTWK()&&def.fin2)?def.fin2:def.fin,{min:finMin});
  if(fin.type==='int')fin.rounds=Math.max(3,Math.floor(finMin*60/(fin.work+fin.rest)));
  const est=Math.round(9+main/60+finMin);
- return{name:def.name,w:def.w,slots,fin,est,main:Math.round(main/60)}}
+ return{name:def.name,w:def.w,slots,fin,est,main:Math.round(main/60),alt:ALTWK()&&slots.some((x,i)=>x.id!==idOf(def.slots[i],place))}}
 function curPlan(c){if(c.day==='T')return null;if(c.day==='R'&&c.custom)return buildDay(c.custom,c.ph,c.place);const P=PROG[c.prog]||PROG.gym;return buildDay(P.days[c.day],c.ph,c.place)}
 function finLabel(f){return f.type==='int'?f.rounds+' rounds of '+f.work+' s work / '+f.rest+' s rest':f.min+' min'}
 function finTimer(f){return f.type==='emom'?{type:'emom',min:f.min}:f.type==='int'?{type:'int',work:f.work,rest:f.rest,rounds:f.rounds}:{type:'amrap',min:f.min}}
@@ -932,7 +940,7 @@ function rToday(){const c=ensureCur(),w=week(),p=c.ph,key=c.day,pl=curPlan(c),P=
  const doneTot=Object.values(c.sets).reduce((a,s)=>a+s.filter(x=>x&&x.ok).length,0);
  const totSets=pl?pl.slots.reduce((a,s)=>a+s.sets,0):0,pct=totSets?Math.min(1,doneTot/totSets):0;
  const title=key==='T'?'Fitness test day':pl.name,est=key==='T'?47:pl.est;
- let h=`<section class="card"><div class="hero">${ring(pct,'Sets done today')}<div><p class="sub">${key==='R'?'Random workout':esc(P.name)+' · Session '+(key==='T'?'C':key)} · Week ${Math.min(w,12)} · ${PHASES[p]}</p><h2>${esc(title)}</h2><p class="sub"><span class="time">≈ ${est} min</span> ${key==='T'?'test your goals':doneTot+' of '+totSets+' sets'} · ${esc(LEVELS[st.level][0])}</p></div></div>
+ let h=`<section class="card"><div class="hero">${ring(pct,'Sets done today')}<div><p class="sub">${key==='R'?'Random workout':esc(P.name)+' · Session '+(key==='T'?'C':key)} · Week ${Math.min(w,12)} · ${PHASES[p]}</p><h2>${esc(title)}</h2>${pl&&pl.alt?'<p class="sub" style="margin:2px 0 0">🔄 Variation week – some moves are swapped for similar ones to keep it fresh</p>':''}${key==='C'&&(st.prog||'gym')==='gym'?'<p class="sub" style="margin:2px 0 0">❤️ Cardio-focused day</p>':''}<p class="sub"><span class="time">≈ ${est} min</span> ${key==='T'?'test your goals':doneTot+' of '+totSets+' sets'} · ${esc(LEVELS[st.level][0])}</p></div></div>
  <div class="seg" role="group" aria-label="Programme" style="margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">${Object.entries(PROG).map(([k,v])=>`<button type="button" data-act="prog" data-v="${k}" class="${st.prog===k&&key!=='R'?'on':''}">${k==='cal'?'Calisth.':esc(v.name.replace(' plan',''))}</button>`).join('')}</div>
  <div class="row sp" style="margin-top:10px">${P.place||key==='R'?`<div class="seg" role="group" aria-label="Where are you training"><button type="button" data-act="place" data-v="gym" class="${st.place==='gym'?'on':''}">Gym</button><button type="button" data-act="place" data-v="home" class="${st.place==='home'?'on':''}">Home</button></div>`:'<span></span>'}
  <div class="seg" role="group" aria-label="Choose session">${['A','B','C'].map(k=>`<button type="button" data-act="day" data-v="${k}" class="${(key===k||(key==='T'&&k==='C'))?'on':''}">${k}</button>`).join('')}</div></div>
