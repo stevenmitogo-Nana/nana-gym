@@ -31,6 +31,13 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .backc summary{cursor:pointer;list-style:none}.backc summary::-webkit-details-marker{display:none}.backc[open] summary{margin-bottom:8px}.plhow{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.plhow summary{cursor:pointer;font-weight:600}.plhow ol{padding-left:18px;margin:8px 0}.plhow li{margin-bottom:6px}.t tr.wk td{font-weight:700;border-top:2px solid var(--line)}
+
+.nav button{font-size:13px!important}
+.backb{border:0;background:none;color:var(--ink);font:700 34px/1 system-ui;min-width:40px;min-height:44px;padding:0 4px 4px 0;cursor:pointer}.backb[hidden]{display:none}
+.hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hubg.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hubt{border:1px solid var(--line);background:var(--card2,var(--card));color:var(--ink);border-radius:14px;min-height:86px;padding:10px 6px;font:700 17px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.hubt span{font-size:28px;line-height:1}.hubg.sm .hubt{min-height:60px;font-size:14.5px;gap:4px}.hubg.sm .hubt span{font-size:22px}.hubt:active{transform:scale(.97)}
+.qk{padding:10px!important}
 </style>
 </head>
 <body>
@@ -44,7 +51,7 @@ button{cursor:pointer}
 .hd .wk b{display:block;color:var(--ink);font:700 17px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 main{max-width:820px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(150px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav div{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.nav div{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .nav button{border:0;background:none;min-height:58px;font:600 12.5px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0}
 @media(max-width:420px){.nav button{font-size:11px;letter-spacing:-.01em}}
 @media(max-width:340px){.nav button{font-size:10px}}
@@ -53,7 +60,7 @@ main{max-width:820px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 </style>
 <header class="top">
   <div class="plates" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i><i style="background:var(--grn)"></i></div>
-  <div class="hd"><h1>Nana Gym</h1><div class="wk" id="wk"></div></div>
+  <div class="hd"><button type="button" id="backb" class="backb" hidden aria-label="Back">‹</button><h1>Nana Gym</h1><div class="wk" id="wk"></div></div>
 </header>
 
 <style>
@@ -890,12 +897,19 @@ const e1=s=>(s.kg||0)*(1+(s.reps||0)/30);
 
 /* ================= NAV ================= */
 const ICONS={food:'<path d="M7 2v8a3 3 0 0 0 3 3v9M7 2v6M10 2v6M4 2v6a3 3 0 0 0 3 3"/><path d="M17 22V2c2.5 1 4 4 4 8h-4"/>',today:'<path d="M6 4v16M18 4v16M2 8v8M22 8v8M6 12h12"/>',plan:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',hist:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',lib:'<path d="M4 5h16M4 12h16M4 19h10"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'};
-const TABS=[['today','Today'],['plan','Plan'],['food','Food'],['goals','Goals'],['hist','Diary'],['lib','Library'],['timer','Timer']];
-let tab=(location.hash||'').slice(1);if(!TABS.some(t=>t[0]===tab))tab='today';
-function nav(){$('nav').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===tab?'on':''}" aria-current="${k===tab?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${l}</button>`).join('')}
+const ALLTABS=[['today','Today'],['plan','Plan'],['food','Food'],['goals','Goals'],['hist','Diary'],['lib','Library'],['timer','Timer'],['more','More']];
+const TABS=[['today','Today'],['plan','Plan'],['food','Food'],['hist','Diary'],['more','More']],NAVT=TABS.map(t=>t[0]);
+ICONS.more='<path d="M4 6h16M4 12h16M4 18h16"/>';
+const HUB=[['🏋🏾','Today','today'],['🗓️','Plan','plan'],['🍲','Food','food'],['🎯','Goals','goals'],['📒','Diary','hist'],['📚','Library','lib'],['⏱️','Timer','timer']];
+let prevTab='today';
+const HLES={'Where to?':'¿Adónde vamos?'};const hL=l=>{try{return localStorage.getItem('nana-gym-lang')==='es'&&HLES[l]||l}catch(e){return l}};
+function hubGrid(list,cls){return`<div class="hubg ${cls||''}">${list.map(([i,l,t])=>`<button type="button" class="hubt" data-hub="${t}"><span>${i}</span>${hL(l)}</button>`).join('')}</div>`}
+function rMore(){$('view').innerHTML=`<section class="card"><h2 style="margin:0 0 12px">${hL('Where to?')}</h2>${hubGrid(HUB)}</section>`}
+let tab=(location.hash||'').slice(1);if(!ALLTABS.some(t=>t[0]===tab))tab='today';
+function nav(){const cur=NAVT.includes(tab)?tab:'more';const bk=$('backb');if(bk)bk.hidden=NAVT.includes(tab);$('nav').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===cur?'on':''}" aria-current="${k===cur?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${l}</button>`).join('')}
 function header(){const w=week(),p=phase(w);$('wk').innerHTML=`<b>Week ${plen()?Math.min(w,plen())+(w>plen()?'+':'')+' of '+plen():w}${isDeload(w)?' · Deload':''}</b>${esc(PROG[st.prog].name)} · ${PHASES[p]} · ${sessionsThisWeek()}/${st.days}`}
-function render(){nav();header();({food:()=>FD.render(),today:rToday,plan:rPlan,goals:rGoals,hist:rHist,lib:rLib,timer:rTimer}[tab])();try{history.replaceState(null,'','#'+tab)}catch(e){}}
-function go(t){tab=t;render();window.scrollTo(0,0)}
+function render(){nav();header();({food:()=>FD.render(),today:rToday,plan:rPlan,goals:rGoals,hist:rHist,lib:rLib,timer:rTimer,more:rMore}[tab])();if(tab==='today')$('view').insertAdjacentHTML('afterbegin',`<section class="card qk">${hubGrid(HUB.filter(h=>['goals','lib','timer'].includes(h[2])),'sm')}</section>`);try{history.replaceState(null,'','#'+tab)}catch(e){}}
+function go(t){if(!NAVT.includes(t)&&NAVT.includes(tab))prevTab=tab;tab=t;render();window.scrollTo(0,0)}
 
 /* ================= TODAY ================= */
 function ring(pct,label){const r=38,c=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 92 92" role="img" aria-label="${esc(label)}"><circle class="bgc" cx="46" cy="46" r="${r}"/><circle class="fg" cx="46" cy="46" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct)}" transform="rotate(-90 46 46)"/><text x="46" y="52" text-anchor="middle">${Math.round(pct*100)}%</text></svg>`}
@@ -1412,8 +1426,10 @@ function closeModal(){$('modal').classList.remove('on')}
 
 /* ================= EVENTS ================= */
 function ringUpdate(c){const pl=curPlan(c);if(!pl)return;const done=Object.values(c.sets).reduce((s,r)=>s+r.filter(z=>z&&z.ok).length,0),tot=pl.slots.reduce((s,q)=>s+q.sets,0);const r=document.querySelector('.ring');if(r)r.outerHTML=ring(Math.min(1,done/tot),'Sets done today')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-act]');if(!b||b.tagName==='INPUT')return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-act],[data-hub],#backb');if(!b||b.tagName==='INPUT')return;
  if(b.dataset.tab){go(b.dataset.tab);return}
+ if(b.dataset.hub){go(b.dataset.hub);return}
+ if(b.id==='backb'){go(prevTab&&prevTab!==tab?prevTab:'today');return}
  const a=b.dataset.act,c=st.cur;
  if(a&&a.startsWith('fd')&&FD.click(a,b))return;
  if(a==='prog'){st.prog=b.dataset.v;st.dayPick=null;st.cur=null;save();render();toast(PROG[st.prog].name+' selected');return}
@@ -1505,7 +1521,7 @@ document.addEventListener('input',e=>{const el=e.target,a=el.dataset.act,c=st.cu
  if(el.id==='libq'){libQ=el.value;libN=40;$('libl').innerHTML=libList()}});
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(ALLTABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
 render();
 let DL=null;try{const cl=window.claude;if(cl&&typeof cl.use==='function')cl.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
 }
@@ -1543,7 +1559,7 @@ const RX=[
  [/^(.+) – (\d+)$/,(m,a,b)=>tt(a)+' – '+b],[/^(.+) →$/,(m,a)=>t1(a)?t1(a)+' →':null],[/^(\d+) min$/,'$1 min'],[/^(\d+) kcal left$/,'Quedan $1 kcal'],
  [/^(\d+) workouts?$/,'$1 entrenos'],[/^(\d+)% of the way$/,'$1% del camino']
 ];
-const NAV={'Today':'Hoy','Plan':'Plan','Food':'Comida','Goals':'Metas','Diary':'Diario','Library':'Ejercicios','Timer':'Reloj','History':'Diario'};
+const NAV={'More':'Más','Where to?':'¿Adónde vamos?','Today':'Hoy','Plan':'Plan','Food':'Comida','Goals':'Metas','Diary':'Diario','Library':'Ejercicios','Timer':'Reloj','History':'Diario'};
 function tr(s){let v=t1(s);if(v!=null)return v;
  let mm=s.match(/^(.*\S) ·$/);if(mm){const r=tr(mm[1]);return r==null?null:r+' ·'}
  mm=s.match(/^· (.*)$/);if(mm){const r=tr(mm[1]);return r==null?null:'· '+r}
