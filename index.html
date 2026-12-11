@@ -1727,6 +1727,9 @@ setTimeout(show,2500);
 
 
 
+
+
+
 <script id="shop-js">window.SHOP={tile:1,title:'Gym gear',titleEs:'Material de gimnasio',btn:'Shop gym gear',btnEs:'Comprar material',color:'#d8343a',bg:'var(--card,#fff)',ink:'var(--ink,#111)',es:function(){return localStorage.getItem('nana-gym-lang')==='es'},where:function(){var h=[].slice.call(document.querySelectorAll('main h2,#view h2,h2')).filter(function(x){return /^(Where to\?|¿Adónde vamos\?|What would you like\?|¿Qué necesitas\?)$/.test(x.textContent.trim())})[0];return h?h.closest('section,.card'):null},search:['temu','amazon'],
 intro:'Cheap gear like this is fine from Temu – check reviews and sizes. Heavier kit (dumbbells, kettlebells) is often better value on Amazon.',introEs:'Este material barato está bien en Temu – mira opiniones y tallas. Lo pesado (mancuernas, pesas rusas) suele salir mejor en Amazon.',
 groups:[['For heavy lifting','Para levantar pesado',[
@@ -1741,6 +1744,23 @@ groups:[['For heavy lifting','Para levantar pesado',[
  {n:'Kettlebell (cast iron)',ne:'Pesa rusa (hierro fundido)',t:'Start around 12–16 kg for swings.',te:'Empieza con 12–16 kg para swings.',l:[['amazon','cast iron kettlebell 16kg'],['temu','kettlebell cast iron']]},
  {n:'Skipping rope',ne:'Comba',t:'A speed rope with bearings for cardio finishers.',te:'Comba rápida con rodamientos para el cardio final.',l:[['temu','speed skipping rope'],['amazon','speed skipping rope']]},
  {n:'Foam roller',ne:'Rodillo de espuma',t:'Medium firmness for legs and upper back.',te:'Dureza media para piernas y espalda alta.',l:[['temu','foam roller'],['amazon','foam roller medium density']]}]],
+['Trainers','Zapatillas',[
+ {n:'Lifting shoes / flat trainers',ne:'Zapatillas planas o de halterofilia',t:'Flat, hard sole for squats and deadlifts – no soft running cushion. Converse-style or cross-training shoes work.',te:'Suela plana y dura para sentadilla y peso muerto – sin amortiguación de correr. Valen tipo Converse o de cross training.',l:[['amazon','weightlifting shoes men'],['amazon','cross training shoes men'],['temu','flat sole training shoes men']]},
+ {n:'Running trainers',ne:'Zapatillas de correr',t:'Cushioned, for treadmill and outdoor runs. Try them on late in the day when feet are bigger.',te:'Con amortiguación, para cinta y correr fuera. Pruébalas por la tarde, cuando el pie está más grande.',l:[['amazon','running trainers men'],['temu','running shoes men']]},
+ {n:'Boxing shoes',ne:'Botas de boxeo',t:'Light, thin sole, ankle support – for boxing classes and pad work.',te:'Ligeras, suela fina y sujeción de tobillo – para clases de boxeo y manoplas.',l:[['amazon','boxing shoes men'],['temu','boxing shoes']]}]],
+['Boxing','Boxeo',[
+ {n:'Boxing gloves (14–16 oz)',ne:'Guantes de boxeo (14–16 oz)',t:'14 oz for bag and pads, 16 oz for sparring or if you weigh over 90 kg.',te:'14 oz para saco y manoplas, 16 oz para sparring o si pesas más de 90 kg.',l:[['amazon','boxing gloves 16oz'],['temu','boxing gloves 14oz']]},
+ {n:'Hand wraps (4.5 m)',ne:'Vendas (4,5 m)',t:'Always wrap under gloves – protects knuckles and wrists.',te:'Véndate siempre bajo los guantes – protege nudillos y muñecas.',l:[['amazon','boxing hand wraps 4.5m'],['temu','boxing hand wraps']]},
+ {n:'Gum shield (mouthguard)',ne:'Protector bucal',t:'Boil-and-bite for sparring.',te:'De moldear con agua caliente para sparring.',l:[['amazon','boil and bite gum shield'],['temu','mouthguard boxing']]},
+ {n:'Focus pads',ne:'Manoplas',l:[['amazon','boxing focus pads'],['temu','focus pads boxing']]},
+ {n:'Punch bag (free-standing or hanging)',ne:'Saco de boxeo',l:[['amazon','free standing punch bag'],['temu','punch bag']]}]],
+['Books','Libros',[
+ {n:'Strength Training Anatomy – Frédéric Delavier',t:'Pictures of exactly which muscles each exercise works.',te:'Dibujos de qué músculos trabaja cada ejercicio.',l:[['amazon','Strength Training Anatomy Delavier'],['wob','Strength Training Anatomy']]},
+ {n:'Starting Strength – Mark Rippetoe',t:'The classic guide to squat, deadlift, bench and press technique.',te:'La guía clásica de técnica de sentadilla, peso muerto y press.',l:[['amazon','Starting Strength Rippetoe'],['wob','Starting Strength']]}]],
+['Vitamins & recovery','Vitaminas y recuperación',[
+ {n:'Vitamin D 10 micrograms (400 IU)',ne:'Vitamina D 10 microgramos (400 UI)',t:'Advised all year for dark skin in the UK.',te:'Recomendada todo el año para piel oscura en el Reino Unido.',l:[['boots','vitamin d 10 micrograms'],['tesco','vitamin d 10ug']]},
+ {n:'Protein powder (unflavoured / natural)',ne:'Proteína en polvo (natural)',t:'Only if you struggle to eat enough protein from food. Look for a short ingredients list.',te:'Solo si no llegas a la proteína con comida. Busca pocos ingredientes.',l:[['hb','unflavoured whey protein'],['amazon','unflavoured grass fed whey protein']]},
+ {n:'Creatine monohydrate',ne:'Creatina monohidrato',t:'The most researched gym supplement – 3–5 g a day. Plain creatine monohydrate only.',te:'El suplemento más estudiado – 3–5 g al día. Solo creatina monohidrato sin más.',l:[['hb','creatine monohydrate'],['amazon','creatine monohydrate powder']]}]],
 ['Every session','Cada sesión',[
  {n:'1 litre water bottle',ne:'Botella de 1 litro',l:[['temu','1 litre water bottle'],['amazon','1 litre water bottle']]},
  {n:'Gym towel',ne:'Toalla de gimnasio',l:[['temu','microfibre gym towel']]}]]]};
