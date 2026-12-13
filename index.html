@@ -1811,6 +1811,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(ALLTABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
 render();
 let DL=null;try{const cl=window.claude;if(cl&&typeof cl.use==='function')cl.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+/* musbal */
+/* Muscle balance: hard sets per muscle group in the last 7 days */
+const MG=[['Chest','Pecho','🫁',/chest/],['Back','Espalda','🔙',/(^|\s)back|posture/],['Shoulders','Hombros','🤷',/shoulder/],['Arms','Brazos','💪',/biceps|triceps/],['Legs & glutes','Piernas y glúteos','🦵',/legs|quads|hamstring|glute/],['Core','Abdomen','🧱',/abs|core|oblique|lower back/]];
+function musWeek(){const from=(()=>{const d=new Date();d.setDate(d.getDate()-6);return iso(d)})(),n={};MG.forEach(g=>n[g[0]]=0);
+ Object.entries(st.log||{}).forEach(([id,L])=>{const e=EX[id];if(!e||!['str','cal','core'].includes(e[1]))return;const mus=String(e[2]).toLowerCase();
+  (L||[]).forEach(r=>{if(!r||r.d<from)return;const k=(r.sets||[]).length;MG.forEach(g=>{if(g[3].test(mus))n[g[0]]+=k})})});return n}
+function musCard(){const es=typeof lang!=='undefined'&&lang==='es',n=musWeek(),tot=Object.values(n).reduce((a,b)=>a+b,0);
+ const low=MG.filter(g=>n[g[0]]<6).map(g=>g[es?1:0]);
+ return`<section class="card"><h2>💪 ${es?'Equilibrio muscular (7 días)':'Muscle balance (last 7 days)'}</h2><p class="sub">${es?'Series trabajadas por grupo. Objetivo para crecer: 10–20 series por semana.':'Working sets per muscle group. To build muscle aim for 10–20 sets a week.'}</p>
+ ${MG.map(g=>{const v=n[g[0]],c=v>=10?'#16a34a':v>=6?'#f59e0b':'#dc2626';return`<div style="display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:6px 0"><span>${g[2]} ${g[es?1:0]}</span><div style="height:12px;border-radius:7px;background:#8883;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,v/20*100)}%;background:${c}"></i></div><b style="text-align:right">${v}</b></div>`}).join('')}
+ <p style="margin:10px 0 0;font-weight:700">${!tot?(es?'Aún no hay series esta semana – ¡a entrenar!':'No sets logged this week yet – let’s go!'):low.length?(es?'⚠️ Poco trabajo esta semana: ':'⚠️ Needs more work this week: ')+low.join(', '):(es?'✅ ¡Semana equilibrada!':'✅ Nicely balanced week!')}</p></section>`}
+const _rHistM=rHist;rHist=function(){_rHistM();const v=$('view');if(v)v.insertAdjacentHTML('afterbegin',musCard())};
 }
 </script>
 <script id="nana-i18n">// ===== Nana Gym: invite codes + Spanish / English =====
