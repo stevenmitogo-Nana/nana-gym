@@ -1850,14 +1850,14 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;cons
  const y=scrollY;render();scrollTo(0,y)});
 
 /* lad: owner-only Strength pyramid (rest between, heavier + fewer reps) and Muscle ladder (non-stop, same reps) */
-const LDX={lad:['curl','ohp','dbrow','gsquat','dbrdl','dbfloor','legpress','legext','legcurl','chestpress','latpull','cablerow','tricep','facepull','cablefly'],
+var LDX={lad:['curl','ohp','dbrow','gsquat','dbrdl','dbfloor','legpress','legext','legcurl','chestpress','latpull','cablerow','tricep','facepull','cablefly'],
  pyr:['bench','bsquat','trapdl','rdl','hipthrust','ohp','chestpress','latpull','cablerow','legpress','dbrow','curl','gsquat','dbrdl','legcurl','legext','tricep']};
-const LDREPS={3:[8,6,5],4:[10,8,6,5],5:[12,10,8,6,5]};
-let LD={mode:'pyr',id:'',n:4,start:0,jump:0,run:null};
-const LT=(e,s)=>C1ES()?s:e;
+var LDREPS={3:[8,6,5],4:[10,8,6,5],5:[12,10,8,6,5]};
+var LD={mode:'pyr',id:'',n:4,start:0,jump:0,run:null};
+function LT(e,s){try{return localStorage.getItem('nana-gym-lang')==='es'?s:e}catch(x){return e}}
 function ldReps(){return LD.mode==='pyr'?LDREPS[LD.n]:Array(LD.n).fill(10)}
 function ldLast(id,mode){const h=st.ldh&&st.ldh[id+'|'+mode];if(h)return{sets:h};const L=(st.log[id]||[]).filter(x=>x.mode===mode);return L.length?L[L.length-1]:null}
-function ldBtns(sl,i,c){if(!OWN())return'';const p=LDX.pyr.includes(sl.id),l=LDX.lad.includes(sl.id);if(!p&&!l)return'';const d=c.ld&&c.ld[i];return`<div class="row" style="gap:6px;margin:8px 0;flex-wrap:wrap">${d?`<span class="sub" style="width:100%">${d.m==='pyr'?'💪':'🪜'} ${esc(d.t)} ✓</span>`:''}${p?`<button type="button" class="btn sm" data-ldw="pyr" data-i="${i}">💪 ${LT('Strength pyramid','Pirámide de fuerza')}</button>`:''}${l?`<button type="button" class="btn sm" data-ldw="lad" data-i="${i}">🪜 ${LT('Muscle ladder','Escalera músculo')}</button>`:''}</div>`}
+function ldBtns(sl,i,c){if(!LDX||!c||!OWN())return'';const p=LDX.pyr.includes(sl.id),l=LDX.lad.includes(sl.id);if(!p&&!l)return'';const d=c.ld&&c.ld[i];return`<div class="row" style="gap:6px;margin:8px 0;flex-wrap:wrap">${d?`<span class="sub" style="width:100%">${d.m==='pyr'?'💪':'🪜'} ${esc(d.t)} ✓</span>`:''}${p?`<button type="button" class="btn sm" data-ldw="pyr" data-i="${i}">💪 ${LT('Strength pyramid','Pirámide de fuerza')}</button>`:''}${l?`<button type="button" class="btn sm" data-ldw="lad" data-i="${i}">🪜 ${LT('Muscle ladder','Escalera músculo')}</button>`:''}</div>`}
 function ldDefaults(){const id=LD.id;if(!id)return;const j=incOf({id}),reps=ldReps(),last=ldLast(id,LD.mode);LD.jump=j;
  if(last&&last.sets&&last.sets.length){const ok=last.sets.every((z,k)=>z.reps>=(reps[k]||z.reps));LD.start=(last.sets[0].kg||0)+(ok?j:0);return}
  const top=workKg(id,reps[reps.length-1])||(STARTR[id]&&STARTR[id][1]?10:20);LD.start=Math.max(j,Math.round((top-(LD.n-1)*j)/j)*j)}
@@ -1897,7 +1897,7 @@ function ldEnd(v){const R=LD.run,S=R.done,pm=LD.mode==='pyr',reps=S.reduce((a,z)
  ${LD.from!=null?`<button type="button" class="btn pri" style="width:100%" data-ld="home">↩ ${LT('Back to my workout','Volver a mi entreno')}</button>`:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn pri" data-ld="again">➕ ${LT('Next exercise','Siguiente ejercicio')}</button><button type="button" class="btn" data-ld="home">${LT('Done','Listo')}</button></div>`}</section>`}
 function ldSave(){const R=LD.run;if(!R||R.saved||!R.done.length)return;R.saved=1;const sets=R.done.map(z=>({kg:z.kg,reps:z.reps}));st.ldh=st.ldh||{};st.ldh[LD.id+'|'+LD.mode]=sets;const c=st.cur;if(LD.from!=null&&c&&c.sets){c.sets[LD.from]=sets.map(z=>({kg:String(z.kg),reps:String(z.reps),ok:true}));c.ld=c.ld||{};c.ld[LD.from]={m:LD.mode,t:sets.map(z=>z.kg+'×'+z.reps).join(' · ')}}else(st.log[LD.id]=st.log[LD.id]||[]).push({d:iso(new Date()),sets,mode:LD.mode});save();if(LD.mode==='lad')try{startRest(120,LT('Rest – next exercise','Descanso – siguiente ejercicio'))}catch(e){}}
 setInterval(()=>{if(tab!=='lad'||!LD.run||LD.run.end)return;const R=LD.run,c=$('ldclk');if(R.rest){const left=Math.max(0,Math.ceil((R.rest-Date.now())/1000));if(c)c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left===0&&!R.beeped){R.beeped=1;try{beep(988,300)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}else if(c){const sw=Math.floor((Date.now()-R.t)/1000);c.textContent=Math.floor(sw/60)+':'+String(sw%60).padStart(2,'0')}},500);
-HUB.push(['🪜','Pyramid & Ladder','lad']);HLES['Pyramid & Ladder']='Pirámide y Escalera';
+HUB.push(['🪜','Pyramid & Ladder','lad']);HLES['Pyramid & Ladder']='Pirámide y Escalera';setTimeout(()=>{try{if(OWN())render()}catch(e){}},0);
 {const r1=render;render=function(){if(tab==='lad'){nav();header();rLadder();return}r1()}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ldw]');if(!b)return;const c=st.cur,i=+b.dataset.i,pl=c&&curPlan(c),sl=pl&&pl.slots[i];if(!sl)return;LD.mode=b.dataset.ldw;LD.id=sl.id;LD.from=i;LD.run=null;ldDefaults();tab='lad';scrollTo(0,0);render()});
 document.addEventListener('change',e=>{if(e.target.id==='ldex'){LD.id=e.target.value;ldDefaults();render()}});
