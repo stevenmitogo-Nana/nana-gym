@@ -930,7 +930,7 @@ function rMore(){setTimeout(()=>{try{caches.keys().then(k=>{const v=k.filter(x=>
 let tab=(location.hash||'').slice(1);if(!ALLTABS.some(t=>t[0]===tab))tab='today';
 function nav(){const cur=NAVT.includes(tab)?tab:'more';const bk=$('backb');if(bk)bk.hidden=NAVT.includes(tab);$('nav').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===cur?'on':''}" aria-current="${k===cur?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${l}</button>`).join('')}
 function header(){const w=week(),p=phase(w);$('wk').innerHTML=`<b>Week ${plen()?Math.min(w,plen())+(w>plen()?'+':'')+' of '+plen():w}${isDeload(w)?' · Deload':''}</b>${esc(PROG[st.prog].name)} · ${PHASES[p]} · ${sessionsThisWeek()}/${st.days}`}
-function render(){nav();header();({food:()=>FD.render(),today:rToday,plan:rPlan,goals:rGoals,hist:rHist,lib:rLib,timer:rTimer,more:rMore,stair:rStair}[tab])();if(tab==='today')$('view').insertAdjacentHTML('afterbegin',`<section class="card qk">${hubGrid(HUB.filter(h=>['c100','goals','lib','timer','stair'].includes(h[2])),'sm')}</section>`);try{history.replaceState(null,'','#'+tab)}catch(e){}}
+function render(){nav();header();({food:()=>FD.render(),today:rToday,plan:rPlan,goals:rGoals,hist:rHist,lib:rLib,timer:rTimer,more:rMore,stair:rStair}[tab])();if(tab==='today')$('view').insertAdjacentHTML('afterbegin',`<section class="card qk">${hubGrid(HUB.filter(h=>['lad','c100','goals','lib','timer','stair'].includes(h[2])),'sm')}</section>`);try{history.replaceState(null,'','#'+tab)}catch(e){}}
 function go(t){if(!NAVT.includes(t)&&NAVT.includes(tab))prevTab=tab;tab=t;render();window.scrollTo(0,0)}
 
 /* ================= TODAY ================= */
@@ -1848,6 +1848,69 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;cons
  const b=t.closest('[data-c1]');if(!b||!st.c100)return;const td=iso(new Date()),k=b.dataset.c1,d=st.c100.days[td]=st.c100.days[td]||{pu:0,su:0},was=d[k];d[k]=Math.max(0,(d[k]||0)+(+b.dataset.n));save();
  if(was<100&&d[k]>=100){try{beep(988,250);setTimeout(()=>beep(1319,350),260)}catch(e){}toast(k==='pu'?T('💪 100 push-ups done!','💪 ¡100 flexiones hechas!'):T('🧱 100 sit-ups done!','🧱 ¡100 abdominales hechos!'))}else{try{beep(880,80)}catch(e){}}
  const y=scrollY;render();scrollTo(0,y)});
+
+/* lad: owner-only Strength pyramid (rest between, heavier + fewer reps) and Muscle ladder (non-stop, same reps) */
+const LDX={lad:['curl','ohp','dbrow','gsquat','dbrdl','dbfloor','legpress','legext','legcurl','chestpress','latpull','cablerow','tricep','facepull','cablefly'],
+ pyr:['bench','bsquat','trapdl','rdl','hipthrust','ohp','chestpress','latpull','cablerow','legpress','dbrow','curl','gsquat','dbrdl','legcurl','legext','tricep']};
+const LDREPS={3:[8,6,5],4:[10,8,6,5],5:[12,10,8,6,5]};
+let LD={mode:'pyr',id:'',n:4,start:0,jump:0,run:null};
+const LT=(e,s)=>C1ES()?s:e;
+function ldReps(){return LD.mode==='pyr'?LDREPS[LD.n]:Array(LD.n).fill(10)}
+function ldLast(id,mode){const L=(st.log[id]||[]).filter(x=>x.mode===mode);return L.length?L[L.length-1]:null}
+function ldDefaults(){const id=LD.id;if(!id)return;const j=incOf({id}),reps=ldReps(),last=ldLast(id,LD.mode);LD.jump=j;
+ if(last&&last.sets&&last.sets.length){const ok=last.sets.every((z,k)=>z.reps>=(reps[k]||z.reps));LD.start=(last.sets[0].kg||0)+(ok?j:0);return}
+ const top=workKg(id,reps[reps.length-1])||(STARTR[id]&&STARTR[id][1]?10:20);LD.start=Math.max(j,Math.round((top-(LD.n-1)*j)/j)*j)}
+function ldPlan(){const r=ldReps();return r.map((reps,k)=>({kg:Math.round((LD.start+k*LD.jump)*100)/100,reps}))}
+function rLadder(){const v=$('view'),R=LD.run;
+ if(R&&R.end)return ldEnd(v);
+ if(R)return ldRun(v);
+ const list=LDX[LD.mode];if(!list.includes(LD.id)){LD.id=list[0];ldDefaults()}
+ const plan=ldPlan(),pm=LD.mode==='pyr';
+ v.innerHTML=`<section class="card"><h2 style="margin-bottom:6px">${pm?'💪':'🪜'} ${LT('Pyramid & Ladder','Pirámide y Escalera')}</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0"><button type="button" class="btn ${pm?'pri':''}" data-ld="m-pyr">💪 ${LT('Strength pyramid','Pirámide de fuerza')}</button><button type="button" class="btn ${pm?'':'pri'}" data-ld="m-lad">🪜 ${LT('Muscle ladder','Escalera músculo')}</button></div>
+ <p class="sub" style="margin:0">${pm?LT('For power: each set heavier with fewer reps, <b>2 min rest</b> between sets. The heaviest set is the last one.','Para fuerza: cada serie más peso y menos repeticiones, <b>2 min de descanso</b> entre series. La más pesada es la última.'):LT('For muscle: same reps, go up in weight <b>non-stop</b> – only the time to swap the weight. Rest once at the end.','Para músculo: mismas repeticiones, subes de peso <b>sin parar</b> – solo el tiempo de cambiar el peso. Descansas al final.')}</p></section>
+ <section class="card"><label class="lab" for="ldex">${LT('Exercise','Ejercicio')}</label><select class="in" id="ldex">${list.map(id=>`<option value="${id}" ${id===LD.id?'selected':''}>${esc(EX[id][0])}</option>`).join('')}</select>
+ <div style="display:flex;gap:12px;align-items:center;margin:10px 0"><img src="img/${LD.id}-0.jpg" style="width:84px;height:56px;object-fit:cover;border-radius:10px" onerror="this.style.display='none'"><p class="sub" style="margin:0">${esc(EX[LD.id][2])}${ldLast(LD.id,LD.mode)?' · '+LT('last time: ','última vez: ')+ldLast(LD.id,LD.mode).sets.map(z=>z.kg+'×'+z.reps).join(' · '):''}</p></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${[['start',LT('Start kg','Inicio kg'),LD.start],['jump',LT('Jump kg','Salto kg'),LD.jump],['n',LT('Steps','Pasos'),LD.n]].map(([k,l,val])=>`<div><div class="sub">${l}</div><div style="display:flex;align-items:center;gap:4px"><button type="button" class="btn sm" data-ld="-${k}">−</button><b style="flex:1;text-align:center;font-size:18px">${val}</b><button type="button" class="btn sm" data-ld="+${k}">+</button></div></div>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:17px;margin-top:14px">${plan.map((p,k)=>`<b>${k+1}</b><span>${p.kg} kg × ${p.reps}</span><span class="sub">${k===0?LT('easy','fácil'):k===plan.length-1?LT('hardest','la más dura'):''}${pm&&k<plan.length-1?' · '+LT('rest 2:00','descanso 2:00'):''}</span>`).join('')}</div>
+ <p class="sub" style="margin-top:10px">💡 ${pm?LT('Last set should be hard but with good form. Hit all reps → the app adds weight next time.','La última serie debe costar, pero con buena técnica. Si haces todas las repeticiones, la app sube el peso la próxima vez.'):LT('Start easy (about 60% of your normal weight) – the first steps warm you up. If your form breaks, stop the ladder there.','Empieza suave (un 60 % de tu peso normal): los primeros pasos te calientan. Si pierdes la técnica, para la escalera ahí.')}</p>
+ <button type="button" class="btn pri" style="width:100%;margin-top:6px;font-size:18px" data-ld="go">▶ ${pm?LT('Start pyramid','Empezar pirámide'):LT('Start ladder','Empezar escalera')}</button></section>`}
+function ldRun(v){const R=LD.run,p=R.plan[R.i],pm=LD.mode==='pyr',nx=R.plan[R.i+1];
+ const chips=R.plan.map((q,k)=>k<R.i?`✅ <b style="color:#16a34a">${q.kg}</b>`:k===R.i?`<b style="font-size:20px">${q.kg}</b>`:`<span class="sub">${q.kg}</span>`).join(' → ');
+ if(R.rest){const left=Math.max(0,Math.ceil((R.rest-Date.now())/1000));v.innerHTML=`<section class="card" style="text-align:center"><p class="sub" style="margin:0">💪 ${esc(EX[LD.id][0])}</p><div style="margin:10px 0">${chips}</div>
+  <div style="font-size:20px;font-weight:800">${LT('Rest','Descansa')}</div><div id="ldclk" style="font-size:64px;font-weight:900;line-height:1.1">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</div>
+  <p class="sub">${LT('Next','Siguiente')}: <b>${p.kg} kg × ${p.reps}</b> – ${LT('load it now','prepáralo ya')}</p><button type="button" class="btn pri" style="width:100%;font-size:18px" data-ld="skip">${LT('I’m ready – go','Listo – vamos')} ›</button>
+  <button type="button" class="btn" style="width:100%;margin-top:8px" data-ld="stop">■ ${LT('Finish here','Terminar aquí')}</button></section>`;return}
+ const sw=Math.floor((Date.now()-R.t)/1000);
+ v.innerHTML=`<section class="card" style="text-align:center"><p class="sub" style="margin:0">${pm?'💪':'🪜'} ${esc(EX[LD.id][0])} · ${LT('step','paso')} ${R.i+1} ${LT('of','de')} ${R.plan.length}</p><div style="margin:10px 0">${chips}</div>
+ <div style="font-size:64px;font-weight:900;line-height:1">${p.kg} kg</div><div style="font-size:30px;font-weight:800;margin:4px 0 12px">× ${p.reps} ${LT('reps','reps')}</div>
+ <p class="sub">${LT('Reps done:','Repeticiones hechas:')}</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${[...Array(6)].map((_,k)=>Math.max(1,p.reps-4)+k).map(n=>`<button type="button" class="btn sm ${n===R.sel?'pri':''}" data-ldr="${n}">${n}</button>`).join('')}</div>
+ <button type="button" class="btn pri" style="width:100%;margin-top:14px;font-size:20px" data-ld="done">✓ ${nx?(pm?LT('Done – rest','Hecho – descansa'):LT('Done – grab ','Hecho – coge ')+nx.kg+' kg'):LT('Done – finish','Hecho – terminar')}</button>
+ ${!pm&&R.i>0?`<p class="sub" style="margin-top:10px">⏱ ${LT('Swap time','Cambio')}: <b id="ldclk">0:${String(Math.min(sw,59)).padStart(2,'0')}</b> – ${LT('no rest, keep going','sin descanso, sigue')}</p>`:''}
+ <button type="button" class="btn" style="width:100%;margin-top:8px" data-ld="stop">■ ${LT('Stop here','Parar aquí')}</button></section>`}
+function ldEnd(v){const R=LD.run,S=R.done,pm=LD.mode==='pyr',reps=S.reduce((a,z)=>a+z.reps,0),vol=Math.round(S.reduce((a,z)=>a+z.kg*z.reps,0)),top=S.length?Math.max(...S.map(z=>z.kg)):0,all=S.length===R.plan.length&&S.every((z,k)=>z.reps>=R.plan[k].reps);
+ v.innerHTML=`<section class="card" style="text-align:center"><div style="font-size:44px">${all?'🔥':'💪'}</div><h2 style="margin:4px 0">${pm?LT('Pyramid done!','¡Pirámide hecha!'):LT('Ladder done!','¡Escalera hecha!')}</h2>
+ <p style="font-size:18px">${S.map(z=>z.kg+'×'+z.reps).join(' · ')||'–'}</p><p class="sub">${reps} reps · ${vol} kg ${LT('lifted','levantados')} · ${LT('top weight','peso máximo')} <b>${top} kg</b>${R.prevTop?` (${LT('last time','última vez')} ${R.prevTop} kg ${top>R.prevTop?'▲':top<R.prevTop?'▼':'='})`:''}</p>
+ <p class="sub">💡 ${all?LT('All reps done – next time the app starts you '+LD.jump+' kg heavier.','Todas hechas: la próxima vez la app empieza '+LD.jump+' kg más.'):LT('Not all reps this time – next time stay at the same weights until you hit them all.','No todas esta vez: la próxima vez repite los mismos pesos hasta completarlas.')}</p>
+ ${pm?'':`<p style="font-weight:800">${LT('Rest about 2 minutes now – then the next exercise.','Descansa unos 2 minutos – y al siguiente ejercicio.')}</p>`}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn pri" data-ld="again">➕ ${LT('Next exercise','Siguiente ejercicio')}</button><button type="button" class="btn" data-ld="home">${LT('Done','Listo')}</button></div></section>`}
+function ldSave(){const R=LD.run;if(!R||R.saved||!R.done.length)return;R.saved=1;(st.log[LD.id]=st.log[LD.id]||[]).push({d:iso(new Date()),sets:R.done.map(z=>({kg:z.kg,reps:z.reps})),mode:LD.mode});save();if(LD.mode==='lad')try{startRest(120,LT('Rest – next exercise','Descanso – siguiente ejercicio'))}catch(e){}}
+setInterval(()=>{if(tab!=='lad'||!LD.run||LD.run.end)return;const R=LD.run,c=$('ldclk');if(R.rest){const left=Math.max(0,Math.ceil((R.rest-Date.now())/1000));if(c)c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left===0&&!R.beeped){R.beeped=1;try{beep(988,300)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}else if(c){const sw=Math.floor((Date.now()-R.t)/1000);c.textContent=Math.floor(sw/60)+':'+String(sw%60).padStart(2,'0')}},500);
+if(OWN()){HUB.push(['🪜','Pyramid & Ladder','lad']);HLES['Pyramid & Ladder']='Pirámide y Escalera'}
+{const r1=render;render=function(){if(tab==='lad'){nav();header();rLadder();return}r1()}}
+document.addEventListener('change',e=>{if(e.target.id==='ldex'){LD.id=e.target.value;ldDefaults();render()}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const rr=t.closest('[data-ldr]');if(rr&&LD.run){LD.run.sel=+rr.dataset.ldr;render();return}
+ const b=t.closest('[data-ld]');if(!b)return;const a=b.dataset.ld,R=LD.run;
+ if(a==='m-pyr'||a==='m-lad'){LD.mode=a.slice(2);if(!LDX[LD.mode].includes(LD.id))LD.id=LDX[LD.mode][0];if(LD.mode==='pyr'&&LD.n>5)LD.n=5;ldDefaults();render();return}
+ if(/^[+-](start|jump|n)$/.test(a)){const k=a.slice(1),d=a[0]==='+'?1:-1;if(k==='n'){LD.n=Math.min(5,Math.max(3,LD.n+d))}else if(k==='jump'){const opts=[1,1.25,2,2.5,4,5,10];let i=opts.indexOf(LD.jump);if(i<0)i=opts.findIndex(x=>x>=LD.jump);LD.jump=opts[Math.min(opts.length-1,Math.max(0,i+d))]}else{LD.start=Math.max(0,Math.round((LD.start+d*LD.jump)*100)/100)}render();return}
+ if(a==='go'){const plan=ldPlan(),prev=(st.log[LD.id]||[]).flatMap(l=>(l.sets||[]).map(z=>z.kg||0));LD.run={plan,i:0,done:[],t:Date.now(),sel:plan[0].reps,prevTop:prev.length?Math.max(...prev.slice(-12)):0};try{keepAwake&&keepAwake()}catch(e){}scrollTo(0,0);render();return}
+ if(a==='done'&&R){const p=R.plan[R.i];R.done.push({kg:p.kg,reps:R.sel||p.reps});try{beep(880,120)}catch(e){}
+  if(R.i>=R.plan.length-1){R.end=1;ldSave();render();return}
+  R.i++;R.sel=R.plan[R.i].reps;R.t=Date.now();if(LD.mode==='pyr'){R.rest=Date.now()+120000;R.beeped=0}render();return}
+ if(a==='skip'&&R){R.rest=0;R.t=Date.now();render();return}
+ if(a==='stop'&&R){R.end=1;ldSave();render();return}
+ if(a==='again'){LD.run=null;ldDefaults();render();return}
+ if(a==='home'){LD.run=null;tab='today';render();return}});
 
 /* musbal */
 /* Muscle balance: hard sets per muscle group in the last 7 days */
