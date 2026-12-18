@@ -1814,7 +1814,7 @@ let DL=null;try{const cl=window.claude;if(cl&&typeof cl.use==='function')cl.use(
 /* c100: 100 push-ups + 100 sit-ups a day, 7-day challenge */
 const C1ES=()=>{try{return localStorage.getItem('nana-gym-lang')==='es'}catch(e){return false}};
 HUB.push(['💯','100 Challenge','c100']);HLES['100 Challenge']='Reto 100';
-const SUI='<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" style="vertical-align:-0.22em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21.5h20"/><path d="M19 20.5l-4.5-8.5-6.5 8"/><path d="M8 20l3.2-9.4"/><path d="M11.2 10.6l3.6 2.6"/><circle cx="12.3" cy="6.6" r="2.3"/></svg>';
+const SUI='<svg viewBox="0 0 24 24" width="1.35em" height="1.35em" style="vertical-align:-0.3em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21.5h20"/><path d="M19 20.5l-4.5-8.5-6.5 8"/><path d="M8 20l3.2-9.4"/><path d="M11.2 10.6l3.6 2.6"/><circle cx="12.3" cy="6.6" r="2.3"/></svg>';
 function c1Hist(T){const D=st.d100||{},td=iso(new Date()),add=(k,n)=>{const x=new Date(k+'T12:00:00');x.setDate(x.getDate()+n);return iso(x)},mon=k=>add(k,-((new Date(k+'T12:00:00').getDay()+6)%7));
  const g=(k,f)=>((D[k]||{})[f]||0),wk=m=>{const ds=[0,1,2,3,4,5,6].map(i=>add(m,i));return{m,ds,pu:ds.reduce((a,x)=>a+g(x,'pu'),0),su:ds.reduce((a,x)=>a+g(x,'su'),0),hit:ds.filter(x=>g(x,'pu')>=100).length,best:Math.max(...ds.map(x=>g(x,'pu')))}};
  const m0=mon(td),W=[0,1,2,3,4,5,6,7].map(i=>wk(add(m0,-7*i))),cur=W[0],prev=W[1],dn=(new Date(td+'T12:00:00').getDay()+6)%7,prevSoFar=prev.ds.slice(0,dn+1).reduce((a,x)=>a+g(x,'pu'),0),prevSoFarSu=prev.ds.slice(0,dn+1).reduce((a,x)=>a+g(x,'su'),0);
