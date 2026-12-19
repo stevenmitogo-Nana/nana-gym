@@ -1872,7 +1872,7 @@ const PWL=[['Wall push-ups','Flexiones en la pared','Hands on the wall at should
  ['Assisted one-arm push-ups','Flexiones a una mano asistidas','One hand on the floor, the other on a book or ball just helping.','Una mano en el suelo y la otra sobre un libro o balón, solo ayudando.','3 × 8 each side'],
  ['One-arm push-ups','Flexiones a una mano','Feet wide, free hand behind your back, body stays square.','Pies separados, la otra mano a la espalda, cuerpo recto.','2 × 5 each side']];
 let PWT='deck',pwTimer=null,PWC=null;
-function pwSt(){st.pw=Object.assign({suits:{'♠':'pu','♥':'sq','♣':'su','♦':'bu'},lvl:3,hist:[],cur:null,size:52,half:false,lad:{x:'pu',top:10},emom:{x:'bu',n:6,m:15}},st.pw||{});if(!st.pw.start)st.pw.start='2026-12-21';return st.pw}
+function pwSt(){{const D={suits:{'♠':'pu','♥':'sq','♣':'su','♦':'bu'},lvl:3,hist:[],cur:null,size:52,half:false,lad:{x:'pu',top:10},emom:{x:'bu',n:6,m:15}};st.pw=st.pw||{};for(const k in D)if(st.pw[k]===undefined)st.pw[k]=D[k]}if(!st.pw.start)st.pw.start='2026-12-21';return st.pw}
 function pwIc(k){return PWX[k][0]==='SUI'?SUI:PWX[k][0]}
 function pwLog(k,n){if(!n||!(k==='pu'||k==='su'))return;const td=iso(new Date());st.d100=st.d100||{};const d=st.d100[td]=st.d100[td]||{pu:0,su:0};d[k]=(d[k]||0)+n;if(st.c100)st.c100.days[td]=Object.assign({},d)}
 function pwSave(type,reps,secs){const P=pwSt();P.hist.unshift({d:iso(new Date()),type,reps,secs:Math.round(secs||0)});P.hist=P.hist.slice(0,60);save()}
@@ -1933,10 +1933,83 @@ function rPrison(){const T=(a,b)=>C1ES()?b:a,P=pwSt(),v=$('view'),X=k=>`${pwIc(k
  v.innerHTML=h;
  clearInterval(pwTimer);const C=P.cur,live=(PWT==='deck'&&C&&C.i<C.d.length)||(PWT==='lad'&&PWC&&PWC.t==='lad')||(PWT==='emom'&&PWC&&PWC.t==='emom');
  if(live)pwTimer=setInterval(()=>{if(tab!=='prison'){clearInterval(pwTimer);return}const el=$('pwclk');if(!el)return;
-  if(PWT==='emom'){const E=P.emom,t=(Date.now()-PWC.start)/1000,rd=Math.floor(t/60)+1;if(rd>E.m){pwEmEnd(true);return}el.textContent=pwFmt(60-(t%60));const r=$('pwrnd');if(r&&+r.textContent!==rd){r.textContent=rd;try{beep(988,250)}catch(e){}}}
+  if(PWT==='emom'){const E=P.emom,t=(Date.now()-PWC.start)/1000,rd=Math.floor(t/60)+1;if(rd>E.m){if(!PWV.on)pwEmEnd(true);return}el.textContent=pwFmt(60-(t%60));const r=$('pwrnd');if(r&&+r.textContent!==rd){r.textContent=rd;try{beep(988,250)}catch(e){}}}
   else el.textContent=pwFmt((Date.now()-(PWT==='deck'?C.start:PWC.start))/1000)},500)}
 function pwEmEnd(full){const P=pwSt(),E=P.emom,t=(Date.now()-PWC.start)/1000,rounds=full?E.m:Math.min(E.m,Math.floor(t/60)),reps=rounds*E.n;clearInterval(pwTimer);pwLog(E.x,reps);if(reps)pwSave('emom',reps,Math.min(t,E.m*60));PWC=null;try{beep(1319,400)}catch(e){}toast((C1ES()?'Hecho: ':'Done: ')+reps+' reps 🏁');render()}
 {const r0=render;render=function(){if(tab==='prison'){nav();header();rPrison();try{history.replaceState(null,'','#prison')}catch(e){}return}r0()}}
+/* ===== Prison workout: hands-free voice coach ===== */
+const PWV={on:false,stop:false,pause:false,mode:'',msg:'',big:'',wl:null};
+const PWRS={pu:2.2,su:2.2,sq:2.4,bu:4.5,di:2.4,lr:3,js:2.6,pk:2.6,lu:2.4};
+const PWSAY={pu:['push-ups','flexiones'],su:['sit-ups','abdominales'],sq:['squats','sentadillas'],bu:['burpees','burpees'],di:['dips','fondos'],lr:['leg raises','elevaciones de piernas'],js:['jump squats','sentadillas con salto'],pk:['pike push-ups','flexiones en pica'],lu:['lunges, each leg counts','zancadas, cada pierna cuenta']};
+function pwCo(){const P=pwSt();P.coach=Object.assign({pace:'n',rest:20,count:true,tips:true},P.coach||{});return P.coach}
+function pwRepMs(k){const c=pwCo();return (PWRS[k]||2.5)*({s:1.3,n:1,f:.8}[c.pace]||1)*1000}
+function pwBeep(f,ms){try{const c=actx();if(c)tone(c,c.currentTime+.01,f,ms)}catch(e){}}
+function pwVoice(){const es=C1ES();try{const v=speechSynthesis.getVoices();return es?v.find(x=>/^es/i.test(x.lang)):(v.find(x=>/en.GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)))}catch(e){return null}}
+function pwSay(t,wait){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};try{if(!wait)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang=C1ES()?'es-ES':'en-GB';const v=pwVoice();if(v)u.voice=v;u.rate=1.05;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}setTimeout(fin,(600+String(t).length*75)/(window.PWSPEED||1))})}
+function pwMsg(m,big){PWV.msg=m;PWV.big=big==null?'':big;const a=$('pwcmsg'),b=$('pwcbig');if(a)a.innerHTML=m;if(b)b.textContent=PWV.big}
+async function pwW(ms){let left=ms/(window.PWSPEED||1),last=Date.now();while(left>0){if(PWV.stop)throw 'stop';await new Promise(r=>setTimeout(r,Math.min(100,left)));const now=Date.now(),dt=now-last;last=now;if(PWV.pause){if(PWC&&PWC.t==='emom')PWC.start+=dt}else left-=dt}if(PWV.stop)throw 'stop'}
+async function pwSpeak(t){if(PWV.stop)throw 'stop';await pwSay(t);while(PWV.pause){await pwW(100)}if(PWV.stop)throw 'stop'}
+const pwQ=(a,b)=>C1ES()?b:a;
+async function pwReps(k,n,maxMs){const c=pwCo();let ms=pwRepMs(k);if(maxMs&&ms*n>maxMs)ms=Math.max(900,maxMs/n);
+ for(let i=1;i<=n;i++){pwMsg(`${pwIc(k)} ${pwQ(PWX[k][1],PWX[k][2])}`,i+' / '+n);
+  if(c.count){pwSay(i===n&&n>2?pwQ(i+', last one',i+', la última'):i)}else if(i===n)pwSay(pwQ('Last one','La última'));else pwBeep(660,60);
+  await pwW(ms)}
+ pwBeep(1047,180)}
+async function pwRest(sec,next){if(sec<=0)return;await pwSpeak(pwQ(`Rest ${sec} seconds.`,`Descansa ${sec} segundos.`)+(next?' '+pwQ('Next: ','Siguiente: ')+next:''));const end=Date.now()+sec*1000/(window.PWSPEED||1);
+ let said10=false;while(true){const left=Math.ceil((end-Date.now())*(window.PWSPEED||1)/1000);if(left<=0)break;pwMsg(pwQ('😮‍💨 Rest','😮‍💨 Descanso')+(next?'<br><small>'+pwQ('Next: ','Siguiente: ')+next+'</small>':''),left);
+  if(left===10&&!said10&&sec>14){said10=true;pwSay(pwQ('10 seconds','10 segundos'))}if(left<=3)pwBeep(880,90);await pwW(1000)}
+ pwBeep(1319,200)}
+const pwTipSaid={};
+async function pwTip(k){if(!pwCo().tips||pwTipSaid[k])return;pwTipSaid[k]=1;const t=(PWHOW[k]||[[],[]])[C1ES()?1:0];if(t.length){pwMsg('❓ '+pwQ('How to do it','Cómo se hace')+': '+pwQ(PWX[k][1],PWX[k][2]));await pwSpeak(t.join(' '))}}
+function pwCard(r,s){const es=C1ES(),R={J:['Jack','Jota'],Q:['Queen','Reina'],K:['King','Rey'],A:['Ace','As']},S={'♠':['spades','picas'],'♥':['hearts','corazones'],'♣':['clubs','tréboles'],'♦':['diamonds','diamantes']};return (R[r]?R[r][es?1:0]:r)+(es?' de ':' of ')+S[s][es?1:0]}
+async function pwGetReady(){pwMsg(pwQ('Get ready','Prepárate'));await pwSpeak(pwQ('Get ready. Starting in 5 seconds.','Prepárate. Empezamos en 5 segundos.'));for(let i=5;i>0;i--){pwMsg(pwQ('Get ready','Prepárate'),i);if(i<=3)pwBeep(880,90);await pwW(1000)}}
+async function pwRunDeck(){const P=pwSt();if(!P.cur||P.cur.i>=P.cur.d.length)pwDeckNew();const C=P.cur;save();render();
+ await pwSpeak(pwQ(`Deck of cards. ${C.d.length-C.i} cards to go. Number is the reps, suit is the exercise.`,`Baraja de cartas. Quedan ${C.d.length-C.i} cartas. El número son las repeticiones y el palo el ejercicio.`));await pwGetReady();
+ while(P.cur===C&&C.i<C.d.length){const[r,s]=C.d[C.i],k=P.suits[s],n=pwVal(r,P.half);
+  await pwTip(k);pwMsg(`${pwIc(k)} ${pwQ(PWX[k][1],PWX[k][2])}`,n);
+  await pwSpeak(pwQ(`Card ${C.i+1}. ${pwCard(r,s)}. ${n} ${PWSAY[k][0]}. Go!`,`Carta ${C.i+1}. ${pwCard(r,s)}. ${n} ${PWSAY[k][1]}. ¡Vamos!`));
+  await pwReps(k,n);if(P.cur!==C)return;
+  C.reps[k]=(C.reps[k]||0)+n;pwLog(k,n);C.i++;save();render();
+  if(C.i<C.d.length){const[r2,s2]=C.d[C.i],k2=P.suits[s2],n2=pwVal(r2,P.half);await pwRest(pwCo().rest,`${n2} ${PWSAY[k2][C1ES()?1:0]}`)}}
+ if(P.cur===C&&C.i>=C.d.length){C.end=Date.now();const tot=Object.values(C.reps).reduce((a,b)=>a+b,0);pwSave('deck',tot,(C.end-C.start)/1000);save();render();
+  await pwSay(pwQ(`Deck finished! ${tot} reps in ${Math.round((C.end-C.start)/60000)} minutes. Well done.`,`¡Baraja terminada! ${tot} repeticiones en ${Math.round((C.end-C.start)/60000)} minutos. Muy bien.`))}}
+async function pwRunLad(){const P=pwSt(),L=P.lad,R=[];for(let i=1;i<=L.top;i++)R.push(i);for(let i=L.top-1;i>=1;i--)R.push(i);
+ if(!PWC||PWC.t!=='lad')PWC={t:'lad',start:Date.now(),done:{},reps:0};const W=PWC;render();
+ await pwSpeak(pwQ(`Ladder of ${PWSAY[L.x][0]}, up to ${L.top} and back down.`,`Escalera de ${PWSAY[L.x][1]}, hasta ${L.top} y vuelta abajo.`));await pwTip(L.x);await pwGetReady();
+ for(let i=0;i<R.length;i++){if(PWC!==W)return;if(W.done[i])continue;const n=R[i];
+  await pwSpeak(pwQ(`Step ${i+1}: ${n}. Go!`,`Paso ${i+1}: ${n}. ¡Vamos!`));await pwReps(L.x,n);if(PWC!==W)return;
+  W.done[i]=1;W.reps+=n;pwLog(L.x,n);save();render();
+  if(i<R.length-1)await pwRest(Math.max(5,Math.round(n*pwRepMs(L.x)/1000)),String(R[i+1]))}
+ if(PWC===W){pwSave('lad',W.reps,(Date.now()-W.start)/1000);PWC=null;render();await pwSay(pwQ(`Ladder done! ${W.reps} reps. Well done.`,`¡Escalera completa! ${W.reps} repeticiones. Muy bien.`))}}
+async function pwRunEmom(){const P=pwSt(),E=P.emom;
+ await pwSpeak(pwQ(`Every minute clock. ${E.n} ${PWSAY[E.x][0]} at the start of every minute, for ${E.m} minutes. Rest for what's left of each minute.`,`Reloj cada minuto. ${E.n} ${PWSAY[E.x][1]} al empezar cada minuto, durante ${E.m} minutos. Descansa lo que quede del minuto.`));await pwTip(E.x);
+ if(!PWC||PWC.t!=='emom'){await pwGetReady();PWC={t:'emom',start:Date.now()};render()}const W=PWC,S=window.PWSPEED||1,at=ms=>W.start+ms/S;
+ const until=async t=>{while(Date.now()<t()){await pwW(Math.min(100,(t()-Date.now())*S))}};
+ for(let m=Math.floor((Date.now()-W.start)*S/60000)+1;m<=E.m;m++){if(PWC!==W)return;await until(()=>at((m-1)*60000));pwBeep(988,250);
+  await pwSpeak(pwQ(`Minute ${m}. ${E.n}. Go!`,`Minuto ${m}. ${E.n}. ¡Vamos!`));await pwReps(E.x,E.n,48000);if(PWC!==W)return;
+  if(m<E.m){await pwSpeak(pwQ('Rest.','Descansa.'));let said=false;while(Date.now()<at(m*60000)){const left=Math.ceil((at(m*60000)-Date.now())*S/1000);pwMsg(pwQ('😮‍💨 Rest – next minute in','😮‍💨 Descanso – siguiente minuto en'),left);if(left===10&&!said){said=true;pwSay(pwQ('10 seconds','10 segundos'))}if(left<=3)pwBeep(880,90);await pwW(Math.min(1000,(at(m*60000)-Date.now())*S))}}}
+ if(PWC===W){pwEmEnd(true);await pwSay(pwQ(`Clock finished! ${E.n*E.m} ${PWSAY[E.x][0]}. Well done.`,`¡Reloj terminado! ${E.n*E.m} ${PWSAY[E.x][1]}. Muy bien.`))}}
+async function pwWake(on){try{if(on){if('wakeLock' in navigator)PWV.wl=await navigator.wakeLock.request('screen')}else if(PWV.wl){PWV.wl.release();PWV.wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(PWV.on&&document.visibilityState==='visible')pwWake(true)});
+async function pwCoachStart(mode){if(PWV.on)return;Object.assign(PWV,{on:true,stop:false,pause:false,mode});for(const k in pwTipSaid)delete pwTipSaid[k];
+ try{actx()}catch(e){}pwSay(pwQ('Coach on.','Entrenador activado.'));pwWake(true);render();scrollTo(0,0);
+ try{if(mode==='deck')await pwRunDeck();else if(mode==='lad')await pwRunLad();else await pwRunEmom()}catch(e){if(e!=='stop')console.error(e)}
+ PWV.on=false;PWV.pause=false;pwWake(false);render()}
+function pwCoachStop(){if(!PWV.on)return;PWV.stop=true;try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>pwSay(pwQ('Coach stopped. Everything you did is saved.','Entrenador parado. Todo lo que hiciste está guardado.')),150)}
+function pwCoachHTML(){const c=pwCo(),T=pwQ,ok=typeof speechSynthesis!=='undefined';
+ if(PWV.on)return `<section class="card" style="text-align:center;background:#111827;color:#fff"><p style="margin:0;font-weight:700">🎧 ${T('Hands-free coach is on','Entrenador manos libres activado')}</p><p id="pwcmsg" style="font-size:20px;font-weight:700;margin:12px 0 0">${PWV.msg}</p><p id="pwcbig" style="font-size:64px;font-weight:900;margin:4px 0">${PWV.big}</p><p style="font-size:13px;opacity:.75;margin:0 0 10px">${T('Phone down, headphones on. Keep the app open – the screen stays on.','Deja el móvil, ponte los cascos. Deja la app abierta: la pantalla se queda encendida.')}</p><div class="grid2"><button type="button" class="btn" style="color:#111;background:#fff" data-pwco="pause">${PWV.pause?'▶ '+T('Resume','Seguir'):'⏸ '+T('Pause','Pausa')}</button><button type="button" class="btn pri" data-pwco="stop">■ ${T('Stop','Parar')}</button></div></section>`;
+ const sel=(id,v,o)=>`<select id="${id}" class="in">${o.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select>`;
+ return `<section class="card" style="border:2px solid #111827"><button type="button" class="btn pri" style="width:100%;font-size:19px;padding:16px;background:#111827;border-color:#111827" data-pwco="start">🎧 ${T('Hands-free: the app does it all','Manos libres: la app lo hace todo')}</button>
+ <p class="sub" style="margin:8px 0">${T('Put your headphones in and press this once. A voice tells you each exercise, counts every rep, times your rest and moves on by itself. Everything is saved and goes into your Daily 100.','Ponte los cascos y pulsa una vez. Una voz te dice cada ejercicio, cuenta cada repetición, controla el descanso y sigue sola. Todo se guarda y suma a tu 100 al día.')}${ok?'':' <b>'+T('This phone has no voice – you’ll hear beeps instead.','Este móvil no tiene voz: oirás pitidos.')+'</b>'}</p>
+ <details><summary style="font-weight:700;cursor:pointer">⚙️ ${T('Coach settings','Ajustes del entrenador')}</summary><div class="grid2" style="margin-top:8px"><div><label class="lab">${T('Rep speed','Ritmo')}</label>${sel('pwcp',c.pace,[['s',T('Slow','Lento')],['n',T('Normal','Normal')],['f',T('Fast','Rápido')]])}</div><div><label class="lab">${T('Rest between cards','Descanso entre cartas')}</label>${sel('pwcr',c.rest,[0,10,15,20,30,45,60].map(x=>[x,x+' s']))}</div></div>
+ <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="pwcc" ${c.count?'checked':''} style="width:22px;height:22px"> ${T('Count every rep out loud','Contar cada repetición en voz alta')}</label><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="pwct" ${c.tips?'checked':''} style="width:22px;height:22px"> ${T('Say how to do each exercise the first time','Explicar cada ejercicio la primera vez')}</label></details></section>`}
+{const r1=rPrison;rPrison=function(){r1();const P=pwSt();if(iso(new Date())<P.start||!['deck','lad','emom'].includes(PWT))return;const row=$('view').querySelector('[data-pwt]');if(!row)return;
+ if(PWV.on&&PWV.mode!==PWT){PWT=PWV.mode;return render()}row.parentElement.insertAdjacentHTML('afterend',pwCoachHTML())}}
+document.addEventListener('change',e=>{if(tab!=='prison')return;const t=e.target,c=pwCo();if(t.id==='pwcp')c.pace=t.value;else if(t.id==='pwcr')c.rest=+t.value;else if(t.id==='pwcc')c.count=t.checked;else if(t.id==='pwct')c.tips=t.checked;else return;save()});
+document.addEventListener('click',e=>{if(tab!=='prison'||!e.target.closest)return;const b=e.target.closest('[data-pwco],[data-pwstop],[data-pwladend],[data-pwemend],[data-pwt]');if(!b)return;const d=b.dataset;
+ if(d.pwco==='start'){e.stopPropagation();pwCoachStart(PWT)}else if(d.pwco==='stop'){e.stopPropagation();pwCoachStop()}else if(d.pwco==='pause'){e.stopPropagation();PWV.pause=!PWV.pause;try{PWV.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}pwSay(PWV.pause?pwQ('Paused','Pausa'):pwQ('Go','Vamos'),true);const y=scrollY;render();scrollTo(0,y)}
+ else if(PWV.on&&d.pwt&&d.pwt!==PWV.mode){e.stopPropagation();toast(pwQ('Stop the coach first','Para primero el entrenador'))}
+ else if(PWV.on&&(d.pwstop!=null||d.pwladend!=null||d.pwemend!=null))pwCoachStop()},true);
 document.addEventListener('change',e=>{if(tab!=='prison')return;const t=e.target,P=pwSt();
  if(t.dataset.pws){P.suits[t.dataset.pws]=t.value;save()}
  else if(t.id==='pwhalf'){P.half=t.checked;save()}
