@@ -2016,20 +2016,20 @@ async function pwRunEmom(){const P=pwSt(),E=P.emom;
  if(PWC===W){pwEmEnd(true);await pwSay(pwQ(`Clock finished! ${E.n*E.m} ${PWSAY[E.x][0]}. Well done.`,`¡Reloj terminado! ${E.n*E.m} ${PWSAY[E.x][1]}. Muy bien.`))}}
 async function pwWake(on){try{if(on){if('wakeLock' in navigator)PWV.wl=await navigator.wakeLock.request('screen')}else if(PWV.wl){PWV.wl.release();PWV.wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(PWV.on&&document.visibilityState==='visible')pwWake(true)});
-async function pwCoachStart(mode){if(PWV.on)return;Object.assign(PWV,{on:true,stop:false,pause:false,mode});for(const k in pwTipSaid)delete pwTipSaid[k];
+async function pwCoachStart(mode){if(PWV.on||GC.on)return;Object.assign(PWV,{on:true,stop:false,pause:false,mode});for(const k in pwTipSaid)delete pwTipSaid[k];
  try{actx()}catch(e){}pwSay(pwQ('Coach on.','Entrenador activado.'));pwWake(true);render();scrollTo(0,0);
- try{if(mode==='deck')await pwRunDeck();else if(mode==='lad')await pwRunLad();else await pwRunEmom()}catch(e){if(e!=='stop')console.error(e)}
+ try{if(mode==='deck')await pwRunDeck();else if(mode==='lad')await pwRunLad();else if(mode==='c100')await pwRunC100();else await pwRunEmom()}catch(e){if(e!=='stop')console.error(e)}
  PWV.on=false;PWV.pause=false;pwWake(false);render()}
 function pwCoachStop(){if(!PWV.on)return;PWV.stop=true;try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>pwSay(pwQ('Coach stopped. Everything you did is saved.','Entrenador parado. Todo lo que hiciste está guardado.')),150)}
 function pwCoachHTML(){const c=pwCo(),T=pwQ,ok=typeof speechSynthesis!=='undefined';
- if(PWV.on)return `<section class="card" style="text-align:center;background:#111827;color:#fff"><p style="margin:0;font-weight:700">🎧 ${T('Hands-free coach is on','Entrenador manos libres activado')}</p><p id="pwcmsg" style="font-size:20px;font-weight:700;margin:12px 0 0">${PWV.msg}</p><p id="pwcbig" style="font-size:64px;font-weight:900;margin:4px 0">${PWV.big}</p><p style="font-size:13px;opacity:.75;margin:0 0 10px">${T('Phone down, headphones on. Keep the app open – the screen stays on.','Deja el móvil, ponte los cascos. Deja la app abierta: la pantalla se queda encendida.')}</p><div class="grid2"><button type="button" class="btn" style="color:#111;background:#fff" data-pwco="pause">${PWV.pause?'▶ '+T('Resume','Seguir'):'⏸ '+T('Pause','Pausa')}</button><button type="button" class="btn pri" data-pwco="stop">■ ${T('Stop','Parar')}</button></div></section>`;
+ if(PWV.on)return `<section class="card" style="text-align:center;background:#111827;color:#fff"><p style="margin:0;font-weight:700">🎧 ${T('Hands-free coach is on','Entrenador manos libres activado')}</p><p id="pwcmsg" style="font-size:20px;font-weight:700;margin:12px 0 0">${PWV.msg}</p><p id="pwcbig" style="font-size:64px;font-weight:900;margin:4px 0">${PWV.big}</p><p style="font-size:13px;opacity:.75;margin:0 0 10px">${T('Phone down, headphones on. Keep the app open – the screen stays on.','Deja el móvil, ponte los cascos. Deja la app abierta: la pantalla se queda encendida.')}</p><div class="grid2"><button type="button" class="btn" style="color:#111;background:#fff" data-pwco="pause">${PWV.pause?'▶ '+T('Resume','Seguir'):'Ⅱ '+T('Pause','Pausa')}</button><button type="button" class="btn pri" data-pwco="stop">■ ${T('Stop','Parar')}</button></div></section>`;
  const sel=(id,v,o)=>`<select id="${id}" class="in">${o.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select>`;
  return `<section class="card" style="border:2px solid #1d4ed8"><button type="button" class="btn pri" style="width:100%;font-size:19px;padding:16px;background:#1d4ed8;border-color:#1d4ed8;color:#fff" data-pwco="start">🎧 ${T('Hands-free: the app does it all','Manos libres: la app lo hace todo')}</button>
  <p class="sub" style="margin:8px 0">${T('Put your headphones in and press this once. A voice tells you each exercise, counts every rep, times your rest and moves on by itself. Everything is saved and goes into your Daily 100.','Ponte los cascos y pulsa una vez. Una voz te dice cada ejercicio, cuenta cada repetición, controla el descanso y sigue sola. Todo se guarda y suma a tu 100 al día.')}${ok?'':' <b>'+T('This phone has no voice – you’ll hear beeps instead.','Este móvil no tiene voz: oirás pitidos.')+'</b>'}</p>
  <details><summary style="font-weight:700;cursor:pointer">⚙️ ${T('Coach settings','Ajustes del entrenador')}</summary><div class="grid2" style="margin-top:8px"><div><label class="lab">${T('Rep speed','Ritmo')}</label>${sel('pwcp',c.pace,[['s',T('Slow','Lento')],['n',T('Normal','Normal')],['f',T('Fast','Rápido')]])}</div><div><label class="lab">${T('Rest between cards','Descanso entre cartas')}</label>${sel('pwcr',c.rest,[0,10,15,20,30,45,60].map(x=>[x,x+' s']))}</div></div>
  <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="pwcc" ${c.count?'checked':''} style="width:22px;height:22px"> ${T('Count every rep out loud','Contar cada repetición en voz alta')}</label><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="pwct" ${c.tips?'checked':''} style="width:22px;height:22px"> ${T('Say how to do each exercise the first time','Explicar cada ejercicio la primera vez')}</label></details></section>`}
 {const r1=rPrison;rPrison=function(){r1();const P=pwSt();try{const secs=[...$('view').querySelectorAll('section.card')],rec=secs.find(x=>/📒/.test(x.textContent));(rec||secs[secs.length-1]).insertAdjacentHTML(rec?'beforebegin':'afterend',pwGallery())}catch(e){}if(iso(new Date())<P.start||!['deck','lad','emom'].includes(PWT))return;const row=$('view').querySelector('[data-pwt]');if(!row)return;
- if(PWV.on&&PWV.mode!==PWT){PWT=PWV.mode;return render()}row.parentElement.insertAdjacentHTML('afterend',pwCoachHTML())}}
+ if(PWV.on&&PWV.mode==='c100')return;if(PWV.on&&PWV.mode!==PWT){PWT=PWV.mode;return render()}row.parentElement.insertAdjacentHTML('afterend',pwCoachHTML())}}
 /* ===== Today workout: hands-free voice coach ===== */
 const GC={on:false,stop:false,pause:false,skip:false,add:0,msg:'',big:'',sub:'',log:null,wl:null,hint:false};
 function gcO(){st.gc=Object.assign({tempo:'n',count:true,tips:true,setup:20,warm:true,fin:true,str:true},st.gc||{});return st.gc}
@@ -2100,7 +2100,7 @@ async function gcRun(){const o=gcO();let c=st.cur;const pl=curPlan(c);
  GC.log=null;
  if(o.fin)await gcFin(pl,st.cur);
  if(o.str)await gcGD('str');
- await gcSpeak(gQ('Workout complete. Great work today!','Entreno completo. ¡Buen trabajo hoy!'));if(st.cur)finishWorkout(false)}
+ {let pr='';try{pr=gcProgress(pl,st.cur)}catch(e){}await gcSpeak(gQ('Workout complete. ','Entreno completo. ')+pr+' '+gQ('Great work today!','¡Buen trabajo hoy!'))}if(st.cur)finishWorkout(false)}
 async function gcStart(){if(GC.on||PWV.on)return;const c=ensureCur();if(!c||c.day==='T'||!curPlan(c))return;Object.assign(GC,{on:true,stop:false,pause:false,skip:false,add:0,log:null,hint:false,restedInto:false});
  try{actx()}catch(e){}pwSay(gQ('Coach on.','Entrenador activado.'));gcWake(true);gcDraw(true);if(tab==='today')rToday();
  try{await gcRun()}catch(e){if(e!=='stop')console.error(e)}
@@ -2118,6 +2118,67 @@ document.addEventListener('input',e=>{const t=e.target;if((t.id!=='gckg'&&t.id!=
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gc]');if(!b)return;e.stopPropagation();const a=b.dataset.gc;
  if(a==='start')gcStart();else if(a==='stop')gcStop();else if(a==='skip'){GC.skip=true;if(GD.s&&GD.s.ph!=='done'){GD.s.paused=false;GD.s.end=Date.now();GD.tick()}}else if(a==='add')GC.add+=30;
  else if(a==='pause'){GC.pause=!GC.pause;try{GC.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}gcDraw(true)}},true);
+/* ===== Daily 100: hands-free coach ===== */
+function c1Co(){st.c1co=Object.assign({what:'both',reps:25,rest:60},st.c1co||{});return st.c1co}
+function c1Day(d){return(st.d100||{})[d]||{}}
+function c1Left(k){return Math.max(0,100-(c1Day(iso(new Date()))[k]||0))}
+async function pwRunC100(){const o=c1Co(),es=C1ES(),ks=o.what==='both'?['pu','su']:[o.what],plan={},extra=ks.every(k=>!c1Left(k));
+ ks.forEach(k=>plan[k]=c1Left(k)||(extra?100:0));const act=ks.filter(k=>plan[k]>0);
+ const tell=act.map(k=>`${plan[k]} ${PWSAY[k][es?1:0]}`).join(pwQ(' and ',' y '));
+ await pwSpeak(pwQ(`Daily 100. Today: ${tell}, in sets of ${o.reps}.`,`100 al día. Hoy: ${tell}, en series de ${o.reps}.`)+(extra?pwQ(' You already did your 100, so these are extra.',' Ya hiciste tus 100, así que estas son extra.'):''));
+ for(const k of act)await pwTip(k);await pwGetReady();
+ const Q=[],rem=Object.assign({},plan),cnt={};while(act.some(k=>rem[k]>0)){for(const k of act)if(rem[k]>0){const n=Math.min(o.reps,rem[k]);rem[k]-=n;cnt[k]=(cnt[k]||0)+1;Q.push([k,n,cnt[k]])}}
+ for(let i=0;i<Q.length;i++){const[k,n,s]=Q[i],sets=cnt[k];pwMsg(`${pwIc(k)} ${pwQ(PWX[k][1],PWX[k][2])} · ${pwQ('set','serie')} ${s}/${sets}`,n);
+  await pwSpeak(pwQ(`Set ${s} of ${sets}. ${n} ${PWSAY[k][0]}. Go!`,`Serie ${s} de ${sets}. ${n} ${PWSAY[k][1]}. ¡Vamos!`));await pwReps(k,n);
+  const was=c1Day(iso(new Date()))[k]||0;pwLog(k,n);save();{const y=scrollY;render();scrollTo(0,y)}
+  if(was<100&&was+n>=100){pwBeep(988,250);setTimeout(()=>pwBeep(1319,350),260);await pwSpeak(k==='pu'?pwQ('100 push-ups done today!','¡100 flexiones hechas hoy!'):pwQ('100 sit-ups done today!','¡100 abdominales hechos hoy!'))}
+  const nx=Q[i+1];if(nx)await pwRest(o.rest,`${nx[1]} ${PWSAY[nx[0]][es?1:0]}`)}
+ await pwSay(c1Talk())}
+function c1Talk(){const es=C1ES(),td=iso(new Date()),y=iso(new Date(Date.now()-864e5)),a=c1Day(td),b=c1Day(y),parts=[];
+ ['pu','su'].forEach(k=>{const n=a[k]||0;if(!n)return;const d=n-(b[k]||0),nm=PWSAY[k][es?1:0];parts.push(`${n} ${nm}`+(b[k]?(d>0?pwQ(`, ${d} more than yesterday`,`, ${d} más que ayer`):d<0?pwQ(`, ${-d} fewer than yesterday`,`, ${-d} menos que ayer`):pwQ(', same as yesterday',', igual que ayer')):''))});
+ return pwQ('Done! Today: ','¡Hecho! Hoy: ')+(parts.join('. ')||'0')+'. '+pwQ('Well done.','Muy bien.')}
+function c1CoachHTML(){const o=c1Co(),c=pwCo(),T=pwQ;if(PWV.on)return PWV.mode==='c100'?pwCoachHTML():'';
+ const sel=(id,v,opt)=>`<select id="${id}" class="in">${opt.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select>`;
+ const lp=c1Left('pu'),ls=c1Left('su');
+ return `<section class="card" style="border:2px solid #1d4ed8"><button type="button" class="btn pri" style="width:100%;font-size:19px;padding:16px;background:#1d4ed8;border-color:#1d4ed8;color:#fff" data-c1co="start">🎧 ${T('Hands-free Daily 100','100 al día manos libres')}</button>
+ <p class="sub" style="margin:8px 0">${T('Headphones in, press once. The voice tells you each set, counts every rep, times your rest and logs everything here by itself.','Cascos puestos, pulsa una vez. La voz te dice cada serie, cuenta cada repetición, controla el descanso y lo apunta todo aquí sola.')} <b>${T('Left today','Faltan hoy')}: ${lp} ${T('push-ups','flexiones')} · ${ls} ${T('sit-ups','abdominales')}</b></p>
+ <div class="grid2"><div><label class="lab">${T('What','Qué')}</label>${sel('c1cw',o.what,[['both',T('Push-ups + sit-ups','Flexiones + abdominales')],['pu',T('Push-ups only','Solo flexiones')],['su',T('Sit-ups only','Solo abdominales')]])}</div><div><label class="lab">${T('Reps per set','Repeticiones por serie')}</label>${sel('c1cr',o.reps,[10,15,20,25,30,40,50].map(x=>[x,x]))}</div><div><label class="lab">${T('Rest between sets','Descanso entre series')}</label>${sel('c1cs',o.rest,[20,30,45,60,90,120].map(x=>[x,x+' s']))}</div><div><label class="lab">${T('Rep speed','Ritmo')}</label>${sel('c1cp',c.pace,[['s',T('Slow','Lento')],['n',T('Normal','Normal')],['f',T('Fast','Rápido')]])}</div></div></section>`}
+{const r3=rC100;rC100=function(){r3();try{const v=$('view'),first=v.querySelector('section.card');if(first)first.insertAdjacentHTML('afterend',c1CoachHTML());v.insertAdjacentHTML('beforeend',wkCard(wkStart(iso(new Date())),true))}catch(e){console.error(e)}}}
+document.addEventListener('change',e=>{if(tab!=='c100')return;const t=e.target,o=c1Co();if(t.id==='c1cw')o.what=t.value;else if(t.id==='c1cr')o.reps=+t.value;else if(t.id==='c1cs')o.rest=+t.value;else if(t.id==='c1cp')pwCo().pace=t.value;else return;save();if(t.id==='c1cw'){const y=scrollY;render();scrollTo(0,y)}});
+document.addEventListener('click',e=>{if(tab!=='c100'||!e.target.closest)return;const b=e.target.closest('[data-c1co],[data-pwco]');if(!b)return;e.stopPropagation();const d=b.dataset;
+ if(d.c1co==='start')pwCoachStart('c100');else if(d.pwco==='stop')pwCoachStop();else if(d.pwco==='pause'){PWV.pause=!PWV.pause;try{PWV.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}const y=scrollY;render();scrollTo(0,y)}},true);
+
+/* ===== Gym: spoken progress at the end ===== */
+function gcProgress(pl,c){const es=C1ES(),L=[];let n=0,F=0;const f=x=>+parseFloat(x)||0;
+ pl.slots.forEach((sl,i)=>{const ss=(c.sets[i]||[]).filter(x=>x&&x.ok);if(!ss.length)return;const lg=(st.log[sl.id]||[]).filter(r=>r.d<c.date),last=lg[lg.length-1];const name=gcN(EX[sl.id][0]);
+  if(!last){F++;return}
+  const kN=Math.max(...ss.map(x=>f(x.kg))),kL=Math.max(0,...last.sets.map(x=>f(x.kg))),rN=ss.reduce((a,x)=>a+f(x.reps),0),rL=last.sets.reduce((a,x)=>a+f(x.reps),0);
+  if(kN>kL){n++;L.push(pwQ(`${name}: ${+(kN-kL).toFixed(1)} kilos more than last time.`,`${name}: ${+(kN-kL).toFixed(1)} kilos más que la última vez.`))}
+  else if(kN===kL&&rN>rL){n++;L.push(pwQ(`${name}: ${rN-rL} more reps than last time.`,`${name}: ${rN-rL} repeticiones más que la última vez.`))}});
+ const vol=pl.slots.reduce((a,sl,i)=>a+(c.sets[i]||[]).filter(x=>x&&x.ok).reduce((b,x)=>b+f(x.kg)*f(x.reps),0),0),prev=(st.sessions||[]).filter(s=>s.day===c.day&&s.d<c.date).pop();
+ let out=L.slice(0,5).join(' ');if(L.length>5)out+=pwQ(` And ${L.length-5} more.`,` Y ${L.length-5} más.`);if(F)out+=' '+(F===1?pwQ('1 new exercise today – that sets your starting point.','1 ejercicio nuevo hoy: ese es tu punto de partida.'):pwQ(`${F} new exercises today – those set your starting points.`,`${F} ejercicios nuevos hoy: esos son tus puntos de partida.`));
+ if(prev&&prev.vol&&vol){const d=Math.round((vol-prev.vol)/prev.vol*100);out+=' '+(d>0?pwQ(`In total you lifted ${d} percent more than last time.`,`En total levantaste un ${d} por ciento más que la última vez.`):d<0?pwQ(`In total ${-d} percent less than last time – that's fine, keep going.`,`En total un ${-d} por ciento menos que la última vez; no pasa nada, sigue.`):pwQ('Same total as last time.','El mismo total que la última vez.'))}
+ if(!n&&!F&&!L.length)out=pwQ('Same as last time. Next time try one more rep on each set.','Igual que la última vez. La próxima intenta una repetición más en cada serie.');
+ return out}
+
+/* ===== Weekly summary ===== */
+function wkStart(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)}
+function wkDays(ws){const a=[],x=new Date(ws+'T12:00:00');for(let i=0;i<7;i++){a.push(iso(x));x.setDate(x.getDate()+1)}return a}
+function wkStats(ws){const D=wkDays(ws),td=iso(new Date()),r={pu:0,su:0,pu100:0,su100:0,gym:0,sets:0,vol:0,min:0,pw:0,pwr:0,days:D.filter(d=>d<=td).length};
+ D.forEach(d=>{const x=c1Day(d);r.pu+=x.pu||0;r.su+=x.su||0;if((x.pu||0)>=100)r.pu100++;if((x.su||0)>=100)r.su100++});
+ (st.sessions||[]).filter(s=>D.includes(s.d)).forEach(s=>{r.gym++;r.sets+=s.sets||0;r.vol+=s.vol||0;r.min+=s.dur||0});
+ ((st.pw&&st.pw.hist)||[]).filter(h=>D.includes(h.d)).forEach(h=>{r.pw++;r.pwr+=h.reps||0});return r}
+function wkText(ws){const a=wkStats(ws),p=new Date(ws+'T12:00:00');p.setDate(p.getDate()-7);const b=wkStats(iso(p)),es=C1ES(),cmp=(x,y)=>y?(x>y?pwQ(`, up ${x-y} on last week`,`, ${x-y} más que la semana pasada`):x<y?pwQ(`, ${y-x} fewer than last week`,`, ${y-x} menos que la semana pasada`):''):'';
+ return pwQ(`Your week. ${a.pu} push-ups${cmp(a.pu,b.pu)}. ${a.su} sit-ups${cmp(a.su,b.su)}. 100 push-ups on ${a.pu100} of 7 days, 100 sit-ups on ${a.su100} of 7 days. ${a.gym} gym workouts, ${a.sets} sets, ${a.vol.toLocaleString()} kilos lifted. ${a.pw} prison workout sessions.`,`Tu semana. ${a.pu} flexiones${cmp(a.pu,b.pu)}. ${a.su} abdominales${cmp(a.su,b.su)}. 100 flexiones en ${a.pu100} de 7 días, 100 abdominales en ${a.su100} de 7 días. ${a.gym} entrenos de gimnasio, ${a.sets} series, ${a.vol.toLocaleString()} kilos levantados. ${a.pw} sesiones de entreno de prisión.`)}
+function wkCard(ws,soFar){const a=wkStats(ws),p=new Date(ws+'T12:00:00');p.setDate(p.getDate()-7);const b=wkStats(iso(p)),T=pwQ,es=C1ES();
+ const D=wkDays(ws),fd=d=>new Date(d+'T12:00:00').toLocaleDateString(es?'es-ES':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+ const ar=(x,y)=>!y?'':x>y?` <span style="color:#16a34a;font-weight:700">▲ ${x-y}</span>`:x<y?` <span style="color:#dc2626;font-weight:700">▼ ${y-x}</span>`:' <span class="sub">=</span>';
+ const row=(ic,l,v,x,y)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #8883"><span>${ic} ${l}</span><span><b>${v}</b>${ar(x,y)}</span></div>`;
+ return `<section class="card" style="border:2px solid #16a34a"><h3 style="margin:0 0 2px">📅 ${soFar?T('This week so far','Esta semana hasta hoy'):T('Your week','Tu semana')}</h3><p class="sub" style="margin:0 0 6px">${fd(D[0])} – ${fd(D[6])} · ${T('arrows = vs last week','flechas = frente a la semana pasada')}</p>
+ ${row('💪',T('Push-ups','Flexiones'),a.pu,a.pu,b.pu)}${row(SUI.replace(/width="\d+"/,'width="18"').replace(/height="\d+"/,'height="18"'),T('Sit-ups','Abdominales'),a.su,a.su,b.su)}${row('💯',T('Days with 100 push-ups','Días con 100 flexiones'),a.pu100+'/7',a.pu100,b.pu100)}${row('💯',T('Days with 100 sit-ups','Días con 100 abdominales'),a.su100+'/7',a.su100,b.su100)}${row('🏋🏾',T('Gym workouts','Entrenos de gimnasio'),a.gym,a.gym,b.gym)}${row('🔢',T('Sets','Series'),a.sets,a.sets,b.sets)}${row('⚖️',T('Kilos lifted','Kilos levantados'),a.vol.toLocaleString(),a.vol,b.vol)}${row('⛓️',T('Prison workout sessions','Sesiones de entreno de prisión'),a.pw,a.pw,b.pw)}
+ <button type="button" class="btn" style="width:100%;margin-top:10px" data-wksay="${ws}">🔊 ${T('Read it to me','Léemelo')}</button></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wksay]');if(!b)return;e.stopPropagation();try{actx()}catch(x){}pwSay(wkText(b.dataset.wksay))},true);
+{const r4=rToday;rToday=function(){r4();try{const dw=new Date().getDay();if(dw!==0&&dw!==1)return;const td=iso(new Date()),ws=dw===0?wkStart(td):wkStart(iso(new Date(Date.now()-864e5)));$('view').insertAdjacentHTML('afterbegin',wkCard(ws,false))}catch(e){console.error(e)}}}
 document.addEventListener('change',e=>{if(tab!=='prison')return;const t=e.target,c=pwCo();if(t.id==='pwcp')c.pace=t.value;else if(t.id==='pwcr')c.rest=+t.value;else if(t.id==='pwcc')c.count=t.checked;else if(t.id==='pwct')c.tips=t.checked;else return;save()});
 document.addEventListener('click',e=>{if(tab!=='prison'||!e.target.closest)return;const b=e.target.closest('[data-pwco],[data-pwstop],[data-pwladend],[data-pwemend],[data-pwt]');if(!b)return;const d=b.dataset;
  if(d.pwco==='start'){e.stopPropagation();pwCoachStart(PWT)}else if(d.pwco==='stop'){e.stopPropagation();pwCoachStop()}else if(d.pwco==='pause'){e.stopPropagation();PWV.pause=!PWV.pause;try{PWV.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}pwSay(PWV.pause?pwQ('Paused','Pausa'):pwQ('Go','Vamos'),true);const y=scrollY;render();scrollTo(0,y)}
