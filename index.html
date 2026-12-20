@@ -2644,7 +2644,7 @@ const NGA=(()=>{
  const xsA=W(FS,{le:[86,54],lh:[60,52],re:[98,62],rh:[86,54]}),xsB=SH(xsA,0,1,['lf','rf','lk','rk','p']);
  const knA=P([38,132,50,134,92,136,66,120,84,112,65,120,83,112,86,112,100,108,85,112,99,108]),knB=W(knA,{lk:[90,114],lf:[104,112],rk:[89,114],rf:[103,112]});
  const brA2=P([38,132,50,134,92,136,60,138,74,140,60,138,74,140,116,136,140,136,115,136,139,136]),brB2=SH(brA2,0,-1,['p','lk','lf','rk','rf','h']);
- const lsA=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[94,92],lf:[110,76]}),lsB=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[96,112],lf:[122,108]});
+ const lsA=W(S,{le:[70,72],lh:[76,88],re:[90,62],rh:[100,74],lk:[102,104],lf:[124,116],rk:[79,113],rf:[79,140]}),lsB=W(S,{le:[70,72],lh:[76,88],re:[90,62],rh:[100,74],lk:[62,106],lf:[44,124],rk:[79,113],rf:[79,140]}),lsM=W(lsA,{lk:[81,113],lf:[82,136]});
  // ---- extra, exercise-specific poses ----
  const gsA=W(S,{le:[88,60],lh:[92,52],re:[87,60],rh:[91,52]}),gsB=W(sqB,{le:[100,84],lh:[104,74],re:[99,84],rh:[103,74]});
  const bsA=W(S,{le:[70,52],lh:[78,40],re:[69,52],rh:[77,40]}),bsB=W(sqB,{h:[92,56],n:[88,68],le:[78,78],lh:[86,66],re:[77,78],rh:[85,66]});
@@ -2804,7 +2804,7 @@ const NGA=(()=>{
   doorchest:{k:[dcA,dcB,dcB,dcA],t:[1.2,1.4,1.2],hold:1,pr:'frame'},
   knees:{k:[knA,knB],t:[1.5,1.5],hold:1,face:L,lie:1},
   breath:{k:[brA2,brB2],t:[2,2],hold:1,face:L,lie:1},
-  legswing:{k:[lsA,lsB],t:[.6,.6],pr:'wallr'}
+  legswing:{k:[lsM,lsA,lsM,lsB,lsM],t:[.35,.35,.35,.35],pr:'post'}
  };
  return {D,K};
 })();
@@ -2880,7 +2880,7 @@ function ngAnimBox(pat,title,name){if(!pat||!NGA.D[pat])return'';const es=C1ES()
   if(has('rail'))R(40,132,80,9,C.plate),LN(108,132,112,60,4),LN(104,60,118,60,4);
   if(has('rowerm'))LN(30,126,140,126,4,C.met),mk(g0,'circle',{cx:130,cy:116,r:12,fill:C.plate}),R(54,118,22,6);
   if(has('cablefly'))LN(14,8,14,141,4,C.met2),LN(146,8,146,141,4,C.met2),R(8,100,12,40,C.plate),R(140,100,12,40,C.plate);
-  if(has('rack'))LN(124,20,124,141,4,C.met2),LN(118,48,130,48,3);
+  if(has('post'))LN(102,20,102,141,5,C.met2),LN(94,141,110,141,3);if(has('rack'))LN(124,20,124,141,4,C.met2),LN(118,48,130,48,3);
   const o={d,pr,g:mk(s,'g',{}),dyn:[]};
   // dynamic props (behind body)
   const back=mk(o.g,'g',{});
