@@ -1646,7 +1646,7 @@ function libList(){const L=libMatch(),shown=L.slice(0,libN);
  ${L.length>libN?`<button type="button" class="btn wide" style="margin-top:10px" data-act="libmore">Show more (${L.length-libN} left)</button>`:''}</section>`}
 const libSel=(k,lab,obj)=>`<div><label for="lf-${k}">${lab}</label><select class="in" id="lf-${k}">${[['','All'],...Object.entries(obj).map(([v,l])=>[v,Array.isArray(l)?l[0]:l])].map(([v,l])=>`<option value="${v}" ${libF[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
 function rLib(){const n=libAll().length;
- $('view').innerHTML=`<section class="card"><h2>Exercise library</h2><p class="sub">${n} exercises with pictures – gym machines, cables, free weights, bodyweight, stretches and more. Tap one for the how-to steps and a video.</p>
+ $('view').innerHTML=`<section class="card"><h2>Exercise library</h2><p class="sub">${C1ES()?`${n} ejercicios con fotos: máquinas, poleas, pesos libres, peso corporal, estiramientos y más. Toca uno para ver los pasos y un vídeo.`:`${n} exercises with pictures – gym machines, cables, free weights, bodyweight, stretches and more. Tap one for the how-to steps and a video.`}</p>
  <input class="in" id="libq" style="margin-top:10px" placeholder="Search, e.g. chest press, squat, lat" value="${esc(libQ)}" aria-label="Search exercises" type="search">
  <div class="chips" style="margin-top:10px">${[['','All'],['machine','Machines'],['cable','Cables'],['dumbbell','Dumbbells'],['barbell','Barbell'],['body','Bodyweight']].map(([v,l])=>`<button type="button" class="chip ${libF.eq===v?'on':''}" data-act="libeq" data-v="${v}">${l}</button>`).join('')}</div>
  <div class="lfil">${libSel('mus','Muscle',MUSG)}${libSel('eq','Equipment',EQG)}${libSel('ty','Type',TYG)}${libSel('lv','Level',{beginner:'Beginner',intermediate:'Intermediate',expert:'Expert'})}</div>
@@ -2623,8 +2623,8 @@ const MG=[['Chest','Pecho','🫁',/chest/],['Back','Espalda','🔙',/(^|\s)back|
 function musWeek(){const from=(()=>{const d=new Date();d.setDate(d.getDate()-6);return iso(d)})(),n={};MG.forEach(g=>n[g[0]]=0);
  Object.entries(st.log||{}).forEach(([id,L])=>{const e=EX[id];if(!e||!['str','cal','core'].includes(e[1]))return;const mus=String(e[2]).toLowerCase();
   (L||[]).forEach(r=>{if(!r||r.d<from)return;const k=(r.sets||[]).length;MG.forEach(g=>{if(g[3].test(mus))n[g[0]]+=k})})});return n}
-function musCard(){const es=typeof lang!=='undefined'&&lang==='es',n=musWeek(),tot=Object.values(n).reduce((a,b)=>a+b,0);
- const low=MG.filter(g=>n[g[0]]<6).map(g=>g[es?1:0]);
+function musCard(){const es=C1ES(),n=musWeek(),tot=Object.values(n).reduce((a,b)=>a+b,0);
+ const low=MG.filter(g=>n[g[0]]<10).map(g=>g[es?1:0]);
  return`<section class="card"><h2>💪 ${es?'Equilibrio muscular (7 días)':'Muscle balance (last 7 days)'}</h2><p class="sub">${es?'Series trabajadas por grupo. Objetivo para crecer: 10–20 series por semana.':'Working sets per muscle group. To build muscle aim for 10–20 sets a week.'}</p>
  ${MG.map(g=>{const v=n[g[0]],c=v>=10?'#16a34a':v>=6?'#f59e0b':'#dc2626';return`<div style="display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:6px 0"><span>${g[2]} ${g[es?1:0]}</span><div style="height:12px;border-radius:7px;background:#8883;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,v/20*100)}%;background:${c}"></i></div><b style="text-align:right">${v}</b></div>`}).join('')}
  <p style="margin:10px 0 0;font-weight:700">${!tot?(es?'Aún no hay series esta semana – ¡a entrenar!':'No sets logged this week yet – let’s go!'):low.length?(es?'⚠️ Poco trabajo esta semana: ':'⚠️ Needs more work this week: ')+low.join(', '):(es?'✅ ¡Semana equilibrada!':'✅ Nicely balanced week!')}</p></section>`}
