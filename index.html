@@ -1364,7 +1364,7 @@ function techOpen(id){const E=EX[id];if(!E)return;TV.id=id;TV.i=0;TV.play=true;c
   <button type="button" data-tv="prev" aria-label="Previous" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:#000a;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px">‹</button>
   <button type="button" data-tv="next" aria-label="Next" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#000a;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px">›</button></div>
   <div style="display:flex;justify-content:center;gap:8px;align-items:center">${slides.map((s,i)=>`<button type="button" data-tv="go" data-i="${i}" class="tvdot" style="border:0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px">${s[1]}</button>`).join('')}<button type="button" data-tv="play" id="tvplay" class="btn" style="padding:6px 12px;font-size:14px">Ⅱ</button></div><p class="sub" style="text-align:center;margin:4px 0 0;font-size:13px">${L.sw}</p>`:''}
- ${ngAnimBox(ngPat(E[0]))}
+ ${ngAnimBox(ngPatId(id,E[0]),'',E[0])}
  <div class="card" style="margin-top:12px;border-left:5px solid var(--acc,#d8343a)"><p style="margin:0"><b>💡 ${L.k}:</b> ${esc(E[3])}</p></div>
  ${[['🧍',L.s,P.s],['✋',L.h,P.h],['🔙',L.b,P.b],['🦵',L.l,P.l],['🌬️',L.br,P.br]].map(([i,t,x])=>`<div class="card" style="margin:8px 0;display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px;line-height:1;width:36px;flex:none;text-align:center">${i}</span><div><b>${t}</b><p style="margin:2px 0 0">${esc(x)}</p></div></div>`).join('')}
  <div class="card" style="margin:8px 0;background:rgba(216,52,58,.12);border:2px solid rgba(216,52,58,.55);border-left:6px solid #d8343a"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span style="font-size:28px;line-height:1;width:36px;flex:none;text-align:center">⚠️</span><b style="font-size:18px;color:light-dark(#b3202a,#ff6b6b)">${L.a}</b></div>${P.a.map(x=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 8px 6px"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#d8343a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px">✕</span><span>${esc(x)}</span></div>`).join('')}</div>
@@ -1656,11 +1656,11 @@ function rLib(){const n=libAll().length;
  <div id="libl">${libList()}</div>`}
 const modalTop=()=>requestAnimationFrame(()=>document.querySelectorAll('#modal,#modal *').forEach(el=>{if(el.scrollTop)el.scrollTop=0}));
 function libOpen(src,id){setTimeout(modalTop,0);
- if(src==='own'){const E=EX[id];modal(`${pic(id,1)}<h2 style="font-size:28px;text-transform:uppercase">${esc(E[0])}</h2><p class="sub">${esc(E[2])} · in your plans</p>${ngAnimBox(ngPat(E[0]))}<p>${esc(E[3])}</p><div class="row">${ytBtn(E[0])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`);return}
+ if(src==='own'){const E=EX[id];modal(`${pic(id,1)}<h2 style="font-size:28px;text-transform:uppercase">${esc(E[0])}</h2><p class="sub">${esc(E[2])} · in your plans</p>${ngAnimBox(ngPatId(id,E[0]),'',E[0])}<p>${esc(E[3])}</p><div class="row">${ytBtn(E[0])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`);return}
  const e=FL[+id],lv=e[4]?e[4][0].toUpperCase()+e[4].slice(1):'';
  modal(`${flPic(e,1)}<h2 style="font-size:26px;text-transform:uppercase">${esc(e[1])}</h2>
  <p class="sub">${esc(EQG[eqOf(e[3],e[1])])}${lv?' · '+lv:''}${e[2]?' · '+esc(TYG[e[2]==='olympic weightlifting'?'olympic':e[2]]||e[2]):''}</p>
- <div class="mus">${e[5].map(m=>`<span>${esc(MUSN[m]||m)}</span>`).join('')}${e[6].map(m=>`<span class="s">${esc(MUSN[m]||m)}</span>`).join('')}</div>${ngAnimBox(ngPat(e[1]))}
+ <div class="mus">${e[5].map(m=>`<span>${esc(MUSN[m]||m)}</span>`).join('')}${e[6].map(m=>`<span class="s">${esc(MUSN[m]||m)}</span>`).join('')}</div>${ngAnimBox(ngPat(e[1]),'',e[1])}
  ${e[7].length?`<h3 style="margin-top:10px">How to do it</h3><ol class="steps2">${e[7].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
  <p class="sub">Photos flip between the start and end position. Bold = main muscles, grey = helping muscles.</p>
  <div class="row" style="margin-top:8px">${ytBtn(e[1])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`)}
@@ -2634,8 +2634,8 @@ const NGA=(()=>{
  const beaB=W(beaA,{le:[46,122],lh:[38,140],rk:[96,124],rf:[116,140]});
  const twA=P([62,78,66,92,80,128,78,106,94,114,77,106,93,114,100,112,118,118,99,112,117,118]);
  const twB=W(twA,{le:[64,110],lh:[72,124],re:[63,110],rh:[71,124]});
- const hsA=P([84,80,80,94,70,136,92,118,96,126,91,118,95,126,96,138,120,138,95,138,119,138]);
- const hsB=P([104,104,92,106,70,136,104,118,118,128,103,118,117,128,96,138,120,138,95,138,119,138]);
+ const hsA2=P([84,80,80,94,70,136,92,118,96,126,91,118,95,126,96,138,120,138,95,138,119,138]);
+ const hsB2=P([104,104,92,106,70,136,104,118,118,128,103,118,117,128,96,138,120,138,95,138,119,138]);
  const qdA=W(S,{lk:[82,114],lf:[70,96],le:[74,74],lh:[70,96],re:[98,56],rh:[112,50]}),qdB=SH(qdA,0,1);
  const hfA=P([84,48,82,62,80,108,82,84,84,106,81,84,83,106,102,108,104,140,72,138,48,138]);
  const hfB=W(hfA,{h:[90,50],n:[88,64],p:[86,110],le:[88,86],lh:[90,108],re:[87,86],rh:[89,108]});
@@ -2645,138 +2645,303 @@ const NGA=(()=>{
  const knA=P([38,132,50,134,92,136,66,120,84,112,65,120,83,112,86,112,100,108,85,112,99,108]),knB=W(knA,{lk:[90,114],lf:[104,112],rk:[89,114],rf:[103,112]});
  const brA2=P([38,132,50,134,92,136,60,138,74,140,60,138,74,140,116,136,140,136,115,136,139,136]),brB2=SH(brA2,0,-1,['p','lk','lf','rk','rf','h']);
  const lsA=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[94,92],lf:[110,76]}),lsB=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[96,112],lf:[122,108]});
+ // ---- extra, exercise-specific poses ----
+ const gsA=W(S,{le:[88,60],lh:[92,52],re:[87,60],rh:[91,52]}),gsB=W(sqB,{le:[100,84],lh:[104,74],re:[99,84],rh:[103,74]});
+ const bsA=W(S,{le:[70,52],lh:[78,40],re:[69,52],rh:[77,40]}),bsB=W(sqB,{h:[92,56],n:[88,68],le:[78,78],lh:[86,66],re:[77,78],rh:[85,66]});
+ const dsA=W(S,{lh:[82,86],rh:[81,86]}),dsB=W(sqB,{le:[90,90],lh:[92,112],re:[89,90],rh:[91,112]});
+ const piA=W(S,{lk:[96,106],lf:[112,112],le:[96,50],lh:[112,48],re:[95,50],rh:[111,48]});
+ const piB=P([92,62,88,76,70,112,106,74,124,72,105,74,123,72,106,116,132,112,90,114,80,140]);
+ const dlA=W(S,{lh:[84,86],rh:[83,86]});
+ const dlB=P([110,62,98,74,68,100,97,98,96,120,96,98,95,120,90,112,80,140,89,112,79,140]);
+ const tdB=P([94,54,88,66,70,104,88,90,88,114,87,90,87,114,92,114,82,140,91,114,81,140]);
+ const lnA=S,lnB=luB,lnC=W(luB,{lk:[72,128],lf:[52,138],rk:[104,106],rf:[104,140]});
+ const lnDA=W(S,{lh:[82,86],rh:[81,86]}),lnDB=W(luB,{le:[80,82],lh:[81,104],re:[79,82],rh:[80,104]}),lnDC=W(lnDB,{lk:[72,128],lf:[52,138],rk:[104,106],rf:[104,140]});
+ const rlB=P([78,44,78,58,78,104,66,82,78,102,65,82,77,102,96,110,92,140,62,128,44,138]);
+ const tjB=SH(W(S,{lk:[98,84],lf:[86,104],rk:[97,84],rf:[85,104],le:[96,66],lh:[100,84],re:[95,66],rh:[99,84]}),0,-22);
+ const htA=P([40,92,52,98,82,122,56,116,62,122,55,116,61,122,104,100,110,140,103,100,109,140]);
+ const htB=P([40,92,52,98,86,100,56,116,62,122,55,116,61,122,108,98,110,140,107,98,109,140]);
+ const sgA=W(brdA,{lk:[106,104],lf:[128,98]}),sgB=W(brdB,{lk:[108,96],lf:[130,90]});
+ const ptB=W(brdA,{p:[82,128],lk:[102,110],rk:[101,110]});
+ const cpA=P([66,48,64,62,64,104,56,78,80,72,55,78,79,72,90,104,92,140,89,104,91,140]);
+ const cpB=W(cpA,{le:[86,64],lh:[110,64],re:[85,64],rh:[109,64]});
+ const fpA2=P([40,128,52,132,94,134,64,120,64,98,63,120,63,98,104,112,118,140,103,112,117,140]);
+ const fpB2=W(fpA2,{le:[64,138],lh:[60,118],re:[63,138],rh:[59,118]});
+ const ipA=P([48,86,58,92,98,116,54,102,50,112,55,102,51,112,120,128,142,138,120,128,142,138]);
+ const ipB=P([46,100,56,104,98,122,68,100,50,112,69,100,51,112,120,131,142,138,120,131,142,138]);
+ const hsA=P([44,118,44,104,44,58,44,122,44,140,45,122,45,140,44,32,44,8,45,32,45,8]);
+ const hsB=P([46,134,48,120,46,76,60,128,44,140,61,128,45,140,46,50,46,26,47,50,47,26]);
+ const ppA=W(S,{le:[94,58],lh:[90,42],re:[93,58],rh:[89,42]}),ppB=SH(W(ppA,{lk:[88,112],lf:[80,140],rk:[87,112],rf:[79,140]}),0,6,['lf','rf']),ppC=W(S,{le:[86,20],lh:[84,0],re:[85,20],rh:[83,0]});
+ const bdpA=P([74,76,68,90,70,118,62,98,56,108,61,98,55,108,98,116,106,140,97,116,105,140]);
+ const bdpB=P([74,92,68,106,70,132,52,104,56,108,51,104,55,108,98,126,108,140,97,126,107,140]);
+ const ovA=W(S,{le:[86,18],lh:[74,32],re:[94,26],rh:[86,18]}),ovB=SH(ovA,0,1,['lf','rf','lk','rk','p']);
+ const irA=P([50,128,62,124,100,132,61,107,60,90,62,107,61,90,122,136,142,138,122,136,142,138]);
+ const irB=P([52,98,64,102,100,120,80,98,60,90,81,98,61,90,122,130,142,138,122,130,142,138]);
+ const orA=P([44,86,56,92,96,96,57,110,58,128,50,100,50,108,102,140,104,140,96,108,112,108]);
+ const orB=W(orA,{le:[72,90],lh:[66,110]});
+ const baA=W(FS,{le:[70,50],lh:[66,46],re:[90,50],rh:[94,46]}),baB=W(FS,{le:[58,46],lh:[40,46],re:[102,46],rh:[120,46]});
+ const faA=W(S,{lh:[82,88],rh:[81,88],lk:[92,112],lf:[98,140],rk:[72,113],rf:[66,140]}),faB=W(S,{lh:[82,88],rh:[81,88],lk:[72,113],lf:[66,140],rk:[92,112],rf:[98,140]});
+ const hkA=P([82,30,80,44,80,90,82,26,82,8,81,26,81,8,80,114,80,136,79,114,79,136]);
+ const hkB=W(hkA,{lk:[102,84],lf:[98,108],rk:[101,84],rf:[97,108]});
+ const rcA=W(lgA,{lk:[94,112],lf:[116,112],rk:[93,112],rf:[115,112],le:[60,138],lh:[74,140]});
+ const rcB=W(rcA,{p:[88,128],lk:[80,98],lf:[98,90],rk:[79,98],rf:[97,90]});
+ const flkA=W(lgA,{lf:[140,126],rf:[140,138]}),flkB=W(lgA,{lf:[140,138],rf:[140,126]});
+ const cuuA=W(lgA,{lk:[106,114],lf:[124,140]}),cuuB=W(cuuA,{h:[46,122],n:[56,128]});
+ const kcA=W(kbB,{}),kcB=W(S,{le:[86,62],lh:[92,48],re:[85,62],rh:[91,48]});
+ const msA=SH(W(S,{le:[84,18],lh:[86,0],re:[83,18],rh:[85,0]}),0,-4,['lf','rf']),msB=P([112,82,100,84,68,100,104,106,104,128,103,106,103,128,90,114,82,140,89,114,81,140]);
+ const wkA=W(S,{le:[86,62],lh:[92,80],re:[74,62],rh:[70,80],lk:[88,113],lf:[94,140],rk:[74,113],rf:[68,140]}),wkB=W(S,{le:[74,62],lh:[70,80],re:[86,62],rh:[92,80],lk:[74,113],lf:[68,140],rk:[88,113],rf:[94,140]});
+ const wgA=P([116,90,104,96,82,110,104,118,104,138,103,118,103,138,104,112,106,140,64,124,40,138]);
+ const wgB=W(wgA,{h:[110,82],le:[104,76],lh:[106,56]});
+ const acA=W(FS,{le:[58,42],lh:[38,40],re:[102,42],rh:[122,40]}),acB=W(FS,{le:[58,38],lh:[40,30],re:[102,38],rh:[120,30]}),acC=W(FS,{le:[58,42],lh:[36,46],re:[102,42],rh:[124,46]}),acD=W(FS,{le:[58,46],lh:[40,52],re:[102,46],rh:[120,52]});
+ const iwA=SH(S,30,0),iwB=P([126,126,122,114,110,84,124,128,126,140,123,128,125,140,110,112,110,140,109,112,109,140]),iwC=P([60,118,68,116,96,96,62,128,58,140,61,128,57,140,104,118,110,140,103,118,109,140]),iwD=SH(puA,-32,0);
+ const dcA=W(S,{le:[62,42],lh:[60,22],h:[84,26],n:[82,40]}),dcB=W(dcA,{h:[90,28],n:[88,42],p:[84,86]});
+ const slA=W(S,{lh:[82,86],rh:[81,86],rk:[80,113],rf:[80,140],lk:[82,112],lf:[84,138]}),slB=P([116,60,104,66,72,90,104,88,104,110,103,88,103,110,48,96,24,100,76,114,74,140]);
+ const scA=W(leB,{}),scB=W(leA,{lf:[80,124],rf:[79,124]});
+ const L=-1,F=0; // face: 1 right (default), -1 left, 0 front
  const D={
   squat:{k:[sqA,sqB,sqB,sqA,sqA],t:[1,.3,1,.5]},
-  lunge:{k:[luA,luB,luB,luA,luA],t:[1,.3,1,.5]},
+  gsquat:{k:[gsA,gsB,gsB,gsA,gsA],t:[1,.3,1,.5],pr:'dbv'},
+  bsquat:{k:[bsA,bsB,bsB,bsA,bsA],t:[1.1,.3,1.1,.5],pr:'bbn,rack'},
+  dbsquat:{k:[dsA,dsB,dsB,dsA,dsA],t:[1,.3,1,.5],pr:'db'},
+  pistol:{k:[piA,piB,piB,piA,piA],t:[1.2,.3,1.2,.5]},
+  lunge:{k:[lnA,lnB,lnA,lnC,lnA],t:[.9,.9,.9,.9]},
+  dblunge:{k:[lnDA,lnDB,lnDA,lnDC,lnDA],t:[.9,.9,.9,.9],pr:'db'},
+  revlunge:{k:[S,rlB,rlB,S,S],t:[.9,.3,.9,.5]},
   hinge:{k:[hiA,hiB,hiB,hiA,hiA],t:[1.1,.3,1,.5],pr:'bb'},
+  dbhinge:{k:[dlA,hiB,hiB,dlA,dlA],t:[1.1,.3,1,.5],pr:'db'},
+  deadlift:{k:[dlA,dlB,dlB,dlA,dlA],t:[1,.3,1,.5],pr:'bb'},
+  dbdeadlift:{k:[dlA,dlB,dlB,dlA,dlA],t:[1,.3,1,.5],pr:'db'},
+  trapdl:{k:[dlA,tdB,tdB,dlA,dlA],t:[1,.3,1,.5],pr:'trap'},
+  sldl:{k:[slA,slB,slB,slA,slA],t:[1.1,.4,1.1,.5],pr:'db'},
   kbswing:{k:[kbB,kbA,kbB],t:[.55,.55],pr:'kb'},
-  pushup:{k:[puA,puB,puB,puA,puA],t:[.9,.2,.8,.5]},
-  plank:{k:[plA,SH(plA,0,1)],t:[1.5,1.5],hold:1},
-  sideplank:{k:[spA,spB,spA],t:[1.2,1.2],hold:1},
-  pike:{k:[pkA,pkB,pkB,pkA,pkA],t:[.9,.3,.9,.5]},
-  bench:{k:[beA,beB,beB,beA,beA],t:[1,.2,.9,.5],pr:'bench,bb'},
-  fly:{k:[flA,flB,flB,flA,flA],t:[1,.3,1,.4]},
-  ohp:{k:[ohA,ohB,ohB,ohA,ohA],t:[.9,.3,1,.4],pr:'db'},
-  latraise:{k:[lrA,lrB,lrB,lrA,lrA],t:[1,.3,1,.4],pr:'db'},
+  dbswing:{k:[kbB,kbA,kbB],t:[.55,.55],pr:'dbv'},
+  kbclean:{k:[kcA,kcB,kcB,kcA],t:[.5,.6,.5],pr:'kb'},
+  ballslam:{k:[msA,msB,msB,msA],t:[.45,.5,.7],pr:'ball'},
+  pushup:{k:[puA,puB,puB,puA,puA],t:[.9,.2,.8,.5],face:L},
+  inclinepu:{k:[ipA,ipB,ipB,ipA,ipA],t:[.9,.2,.8,.5],face:L,pr:'benchL'},
+  hspu:{k:[hsA,hsB,hsB,hsA,hsA],t:[1,.3,1,.5],face:L,inv:1,pr:'wallL'},
+  plank:{k:[plA,SH(plA,0,1)],t:[1.5,1.5],hold:1,face:L},
+  sideplank:{k:[spA,spB,spA],t:[1.2,1.2],hold:1,face:L},
+  pike:{k:[pkA,pkB,pkB,pkA,pkA],t:[.9,.3,.9,.5],face:L},
+  inchworm:{k:[iwA,iwB,iwC,iwD,iwD,iwC,iwB,iwA],t:[.8,.8,.8,.6,.8,.8,.8,.6],face:L},
+  bench:{k:[beA,beB,beB,beA,beA],t:[1,.2,.9,.5],pr:'bench,bbv',face:L,lie:1},
+  dbbench:{k:[beA,beB,beB,beA,beA],t:[1,.2,.9,.5],pr:'bench,dbv',face:L,lie:1},
+  floorpress:{k:[fpA2,fpB2,fpB2,fpA2,fpA2],t:[1,.2,.9,.5],pr:'dbv',face:L,lie:1},
+  chestpress:{k:[cpA,cpB,cpB,cpA,cpA],t:[1,.3,1,.5],pr:'seatback,handles'},
+  fly:{k:[flA,flB,flB,flA,flA],t:[1,.3,1,.4],face:F,pr:'cablefly'},
+  ohp:{k:[ohA,ohB,ohB,ohA,ohA],t:[.9,.3,1,.4],pr:'dbf',face:F},
+  pushpress:{k:[ppA,ppB,ppC,ppC,ppA,ppA],t:[.35,.4,.6,.8,.5],pr:'bbv'},
+  dbpushpress:{k:[ppA,ppB,ppC,ppC,ppA,ppA],t:[.35,.4,.6,.8,.5],pr:'dbv'},
+  latraise:{k:[lrA,lrB,lrB,lrA,lrA],t:[1,.3,1,.4],pr:'dbf',face:F},
   frontraise:{k:[frA,frB,frB,frA,frA],t:[1,.3,1,.4],pr:'db'},
-  pullup:{k:[pupA,pupB,pupB,pupA,pupA],t:[1,.3,1,.4],pr:'bar'},
-  pulldown:{k:[pdA,pdB,pdB,pdA,pdA],t:[1,.3,1,.4],pr:'seat,hbar'},
-  row:{k:[roA,roB,roB,roA,roA],t:[.9,.3,1,.4],pr:'cable'},
+  armcirc:{k:[acA,acB,acC,acD,acA],t:[.3,.3,.3,.3],face:F},
+  bandpa:{k:[baA,baB,baB,baA,baA],t:[.9,.4,.9,.4],face:F,pr:'band'},
+  pullup:{k:[pupA,pupB,pupB,pupA,pupA],t:[1,.3,1,.4],pr:'bar',face:F},
+  pulldown:{k:[pdA,pdB,pdB,pdA,pdA],t:[1,.3,1,.4],pr:'seat,hbar,stack',face:F},
+  row:{k:[roA,roB,roB,roA,roA],t:[.9,.3,1,.4],pr:'cable,stackR,rowbench'},
   bentrow:{k:[brA,brB,brB,brA,brA],t:[.9,.3,1,.4],pr:'db'},
+  onearmrow:{k:[orA,orB,orB,orA,orA],t:[.9,.3,1,.4],pr:'bench,db',face:L},
+  invrow:{k:[irA,irB,irB,irA,irA],t:[.9,.3,1,.4],pr:'lowbar',face:L},
+  facepull:{k:[fpA,fpB,fpB,fpA],t:[.8,.4,.8],pr:'cable2,stackR'},
+  shrug:{k:[shA,shB,shB,shA],t:[.6,.5,.6],pr:'dbf',face:F},
   curl:{k:[cuA,cuB,cuB,cuA,cuA],t:[.9,.3,1,.4],pr:'db'},
-  tricep:{k:[trA,trB,trB,trA,trA],t:[.9,.3,1,.4],pr:'cableup'},
+  tricep:{k:[trA,trB,trB,trA,trA],t:[.9,.3,1,.4],pr:'cableup,stackR'},
   dips:{k:[diA,diB,diB,diA,diA],t:[1,.2,.9,.4],pr:'dipbars'},
-  legpress:{k:[lpA,lpB,lpB,lpA,lpA],t:[1,.2,1,.4],pr:'plate'},
-  legext:{k:[leA,leB,leB,leA,leA],t:[.9,.4,1,.4],pr:'seat2'},
-  legcurl:{k:[lcA,lcB,lcB,lcA,lcA],t:[.9,.3,1,.4],pr:'bench2'},
+  benchdip:{k:[bdpA,bdpB,bdpB,bdpA,bdpA],t:[1,.2,.9,.4],pr:'benchB'},
+  legpress:{k:[lpA,lpB,lpB,lpA,lpA],t:[1,.2,1,.4],pr:'plate,lpseat'},
+  legext:{k:[leA,leB,leB,leA,leA],t:[.9,.4,1,.4],pr:'seat2,pad'},
+  legcurl:{k:[lcA,lcB,lcB,lcA,lcA],t:[.9,.3,1,.4],pr:'bench2,pad',face:L},
+  seatcurl:{k:[scA,scB,scB,scA,scA],t:[.9,.4,1,.4],pr:'seat2,pad'},
   calf:{k:[caA,caB,caB,caA,caA],t:[.6,.4,.8,.4]},
-  bridge:{k:[brdA,brdB,brdB,brdA,brdA],t:[.9,.6,.9,.4]},
-  situp:{k:[suA,suB,suA],t:[1,1]},
-  crunch:{k:[suA,crB,crB,suA],t:[.8,.3,.8]},
-  legraise:{k:[lgA,lgB,lgB,lgA,lgA],t:[1,.2,1.2,.4]},
-  hollow:{k:[hoA,hoB],t:[1.5,1.5],hold:1},
-  superman:{k:[smA,smB,smB,smA,smA],t:[.8,1,.8,.5]},
-  deadbug:{k:[dbA,dbB,dbA,dbC,dbA],t:[1,1,1,1]},
-  birddog:{k:[bdA,bdB,bdB,bdA,bdA],t:[1,1,1,.5]},
-  catcow:{k:[ccA,ccB,ccA],t:[1.6,1.6]},
-  child:{k:[chA,chB],t:[1.6,1.6],hold:1},
-  mtc:{k:[mcA,mcB],t:[.3,.3]},
-  burpee:{k:[S,M(crouch),puA,M(crouch),jumpUp,S],t:[.5,.4,.4,.4,.5,.4]},
-  jj:{k:[jjA,jjB],t:[.4,.4]},
+  bridge:{k:[brdA,brdB,brdB,brdA,brdA],t:[.9,.6,.9,.4],face:L,lie:1},
+  slbridge:{k:[sgA,sgB,sgB,sgA,sgA],t:[.9,.6,.9,.4],face:L,lie:1},
+  pelvictilt:{k:[brdA,ptB,ptB,brdA],t:[1,.6,1],face:L,lie:1},
+  hipthrust:{k:[htA,htB,htB,htA,htA],t:[.9,.5,.9,.4],pr:'thrustbench,bbhip',face:L},
+  situp:{k:[suA,suB,suA],t:[1,1],face:L,lie:1},
+  crunch:{k:[suA,crB,crB,suA],t:[.8,.3,.8],face:L,lie:1},
+  curlup:{k:[cuuA,cuuB,cuuB,cuuA],t:[.9,1,.9],face:L,lie:1},
+  legraise:{k:[lgA,lgB,lgB,lgA,lgA],t:[1,.2,1.2,.4],face:L,lie:1},
+  revcrunch:{k:[rcA,rcB,rcB,rcA],t:[.8,.3,.9],face:L,lie:1},
+  flutter:{k:[flkA,flkB],t:[.35,.35],face:L,lie:1},
+  hangknee:{k:[hkA,hkB,hkB,hkA,hkA],t:[.9,.3,1,.4],pr:'barS'},
+  hollow:{k:[hoA,hoB],t:[1.5,1.5],hold:1,face:L,lie:1},
+  superman:{k:[smA,smB,smB,smA,smA],t:[.8,1,.8,.5],face:L,prone:1},
+  deadbug:{k:[dbA,dbB,dbA,dbC,dbA],t:[1,1,1,1],face:L,lie:1},
+  birddog:{k:[bdA,bdB,bdB,bdA,bdA],t:[1,1,1,.5],face:L},
+  catcow:{k:[ccA,ccB,ccA],t:[1.6,1.6],face:L},
+  child:{k:[chA,chB],t:[1.6,1.6],hold:1,face:L},
+  mtc:{k:[mcA,mcB],t:[.3,.3],face:L},
+  burpee:{k:[S,M(crouch),puA,M(crouch),jumpUp,S],t:[.5,.4,.4,.4,.5,.4],face:L},
+  jj:{k:[jjA,jjB],t:[.4,.4],face:F},
   run:{k:[ruA,ruB],t:[.32,.32]},
+  treadwalk:{k:[wkA,wkB],t:[.55,.55],pr:'treadmill'},
+  farmer:{k:[faA,faB],t:[.5,.5],pr:'dbHeavy'},
   march:{k:[maA,maB],t:[.5,.5]},
+  stairmill:{k:[maA,maB],t:[.45,.45],pr:'rail'},
   butt:{k:[bkA,bkB],t:[.3,.3]},
   jumpsquat:{k:[sqB,jsB,S,sqB],t:[.35,.4,.35,.6]},
+  tuckjump:{k:[sqB,tjB,S,sqB],t:[.35,.4,.35,.6]},
   boxjump:{k:[bxjA,bxjB,bxjC,bxjD,bxjD],t:[.4,.35,.5,.6,.01],pr:'box'},
   broad:{k:[brjA,brjB,brjC,brjC],t:[.4,.4,.7,.01]},
   stepup:{k:[stA,stB,stC,stB,stA],t:[.6,.6,.6,.6],pr:'box2'},
-  skater:{k:[skA,skB],t:[.6,.6]},
-  thruster:{k:[thA,thB,thA],t:[.8,.8],pr:'bb'},
-  shrug:{k:[shA,shB,shB,shA],t:[.6,.5,.6],pr:'db'},
-  facepull:{k:[fpA,fpB,fpB,fpA],t:[.8,.4,.8],pr:'cable2'},
-  rower:{k:[rwA,rwB,rwB,rwA],t:[.7,.3,.9]},
+  skater:{k:[skA,skB],t:[.6,.6],face:F},
+  thruster:{k:[thA,thB,thA],t:[.8,.8],pr:'dbv'},
+  rower:{k:[rwA,rwB,rwB,rwA],t:[.7,.3,.9],pr:'rowerm'},
   bike:{k:[biA,biB],t:[.35,.35],pr:'bikeseat'},
-  rope:{k:[rpA,rpB],t:[.25,.25]},
-  box:{k:[gd,jab,gd,gd,crs,gd,gd],t:[.22,.25,.2,.22,.25,.45]},
-  def:{k:[gd,rol,gd,gd],t:[.5,.5,.6]},
-  bounce:{k:[bnA,bnB],t:[.3,.3]},
+  rope:{k:[rpA,rpB],t:[.25,.25],face:F,pr:'ropearc'},
+  box:{k:[gd,jab,gd,gd,crs,gd,gd],t:[.22,.25,.2,.22,.25,.45],pr:'gloves'},
+  def:{k:[gd,rol,gd,gd],t:[.5,.5,.6],pr:'gloves'},
+  bounce:{k:[bnA,bnB],t:[.3,.3],pr:'gloves'},
   wallsit:{k:[wsA,wsB,wsB,wsA,wsA],t:[1.2,2.2,1,.8],pr:'wall'},
-  bear:{k:[beaA,beaB],t:[.5,.5]},
+  bear:{k:[beaA,beaB],t:[.5,.5],face:L},
   twist:{k:[twA,twB],t:[.6,.6]},
-  hamst:{k:[hsA,hsB,hsB,hsA],t:[1.4,1.5,1.4],hold:1},
+  hamst:{k:[hsA2,hsB2,hsB2,hsA2],t:[1.4,1.5,1.4],hold:1},
   quad:{k:[qdA,qdB],t:[1.5,1.5],hold:1},
   hipflex:{k:[hfA,hfB,hfB,hfA],t:[1.3,1.4,1.3],hold:1},
+  wgs:{k:[wgA,wgB,wgB,wgA],t:[1,1.2,1],hold:1},
   calfstretch:{k:[csA,csB,csB,csA],t:[1.3,1.4,1.3],pr:'wallr',hold:1},
-  xshoulder:{k:[xsA,xsB],t:[1.5,1.5],hold:1},
-  knees:{k:[knA,knB],t:[1.5,1.5],hold:1},
-  breath:{k:[brA2,brB2],t:[2,2],hold:1},
-  legswing:{k:[lsA,lsB],t:[.6,.6]}
+  xshoulder:{k:[xsA,xsB],t:[1.5,1.5],hold:1,face:F},
+  ohtri:{k:[ovA,ovB],t:[1.5,1.5],hold:1},
+  doorchest:{k:[dcA,dcB,dcB,dcA],t:[1.2,1.4,1.2],hold:1,pr:'frame'},
+  knees:{k:[knA,knB],t:[1.5,1.5],hold:1,face:L,lie:1},
+  breath:{k:[brA2,brB2],t:[2,2],hold:1,face:L,lie:1},
+  legswing:{k:[lsA,lsB],t:[.6,.6],pr:'wallr'}
  };
  return {D,K};
 })();
 window.NGA=NGA;
-window.NGDBG=()=>({EX,FL:typeof FL!=='undefined'?FL:[],ngPat});
-function ngPat(name,cat){const n=String(name||'').toLowerCase();const R=[
- [/pike/,'pike'],[/wall sit/,'wallsit'],[/shadow box/,'box'],[/bear crawl/,'bear'],[/burpee/,'burpee'],[/mountain climb/,'mtc'],[/jumping jack|star jump/,'jj'],
- [/jump squat|squat jump|tuck jump|knee tuck/,'jumpsquat'],[/box jump/,'boxjump'],[/broad jump|long jump/,'broad'],[/skater|lateral bound/,'skater'],[/step[- ]?up|stair|step mill|stepmill/,'stepup'],
- [/lunge|split squat|bulgarian/,'lunge'],[/leg press/,'legpress'],[/leg extension/,'legext'],[/leg curl|hamstring curl|nordic/,'legcurl'],[/calf raise|calf press/,'calf'],
- [/hip thrust|glute bridge|bridge|pelvic/,'bridge'],[/swing/,'kbswing'],[/thruster/,'thruster'],[/deadlift|rdl|good morning|romanian|hinge|pull[- ]?through/,'hinge'],[/squat|sit to stand/,'squat'],
- [/bench press|chest press|floor press|incline press|decline press/,'bench'],[/fly|flye|pec deck|crossover/,'fly'],[/push[- ]?up|press[- ]?up|pushup/,'pushup'],[/dip/,'dips'],
- [/overhead press|shoulder press|military press|push press|arnold|landmine press/,'ohp'],[/lateral raise|side raise/,'latraise'],[/front raise/,'frontraise'],
- [/pull[- ]?up|chin[- ]?up|muscle[- ]?up/,'pullup'],[/pull[- ]?down/,'pulldown'],[/face pull|rear delt|reverse fly|band pull/,'facepull'],[/rower|rowing machine|erg/,'rower'],
- [/bent[- ]?over row|dumbbell row|one[- ]arm row|single[- ]arm row|t-bar|renegade|inverted row|pendlay/,'bentrow'],[/row/,'row'],[/shrug/,'shrug'],
+window.NGDBG=()=>({EX,FL:typeof FL!=='undefined'?FL:[],ngPat,ngPatId});
+function ngPat(name){const n=String(name||'').toLowerCase();const db=/dumbbell|\bdb\b/.test(n),R=[
+ [/leg swing|hip circle/,'legswing'],[/curl[- ]?up/,'curlup'],[/tricep.{0,4}stretch|overhead tricep.{0,4}stretch/,'ohtri'],[/doorway|chest stretch|pec stretch/,'doorchest'],[/world.?s greatest/,'wgs'],[/inchworm|walk[- ]?out/,'inchworm'],[/arm circle/,'armcirc'],[/pull[- ]?apart/,'bandpa'],
+ [/handstand/,'hspu'],[/incline push|incline press[- ]?up/,'inclinepu'],[/pike/,'pike'],[/wall sit/,'wallsit'],[/shadow box/,'box'],[/bear crawl/,'bear'],[/burpee/,'burpee'],[/mountain climb/,'mtc'],[/jumping jack|star jump/,'jj'],
+ [/tuck jump|knee tuck/,'tuckjump'],[/jump squat|squat jump/,'jumpsquat'],[/box jump/,'boxjump'],[/broad jump|long jump/,'broad'],[/skater|lateral bound/,'skater'],[/stair|step mill|stepmill|stairmaster/,'stairmill'],[/step[- ]?up/,'stepup'],
+ [/reverse lunge|rear lunge|step[- ]?back/,'revlunge'],[/lunge|split squat|bulgarian/,db?'dblunge':'lunge'],[/leg press/,'legpress'],[/leg extension/,'legext'],[/seated leg curl|seated hamstring/,'seatcurl'],[/leg curl|hamstring curl|nordic/,'legcurl'],[/calf raise|calf press/,'calf'],
+ [/hip thrust/,'hipthrust'],[/single[- ]leg (glute )?bridge|one[- ]leg (glute )?bridge/,'slbridge'],[/pelvic tilt/,'pelvictilt'],[/glute bridge|bridge/,'bridge'],[/kettlebell clean|\bclean\b/,'kbclean'],[/slam/,'ballslam'],[/dumbbell swing/,'dbswing'],[/swing/,'kbswing'],[/thruster/,'thruster'],
+ [/trap[- ]?bar|hex bar/,'trapdl'],[/single[- ]leg (rdl|deadlift|romanian)|one[- ]legged deadlift/,'sldl'],[/romanian|rdl|stiff[- ]leg|good morning/,db?'dbhinge':'hinge'],[/deadlift/,db?'dbdeadlift':'deadlift'],
+ [/pistol|single[- ]leg squat/,'pistol'],[/goblet/,'gsquat'],[/back squat|barbell squat|front squat/,'bsquat'],[/squat|sit to stand/,db?'dbsquat':'squat'],
+ [/chest press machine|machine chest press|seated chest press/,'chestpress'],[/floor press/,'floorpress'],[/bench press|chest press|incline press|decline press/,db?'dbbench':'bench'],[/fly|flye|pec deck|crossover/,'fly'],[/push[- ]?up|press[- ]?up|pushup/,'pushup'],
+ [/bench dip|chair dip|tricep dip/,'benchdip'],[/dip/,'dips'],[/push press/,db?'dbpushpress':'pushpress'],[/overhead press|shoulder press|military press|arnold|landmine press/,'ohp'],[/lateral raise|side raise/,'latraise'],[/front raise/,'frontraise'],
+ [/pull[- ]?up|chin[- ]?up|muscle[- ]?up/,'pullup'],[/pull[- ]?down/,'pulldown'],[/face pull|rear delt|reverse fly/,'facepull'],[/rower|rowing machine|erg/,'rower'],[/inverted row|body row|australian/,'invrow'],[/one[- ]arm.{0,12}row|single[- ]arm.{0,12}row|dumbbell row/,'onearmrow'],
+ [/bent[- ]?over row|t-bar|renegade|pendlay/,'bentrow'],[/row/,'row'],[/shrug/,'shrug'],[/farmer|carry/,'farmer'],
  [/curl/,'curl'],[/tricep|pushdown|push-down|skull|kickback|overhead extension/,'tricep'],[/side plank|side bridge/,'sideplank'],[/plank/,'plank'],
- [/crunch/,'crunch'],[/sit[- ]?up|v[- ]?up|jackknife/,'situp'],[/leg raise|knee raise|flutter|scissor|leg lift/,'legraise'],[/hollow/,'hollow'],[/superman|back extension|hyperextension/,'superman'],
+ [/hanging (knee|leg)|knee raise/,'hangknee'],[/reverse crunch/,'revcrunch'],[/crunch/,'crunch'],[/sit[- ]?up|v[- ]?up|jackknife/,'situp'],[/flutter|scissor/,'flutter'],[/leg raise|leg lift/,'legraise'],[/hollow/,'hollow'],[/superman|back extension|hyperextension/,'superman'],
  [/dead ?bug/,'deadbug'],[/bird ?dog/,'birddog'],[/russian twist|twist/,'twist'],[/cat[- –]?cow|cat stretch/,'catcow'],[/child/,'child'],
- [/run|jog|sprint|treadmill|high knee/,'run'],[/walk|march/,'march'],[/butt kick/,'butt'],[/bike|cycl|spin/,'bike'],[/rope|skipping/,'rope'],
+ [/treadmill|incline walk/,'treadwalk'],[/run|jog|sprint|high knee/,'run'],[/walk|march/,'march'],[/butt kick/,'butt'],[/bike|cycl|spin/,'bike'],[/rope|skipping/,'rope'],
  [/hamstring|toe touch|forward fold|forward bend/,'hamst'],[/quad/,'quad'],[/hip flexor|kneeling lunge stretch/,'hipflex'],[/calf stretch/,'calfstretch'],[/shoulder stretch|cross[- ]body|cross-body/,'xshoulder'],
- [/knees? to chest|knee hug/,'knees'],[/breath/,'breath'],[/leg swing/,'legswing'],
- [/knee.?to.?chest|figure.?4|piriformis|glute stretch|ankle on the knee/,'knees'],[/greatest stretch|lunge stretch|hip opener/,'hipflex'],[/chest stretch|doorway|behind head/,'xshoulder'],[/adductor|groin|butterfly|straddle/,'hamst'],[/tricep.{0,3}stretch|lat stretch|overhead stretch|arm stretch/,'xshoulder'],
- [/inchworm|walkout|walk-out/,'pike'],[/circle/,'latraise'],[/rollout|roll-out|ab roll|wheel|body-up|butt-up/,'plank'],[/clean|snatch|jerk/,'thruster'],[/slam/,'kbswing'],[/windmill|atlas stone|stone/,'hinge'],[/pullover/,'bench'],
- [/heel touch|side bend|oblique/,'crunch'],[/hip raise|hip lift/,'bridge'],[/carry|drag|sled|yoke|walk/,'march'],[/skip/,'run'],[/jump|hop|bound|plyo/,'jumpsquat'],[/press/,'ohp'],[/raise/,'latraise']];
+ [/knees? to chest|knee.?to.?chest|knee hug|figure.?4|piriformis|glute stretch|ankle on the knee/,'knees'],[/breath/,'breath'],
+ [/greatest stretch|lunge stretch|hip opener/,'hipflex'],[/behind head/,'xshoulder'],[/adductor|groin|butterfly|straddle/,'hamst'],[/lat stretch|overhead stretch|arm stretch/,'xshoulder'],
+ [/circle/,'armcirc'],[/rollout|roll-out|ab roll|wheel|body-up|butt-up/,'plank'],[/snatch|jerk/,'pushpress'],[/windmill|atlas stone|stone/,'deadlift'],[/pullover/,'dbbench'],
+ [/heel touch|side bend|oblique/,'crunch'],[/hip raise|hip lift/,'bridge'],[/drag|sled|yoke/,'march'],[/skip/,'run'],[/jump|hop|bound|plyo/,'jumpsquat'],[/press/,'ohp'],[/raise/,'latraise']];
  for(const[r,p]of R)if(r.test(n))return p;return ''}
-const NGA_BX={shadow:'box',speed:'box',def:'def',rope:'rope',burpee:'burpee',sprawl:'burpee',mtc:'mtc',jumpsquat:'jumpsquat',pushup:'pushup',plank:'plank',taps:'plank',jj:'jj',hk:'run',lat:'skater',bounce:'bounce',inout:'bounce',sitpunch:'situp',twist:'twist',flutter:'legraise',sidel:'sideplank',sider:'sideplank',hollow:'hollow',tuck:'jumpsquat',skater:'skater',bear:'bear',pjack:'plank',sqpunch:'squat',lunge:'lunge',sprint:'run',burpeepu:'burpee',march:'march',rlunge:'lunge',wallsit:'wallsit',bikesp:'bike',rowsp:'rower',treadsp:'run',dips:'dips',pike:'pike',squat:'squat',glute:'bridge',superman:'superman',diamond:'pushup',stepup:'stepup',askip:'march',butt:'butt',fastfeet:'run',walldrive:'run',fallstart:'run',broad:'broad',boxjump:'boxjump',splitjump:'lunge',clappu:'pushup',latbound:'skater',kbswing:'kbswing',slam:'kbswing',carioca:'skater',linehop:'bounce',linehopfb:'bounce',icky:'run',star:'bounce',shuttle:'run',slrdl:'hinge',pistol:'squat',latlunge:'lunge',
- r_cat:'catcow',r_child:'child',r_hip:'hipflex',r_ham:'hamst',r_fig4:'knees',r_knee:'knees',r_twist:'knees',r_lunge:'hipflex',r_calf:'calfstretch',r_chest:'xshoulder',r_shoulder:'xshoulder',r_tri:'xshoulder',r_arm:'latraise',r_bird:'birddog',r_bridge:'bridge',r_tilt:'bridge',r_legs:'legswing',r_breath:'breath'};
-const NGA_PW={pu:'pushup',su:'situp',sq:'squat',bu:'burpee',di:'dips',lr:'legraise',js:'jumpsquat',pk:'pike',lu:'lunge'};
-function ngAnimBox(pat,title){if(!pat||!NGA.D[pat])return'';const es=C1ES(),d=NGA.D[pat];return `<div class="nganimw" style="margin:10px 0;padding:8px;border-radius:14px;background:light-dark(#fff,#1b1f24);border:1px solid #8884;text-align:center"><p style="margin:0 0 2px;font-weight:800;font-size:14px">🎬 ${title||(es?'Animación – cómo se mueve':'Animation – how it moves')}</p><svg class="nganim" data-pat="${pat}" viewBox="0 0 160 150" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="${es?'Animación del ejercicio':'Exercise animation'}"></svg><p class="sub" style="margin:0;font-size:12px">${d.hold?(es?'Mantén la posición y respira':'Hold the position and breathe'):(es?'Naranja = el lado más cercano a ti':'Orange = the side nearest you')}</p></div>`}
+const NGA_ID={legcurl:'seatcurl',walk:'treadwalk',stair:'stairmill',hkr:'hangknee',invrow:'invrow',dbrow:'onearmrow',bandpa:'bandpa',farmer:'farmer',kbclean:'kbclean',mbslam:'ballslam',curlup:'curlup',tristretch:'ohtri',legswing:'legswing',armcirc:'armcirc',inchworm:'inchworm',wgs:'wgs',chest:'doorchest',hipthrust:'hipthrust',glutebr:'slbridge',pelvictilt:'pelvictilt',benchdip:'benchdip',inclinepu:'inclinepu',hspu:'hspu',pushpress:'pushpress',dbpushpress:'dbpushpress',gsquat:'gsquat',bsquat:'bsquat',dbsquat:'dbsquat',trapdl:'trapdl',dbdl:'dbdeadlift',rdl:'hinge',dbrdl:'dbhinge',lunge:'dblunge',bwlunge:'lunge',revlunge:'revlunge',pistol:'pistol',tuckjump:'tuckjump',chestpress:'chestpress',dbfloor:'floorpress',dbswing:'dbswing',thruster:'thruster',revcrunch:'revcrunch',flutter:'flutter',fig4:'knees',kneechest:'knees'};
+function ngPatId(id,name){return NGA_ID[id]||ngPat(name)}
+const NGA_BX={shadow:'box',speed:'box',def:'def',rope:'rope',burpee:'burpee',sprawl:'burpee',mtc:'mtc',jumpsquat:'jumpsquat',pushup:'pushup',plank:'plank',taps:'plank',jj:'jj',hk:'run',lat:'skater',bounce:'bounce',inout:'bounce',sitpunch:'situp',twist:'twist',flutter:'flutter',sidel:'sideplank',sider:'sideplank',hollow:'hollow',tuck:'tuckjump',skater:'skater',bear:'bear',pjack:'plank',sqpunch:'squat',lunge:'lunge',sprint:'run',burpeepu:'burpee',march:'march',rlunge:'revlunge',wallsit:'wallsit',bikesp:'bike',rowsp:'rower',treadsp:'run',dips:'benchdip',pike:'pike',squat:'squat',glute:'bridge',superman:'superman',diamond:'pushup',stepup:'stepup',askip:'march',butt:'butt',fastfeet:'run',walldrive:'run',fallstart:'run',broad:'broad',boxjump:'boxjump',splitjump:'lunge',clappu:'pushup',latbound:'skater',kbswing:'kbswing',slam:'ballslam',carioca:'skater',linehop:'bounce',linehopfb:'bounce',icky:'run',star:'bounce',shuttle:'run',slrdl:'sldl',pistol:'pistol',latlunge:'lunge',
+ r_cat:'catcow',r_child:'child',r_hip:'hipflex',r_ham:'hamst',r_fig4:'knees',r_knee:'knees',r_twist:'knees',r_lunge:'wgs',r_calf:'calfstretch',r_chest:'doorchest',r_shoulder:'xshoulder',r_tri:'ohtri',r_arm:'armcirc',r_bird:'birddog',r_bridge:'bridge',r_tilt:'pelvictilt',r_legs:'legswing',r_breath:'breath'};
+const NGA_PW={pu:'pushup',su:'situp',sq:'squat',bu:'burpee',di:'benchdip',lr:'legraise',js:'jumpsquat',pk:'pike',lu:'lunge'};
+function ngEq(name){const n=String(name||'').toLowerCase();return /kettlebell/.test(n)?'kb':/dumbbell/.test(n)?'db':/barbell|ez[- ]?bar|smith/.test(n)?'bb':''}
+function ngAnimBox(pat,title,name){if(!pat||!NGA.D[pat])return'';const es=C1ES(),d=NGA.D[pat];return `<div class="nganimw" style="margin:10px 0;padding:8px;border-radius:14px;background:light-dark(#f4f6f9,#1b1f24);border:1px solid #8884;text-align:center"><p style="margin:0 0 2px;font-weight:800;font-size:14px">🎬 ${title||(es?'Animación – cómo se mueve':'Animation – how it moves')}</p><svg class="nganim" data-pat="${pat}" data-eq="${name?ngEq(name):''}" viewBox="0 0 160 150" style="width:100%;max-width:320px;height:auto;display:block;margin:0 auto" role="img" aria-label="${es?'Animación del ejercicio':'Exercise animation'}"></svg><p class="sub" style="margin:0;font-size:12px">${d.hold?(es?'Mantén la posición y respira':'Hold the position and breathe'):(es?'El lado más claro es el más cercano a ti':'The brighter side is the side nearest you')}</p></div>`}
 (function(){const NS='http://www.w3.org/2000/svg',T0=performance.now();
- const mk=(s,tag,at)=>{const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);s.appendChild(e);return e};
+ const C={sk:'#a0694a',skf:'#7a4c33',sh:'#d8343a',shf:'#9e252a',st:'#262d38',stf:'#3d4757',shoe:'#151515',shoef:'#333',hair:'#1a1a1a',met:'#6b7280',met2:'#9ca3af',pad:'#3b4250',plate:'#2b2f36',glove:'#c81e24'};
+ const mk=(p,tag,at)=>{const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);p.appendChild(e);return e};
+ const ln=(p,c,w)=>mk(p,'line',{stroke:c,'stroke-width':w,'stroke-linecap':'round'});
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  function pose(a,tm){const T=a.t.reduce((x,y)=>x+y,0);let t=tm%T,i=0;while(i<a.t.length-1&&t>a.t[i]){t-=a.t[i];i++}const A=a.k[i],B=a.k[(i+1)%a.k.length],f=ease(Math.min(1,t/a.t[i])),o={};for(const k in A)o[k]=[A[k][0]+(B[k][0]-A[k][0])*f,A[k][1]+(B[k][1]-A[k][1])*f];return o}
- function setup(s){const d=NGA.D[s.dataset.pat];if(!d)return null;const pr=(d.pr||'').split(','),c='#888',st=(col,w)=>({fill:'none',stroke:col,'stroke-width':w||7,'stroke-linecap':'round','stroke-linejoin':'round'});
-  mk(s,'line',{x1:6,y1:141,x2:154,y2:141,stroke:c,'stroke-width':2});
-  if(pr.includes('wall'))mk(s,'rect',{x:44,y:8,width:6,height:133,fill:'#8884'});
-  if(pr.includes('wallr'))mk(s,'rect',{x:130,y:8,width:6,height:133,fill:'#8884'});
-  if(pr.includes('bench'))mk(s,'rect',{x:38,y:106,width:84,height:7,rx:2,fill:'#8886'}),mk(s,'line',{x1:50,y1:113,x2:50,y2:141,stroke:c,'stroke-width':3}),mk(s,'line',{x1:110,y1:113,x2:110,y2:141,stroke:c,'stroke-width':3});
-  if(pr.includes('bench2'))mk(s,'rect',{x:36,y:113,width:94,height:7,rx:2,fill:'#8886'}),mk(s,'line',{x1:80,y1:120,x2:80,y2:141,stroke:c,'stroke-width':3});
-  if(pr.includes('bar'))mk(s,'line',{x1:36,y1:8,x2:124,y2:8,stroke:c,'stroke-width':4});
-  if(pr.includes('seat'))mk(s,'rect',{x:62,y:96,width:36,height:6,fill:'#8886'});
-  if(pr.includes('seat2'))mk(s,'rect',{x:50,y:100,width:40,height:6,fill:'#8886'}),mk(s,'line',{x1:52,y1:100,x2:52,y2:50,stroke:c,'stroke-width':4});
-  if(pr.includes('box'))mk(s,'rect',{x:94,y:121,width:40,height:20,rx:2,fill:'#8886'});
-  if(pr.includes('box2'))mk(s,'rect',{x:84,y:121,width:44,height:20,rx:2,fill:'#8886'});
-  if(pr.includes('dipbars'))mk(s,'line',{x1:66,y1:85,x2:96,y2:85,stroke:c,'stroke-width':4}),mk(s,'line',{x1:92,y1:85,x2:92,y2:141,stroke:c,'stroke-width':3});
-  if(pr.includes('bikeseat'))mk(s,'line',{x1:62,y1:97,x2:78,y2:97,stroke:c,'stroke-width':4}),mk(s,'line',{x1:72,y1:97,x2:82,y2:141,stroke:c,'stroke-width':3}),mk(s,'circle',{cx:90,cy:116,r:10,fill:'none',stroke:c,'stroke-width':2});
-  const F={far:'#8a8f98',near:'#e0632e',body:'currentColor'};
-  const o={d,rl:mk(s,'polyline',st(F.far)),ra:mk(s,'polyline',st(F.far)),t:mk(s,'line',st(F.body,8)),ll:mk(s,'polyline',st(F.near)),la:mk(s,'polyline',st(F.near)),h:mk(s,'circle',{r:9,fill:F.body}),pr:[]};
-  if(pr.includes('bb'))o.pr.push(['bb',mk(s,'circle',{r:9,fill:'none',stroke:'currentColor','stroke-width':3})]);
-  if(pr.includes('db'))o.pr.push(['db',mk(s,'rect',{width:12,height:6,rx:2,fill:'currentColor'})]);
-  if(pr.includes('kb'))o.pr.push(['kb',mk(s,'circle',{r:6,fill:'currentColor'})]);
-  if(pr.includes('plate'))o.pr.push(['plate',mk(s,'line',{stroke:c,'stroke-width':5,'stroke-linecap':'round'})]);
-  if(pr.includes('cable')||pr.includes('cable2'))o.pr.push(['cable',mk(s,'line',{stroke:c,'stroke-width':1.5})]);
-  if(pr.includes('cableup'))o.pr.push(['cableup',mk(s,'line',{stroke:c,'stroke-width':1.5})]);
-  if(pr.includes('hbar'))o.pr.push(['hbar',mk(s,'line',{stroke:c,'stroke-width':4})]);
-  s.style.color='light-dark(#1d2430,#e8e8e8)';return o}
- const pl=(...p)=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+ const L2=(e,a,b)=>{e.setAttribute('x1',a[0].toFixed(1));e.setAttribute('y1',a[1].toFixed(1));e.setAttribute('x2',b[0].toFixed(1));e.setAttribute('y2',b[1].toFixed(1))};
+ const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return[v[0]/l,v[1]/l]};
+ function dumbbell(g){const e=mk(g,'g',{});ln(e,C.met,2.5).setAttribute('x1',-6);e.lastChild.setAttribute('x2',6);mk(e,'rect',{x:-9,y:-5,width:4,height:10,rx:1,fill:C.plate});mk(e,'rect',{x:5,y:-5,width:4,height:10,rx:1,fill:C.plate});return e}
+ function plateDisc(g,r){const e=mk(g,'g',{});mk(e,'circle',{r:r,fill:C.plate});mk(e,'circle',{r:r*.35,fill:C.met2});return e}
+ function kettle(g){const e=mk(g,'g',{});mk(e,'path',{d:'M-4,-2 Q0,-9 4,-2',fill:'none',stroke:C.plate,'stroke-width':2.2});mk(e,'circle',{cx:0,cy:4,r:6.5,fill:C.plate});return e}
+ function setup(s){const d=NGA.D[s.dataset.pat];if(!d)return null;let pr=(d.pr||'').split(',').filter(Boolean);const eq=s.dataset.eq;
+  const HOLD=['squat','hinge','deadlift','curl','frontraise','bentrow','calf','stepup','march','lunge','shrug','ohp','latraise','thruster','farmer'];
+  if(eq){const map={db:['db','dbv','dbf','dbHeavy'],bb:['bb','bbv','bbn'],kb:['kb']};const has=pr.find(x=>['db','dbv','dbf','dbHeavy','bb','bbv','bbn','kb','trap'].includes(x));
+   if(has&&!map[eq].includes(has)){pr=pr.filter(x=>x!==has);pr.push(eq==='db'?(has==='dbf'?'dbf':'db'):eq==='bb'?(has==='bbn'?'bbn':'bbv'):'kb')}else if(!has&&HOLD.includes(s.dataset.pat))pr.push(eq==='bb'?'bbv':eq)}
+  const has=x=>pr.includes(x),g0=mk(s,'g',{}),gm=mk(s,'g',{});
+  mk(g0,'ellipse',{cx:80,cy:142,rx:62,ry:3,fill:'#0002'});mk(g0,'line',{x1:4,y1:141,x2:156,y2:141,stroke:'#8888','stroke-width':1.5});
+  const R=(x,y,w,h,f)=>mk(g0,'rect',{x,y,width:w,height:h,rx:2,fill:f||C.pad});const LN=(x1,y1,x2,y2,w,c)=>mk(g0,'line',{x1,y1,x2,y2,stroke:c||C.met,'stroke-width':w||3,'stroke-linecap':'round'});
+  if(has('wall'))R(38,6,8,135,'#8886');if(has('wallr'))R(132,6,8,135,'#8886');if(has('wallL'))R(28,6,8,135,'#8886');if(has('frame'))R(54,6,6,135,'#a5774a');
+  if(has('bench'))R(36,104,86,8),LN(46,112,46,140,3.5),LN(112,112,112,140,3.5),LN(40,140,52,140,3),LN(106,140,118,140,3);
+  if(has('benchL'))R(30,112,44,7),LN(36,119,36,140,3),LN(68,119,68,140,3);
+  if(has('benchB'))R(34,108,40,7),LN(38,115,38,140,3),LN(70,115,70,140,3);
+  if(has('bench2'))R(34,113,98,7),LN(44,120,44,140,3),LN(122,120,122,140,3);
+  if(has('thrustbench'))R(20,96,40,8),LN(26,104,26,140,3),LN(54,104,54,140,3);
+  if(has('seat'))R(60,96,40,7),LN(80,103,80,140,3);
+  if(has('seat2'))R(46,100,44,7),R(44,48,7,56),LN(66,107,66,140,3.5),LN(56,140,76,140,3);
+  if(has('seatback'))R(44,102,40,7),R(48,46,8,58),LN(64,109,64,140,3.5),LN(54,140,74,140,3);
+  if(has('lpseat'))mk(g0,'path',{d:'M26,46 L40,40 L66,98 L56,108 Z',fill:C.pad}),LN(56,108,72,140,4),LN(122,40,150,100,4,C.met2);
+  if(has('rowbench'))R(52,112,40,6),LN(60,118,60,140,3),LN(86,118,86,140,3),LN(112,112,124,118,3);
+  if(has('stack')||has('stackR'))R(136,10,16,131,'#0000'),LN(138,10,138,141,3),LN(150,10,150,141,3),R(139,92,10,46,C.plate),LN(136,10,152,10,3);
+  if(has('bar'))LN(30,8,130,8,4),LN(32,8,32,141,4,C.met2),LN(128,8,128,141,4,C.met2);
+  if(has('barS'))LN(70,8,110,8,4),LN(108,8,108,141,4,C.met2);
+  if(has('lowbar'))LN(46,90,74,90,4),LN(52,90,52,141,3.5,C.met2);
+  if(has('dipbars'))LN(62,85,100,85,4),LN(96,85,96,141,3.5,C.met2),LN(66,85,66,141,3.5,C.met2);
+  if(has('box'))R(94,121,40,20,'#a5774a');if(has('box2'))R(84,121,44,20,'#a5774a');
+  if(has('bikeseat'))LN(62,97,78,97,4,C.plate),LN(72,97,84,141,3.5),LN(84,141,110,141,3),LN(102,60,96,100,3),LN(96,60,108,60,3),mk(g0,'circle',{cx:92,cy:118,r:11,fill:'none',stroke:C.met,'stroke-width':2.5});
+  if(has('treadmill'))R(30,134,104,7,C.plate),LN(126,134,132,70,4,C.met),LN(124,70,138,70,4,C.met);
+  if(has('rail'))R(40,132,80,9,C.plate),LN(108,132,112,60,4),LN(104,60,118,60,4);
+  if(has('rowerm'))LN(30,126,140,126,4,C.met),mk(g0,'circle',{cx:130,cy:116,r:12,fill:C.plate}),R(54,118,22,6);
+  if(has('cablefly'))LN(14,8,14,141,4,C.met2),LN(146,8,146,141,4,C.met2),R(8,100,12,40,C.plate),R(140,100,12,40,C.plate);
+  if(has('rack'))LN(124,20,124,141,4,C.met2),LN(118,48,130,48,3);
+  const o={d,pr,g:mk(s,'g',{}),dyn:[]};
+  // dynamic props (behind body)
+  const back=mk(o.g,'g',{});
+  o.cab=has('cable')||has('cable2')?ln(back,'#9ca3af',1.6):null;o.cabup=has('cableup')?ln(back,'#9ca3af',1.6):null;o.flyL=has('cablefly')?ln(back,'#9ca3af',1.4):null;o.flyR=has('cablefly')?ln(back,'#9ca3af',1.4):null;
+  o.rope=has('ropearc')?mk(back,'path',{fill:'none',stroke:'#c0841f','stroke-width':1.8}):null;
+  // far side limbs
+  const far=mk(o.g,'g',{});o.fT=ln(far,C.stf,11);o.fS=ln(far,C.skf,8);o.fSh=ln(far,C.shoef,6);o.fU=ln(far,C.skf,7.5);o.fUs=ln(far,C.shf,9);o.fF=ln(far,C.skf,6.5);o.fH=mk(far,'circle',{r:3.6,fill:has('gloves')?'#8f1519':C.skf});
+  if(has('gloves'))o.fH.setAttribute('r',6);
+  // torso
+  o.tor=mk(o.g,'polygon',{fill:C.sh,stroke:C.sh,'stroke-width':4,'stroke-linejoin':'round'});o.hip=mk(o.g,'circle',{r:8,fill:C.st});
+  o.neck=ln(o.g,C.sk,6);o.hair=mk(o.g,'circle',{r:9.6,fill:C.hair});o.face=mk(o.g,'circle',{r:8.6,fill:C.sk});o.eye=mk(o.g,'circle',{r:1.3,fill:'#111'});o.eye2=mk(o.g,'circle',{r:1.3,fill:'#111'});
+  // near side
+  const nr=mk(o.g,'g',{});o.nT=ln(nr,C.st,11.5);o.nS=ln(nr,C.sk,8.5);o.nSh=ln(nr,C.shoe,6.5);o.nU=ln(nr,C.sk,8);o.nUs=ln(nr,C.sh,9.5);o.nF=ln(nr,C.sk,7);o.nH=mk(nr,'circle',{r:3.8,fill:has('gloves')?C.glove:C.sk});
+  if(has('gloves'))o.nH.setAttribute('r',6.5);
+  // hand-held equipment (front of body)
+  const fr=mk(o.g,'g',{});
+  if(has('db')||has('dbHeavy'))o.dyn.push(['db',dumbbell(fr),'lh']);
+  if(has('dbv'))o.dyn.push(['db',dumbbell(fr),'lh']);
+  if(has('dbf'))o.dyn.push(['db',dumbbell(fr),'lh'],['db',dumbbell(fr),'rh']);
+  if(has('bb')||has('bbv'))o.dyn.push(['plate',plateDisc(fr,10),'lh']);
+  if(has('bbn'))o.dyn.push(['plate',plateDisc(fr,10),'n']);
+  if(has('bbhip'))o.dyn.push(['plate',plateDisc(fr,10),'p']);
+  if(has('trap'))o.dyn.push(['plate',plateDisc(fr,9),'lh']);
+  if(has('kb'))o.dyn.push(['kb',kettle(fr),'lh']);
+  if(has('ball'))o.dyn.push(['ball',mk(fr,'circle',{r:8,fill:'#4b5563'}),'mid']);
+  if(has('handles'))o.dyn.push(['hd',mk(fr,'rect',{width:6,height:12,rx:2,fill:C.plate}),'lh']);
+  if(has('plate'))o.lp=mk(fr,'rect',{width:6,height:34,rx:2,fill:C.met});
+  if(has('pad'))o.pad=mk(fr,'circle',{r:5,fill:C.pad});
+  if(has('band'))o.band=ln(fr,'#22c55e',3);
+  if(has('hbar'))o.hbar=ln(fr,C.met,4);
+  if(has('lowbar')||has('barS'))o.grip=1;
+  s.style.color='currentColor';return o}
+ function draw(s,o,q){const d=o.d,f0=d.face===undefined?1:d.face;
+  const up=nrm([q.h[0]-q.n[0],q.h[1]-q.n[1]]),sg=d.lie?1:(f0||1),fv=f0===0?[0,0]:[-up[1]*sg,up[0]*sg];
+  const L3=(e,a,b)=>e&&L2(e,a,b);
+  // legs
+  L2(o.fT,q.p,q.rk);L2(o.fS,q.rk,q.rf);L2(o.nT,q.p,q.lk);L2(o.nS,q.lk,q.lf);
+  const shoe=(e,k,f)=>{const sh=nrm([f[0]-k[0],f[1]-k[1]]),fs=d.lie?1:(f0||0);const dir=f0===0?[0,0]:[sh[1]*fs,-sh[0]*fs];L2(e,[f[0]-dir[0]*1.5,f[1]-dir[1]*1.5],[f[0]+dir[0]*7,f[1]+dir[1]*7+(f0===0?1:0)])};
+  shoe(o.fSh,q.rk,q.rf);shoe(o.nSh,q.lk,q.lf);
+  // arms
+  L2(o.fU,q.n,q.re);L2(o.fUs,q.n,lerp(q.n,q.re,.45));L2(o.fF,q.re,q.rh);o.fH.setAttribute('cx',q.rh[0]);o.fH.setAttribute('cy',q.rh[1]);
+  L2(o.nU,q.n,q.le);L2(o.nUs,q.n,lerp(q.n,q.le,.45));L2(o.nF,q.le,q.lh);o.nH.setAttribute('cx',q.lh[0]);o.nH.setAttribute('cy',q.lh[1]);
+  // torso
+  const u=nrm([q.p[0]-q.n[0],q.p[1]-q.n[1]]),v=[-u[1],u[0]],sw=f0===0?12:8.5,ww=f0===0?9:7;
+  o.tor.setAttribute('points',[[q.n[0]+v[0]*sw,q.n[1]+v[1]*sw],[q.n[0]-v[0]*sw,q.n[1]-v[1]*sw],[q.p[0]-v[0]*ww,q.p[1]-v[1]*ww],[q.p[0]+v[0]*ww,q.p[1]+v[1]*ww]].map(x=>x[0].toFixed(1)+','+x[1].toFixed(1)).join(' '));
+  o.hip.setAttribute('cx',q.p[0]);o.hip.setAttribute('cy',q.p[1]);
+  L2(o.neck,q.n,lerp(q.n,q.h,.6));
+  o.hair.setAttribute('cx',q.h[0]-fv[0]*1.6-up[0]*0.6);o.hair.setAttribute('cy',q.h[1]-fv[1]*1.6-up[1]*0.6);
+  o.face.setAttribute('cx',q.h[0]+fv[0]*1.2+up[0]*(f0===0?-0.8:0));o.face.setAttribute('cy',q.h[1]+fv[1]*1.2+up[1]*(f0===0?-0.8:0)+(f0===0?1.2:0));
+  if(f0===0){o.eye.setAttribute('cx',q.h[0]-3);o.eye.setAttribute('cy',q.h[1]+1.5);o.eye2.setAttribute('cx',q.h[0]+3);o.eye2.setAttribute('cy',q.h[1]+1.5);o.eye2.style.display=''}
+  else{o.eye.setAttribute('cx',q.h[0]+fv[0]*5.5+up[0]*1.5);o.eye.setAttribute('cy',q.h[1]+fv[1]*5.5+up[1]*1.5);o.eye2.style.display='none'}
+  // equipment
+  o.dyn.forEach(([k,e,at])=>{const P=at==='mid'?lerp(q.lh,q.rh,.5):q[at];let x=P[0],y=P[1];if(k==='kb')y+=4;if(k==='plate'&&at==='n')x-=2;e.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`)});
+  if(o.lp){const fx=q.lf[0]+5,fy=q.lf[1];o.lp.setAttribute('x',fx);o.lp.setAttribute('y',fy-18);o.lp.setAttribute('transform',`rotate(-28 ${fx} ${fy})`)}
+  if(o.pad){o.pad.setAttribute('cx',q.lf[0]-2);o.pad.setAttribute('cy',q.lf[1]-5)}
+  if(o.band)L2(o.band,q.lh,q.rh);if(o.hbar)L2(o.hbar,[q.lh[0]-12,q.lh[1]],[q.rh[0]+12,q.rh[1]]);
+  if(o.cab)L2(o.cab,q.lh,[140,d.pr==='cable2,stackR'?30:q.lh[1]>70?100:30]);if(o.cabup)L2(o.cabup,q.lh,[140,12]);
+  if(o.flyL){L2(o.flyL,q.lh,[16,40]);L2(o.flyR,q.rh,[144,40])}
+  if(o.rope){const a=q.lh,b=q.rh,lo=Math.max(q.lf[1],q.rf[1])+1;o.rope.setAttribute('d',`M${a[0]},${a[1]} C${a[0]-10},${lo+6} ${b[0]+10},${lo+6} ${b[0]},${b[1]}`)}}
  function frame(now){const red=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('svg.nganim').forEach(s=>{if(!s._ng)s._ng=setup(s);const o=s._ng;if(!o)return;if(!s.isConnected||!s.getClientRects().length)return;
-   const q=pose(o.d,red?0.6:(now-T0)/1000);
-   o.rl.setAttribute('points',pl(q.p,q.rk,q.rf));o.ra.setAttribute('points',pl(q.n,q.re,q.rh));o.t.setAttribute('x1',q.n[0]);o.t.setAttribute('y1',q.n[1]);o.t.setAttribute('x2',q.p[0]);o.t.setAttribute('y2',q.p[1]);
-   o.ll.setAttribute('points',pl(q.p,q.lk,q.lf));o.la.setAttribute('points',pl(q.n,q.le,q.lh));o.h.setAttribute('cx',q.h[0]);o.h.setAttribute('cy',q.h[1]);
-   o.pr.forEach(([k,e])=>{const H=q.lh;if(k==='bb'){e.setAttribute('cx',H[0]);e.setAttribute('cy',H[1])}else if(k==='db'){e.setAttribute('x',H[0]-6);e.setAttribute('y',H[1]-3)}else if(k==='kb'){e.setAttribute('cx',H[0]);e.setAttribute('cy',H[1]+5)}
-    else if(k==='plate'){const f=q.lf;e.setAttribute('x1',f[0]+3);e.setAttribute('y1',f[1]-12);e.setAttribute('x2',f[0]+3);e.setAttribute('y2',f[1]+10)}
-    else if(k==='cable'){e.setAttribute('x1',H[0]);e.setAttribute('y1',H[1]);e.setAttribute('x2',156);e.setAttribute('y2',H[1]-6)}
-    else if(k==='cableup'){e.setAttribute('x1',H[0]);e.setAttribute('y1',H[1]);e.setAttribute('x2',104);e.setAttribute('y2',2)}
-    else if(k==='hbar'){e.setAttribute('x1',q.lh[0]-10);e.setAttribute('y1',q.lh[1]);e.setAttribute('x2',q.rh[0]+10);e.setAttribute('y2',q.rh[1])}})});
+  document.querySelectorAll('svg.nganim').forEach(s=>{if(!s._ng)s._ng=setup(s);const o=s._ng;if(!o||!s.isConnected||!s.getClientRects().length)return;draw(s,o,pose(o.d,red?0.6:(now-T0)/1000))});
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)})();
 document.addEventListener('change',e=>{if(tab!=='prison')return;const t=e.target,c=pwCo();if(t.id==='pwcp')c.pace=t.value;else if(t.id==='pwcr')c.rest=+t.value;else if(t.id==='pwcc')c.count=t.checked;else if(t.id==='pwct')c.tips=t.checked;else return;save()});
