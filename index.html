@@ -1363,7 +1363,8 @@ function techOpen(id){const E=EX[id];if(!E)return;TV.id=id;TV.i=0;TV.play=true;c
   <span id="tvlab" style="position:absolute;left:10px;top:10px;background:#000a;color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px">${L.an}</span>
   <button type="button" data-tv="prev" aria-label="Previous" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:#000a;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px">‹</button>
   <button type="button" data-tv="next" aria-label="Next" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#000a;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px">›</button></div>
-  <div style="display:flex;justify-content:center;gap:8px;align-items:center">${slides.map((s,i)=>`<button type="button" data-tv="go" data-i="${i}" class="tvdot" style="border:0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px">${s[1]}</button>`).join('')}<button type="button" data-tv="play" id="tvplay" class="btn" style="padding:6px 12px;font-size:14px">⏸</button></div><p class="sub" style="text-align:center;margin:4px 0 0;font-size:13px">${L.sw}</p>`:''}
+  <div style="display:flex;justify-content:center;gap:8px;align-items:center">${slides.map((s,i)=>`<button type="button" data-tv="go" data-i="${i}" class="tvdot" style="border:0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px">${s[1]}</button>`).join('')}<button type="button" data-tv="play" id="tvplay" class="btn" style="padding:6px 12px;font-size:14px">Ⅱ</button></div><p class="sub" style="text-align:center;margin:4px 0 0;font-size:13px">${L.sw}</p>`:''}
+ ${ngAnimBox(ngPat(E[0]))}
  <div class="card" style="margin-top:12px;border-left:5px solid var(--acc,#d8343a)"><p style="margin:0"><b>💡 ${L.k}:</b> ${esc(E[3])}</p></div>
  ${[['🧍',L.s,P.s],['✋',L.h,P.h],['🔙',L.b,P.b],['🦵',L.l,P.l],['🌬️',L.br,P.br]].map(([i,t,x])=>`<div class="card" style="margin:8px 0;display:flex;gap:12px;align-items:flex-start"><span style="font-size:28px;line-height:1;width:36px;flex:none;text-align:center">${i}</span><div><b>${t}</b><p style="margin:2px 0 0">${esc(x)}</p></div></div>`).join('')}
  <div class="card" style="margin:8px 0;background:rgba(216,52,58,.12);border:2px solid rgba(216,52,58,.55);border-left:6px solid #d8343a"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span style="font-size:28px;line-height:1;width:36px;flex:none;text-align:center">⚠️</span><b style="font-size:18px;color:light-dark(#b3202a,#ff6b6b)">${L.a}</b></div>${P.a.map(x=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 8px 6px"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#d8343a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px">✕</span><span>${esc(x)}</span></div>`).join('')}</div>
@@ -1371,7 +1372,7 @@ function techOpen(id){const E=EX[id];if(!E)return;TV.id=id;TV.i=0;TV.play=true;c
  document.body.style.overflow='hidden';tvShow();clearInterval(TV.iv);if(has)TV.iv=setInterval(()=>{if(TV.play&&TV.i===0){TV.fr=!TV.fr;const B=$('tvB');if(B)B.style.opacity=TV.fr?1:0;else clearInterval(TV.iv)}},1100);
  const stg=$('tvstage');if(stg){let x0=null;stg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});stg.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){TV.i=(TV.i+(dx<0?1:2))%3;TV.play=TV.i===0;tvShow()}x0=null},{passive:true})}}
 function tvShow(){const A=$('tvA'),B=$('tvB');if(!A)return;const L=TV.L,lab=$('tvlab');if(TV.i===0){B.style.opacity=TV.fr?1:0;lab.textContent=L.an+(TV.play?' ▶':'')}else{B.style.opacity=TV.i===2?1:0;lab.textContent=TV.i===1?L.st:L.fi}
- document.querySelectorAll('.tvdot').forEach((d,k)=>{d.style.background=k===TV.i?'var(--acc,#d8343a)':'#e5e5e5';d.style.color=k===TV.i?'#fff':'#222'});const p=$('tvplay');if(p)p.textContent=TV.play&&TV.i===0?'⏸':'▶'}
+ document.querySelectorAll('.tvdot').forEach((d,k)=>{d.style.background=k===TV.i?'var(--acc,#d8343a)':'#e5e5e5';d.style.color=k===TV.i?'#fff':'#222'});const p=$('tvplay');if(p)p.textContent=TV.play&&TV.i===0?'Ⅱ':'▶'}
 function techClose(){clearInterval(TV.iv);const o=$('techv');if(o)o.remove();document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(!b)return;e.stopPropagation();const a=b.dataset.tv;
  if(a==='close'){techClose();return}
@@ -1655,11 +1656,11 @@ function rLib(){const n=libAll().length;
  <div id="libl">${libList()}</div>`}
 const modalTop=()=>requestAnimationFrame(()=>document.querySelectorAll('#modal,#modal *').forEach(el=>{if(el.scrollTop)el.scrollTop=0}));
 function libOpen(src,id){setTimeout(modalTop,0);
- if(src==='own'){const E=EX[id];modal(`${pic(id,1)}<h2 style="font-size:28px;text-transform:uppercase">${esc(E[0])}</h2><p class="sub">${esc(E[2])} · in your plans</p><p>${esc(E[3])}</p><div class="row">${ytBtn(E[0])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`);return}
+ if(src==='own'){const E=EX[id];modal(`${pic(id,1)}<h2 style="font-size:28px;text-transform:uppercase">${esc(E[0])}</h2><p class="sub">${esc(E[2])} · in your plans</p>${ngAnimBox(ngPat(E[0]))}<p>${esc(E[3])}</p><div class="row">${ytBtn(E[0])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`);return}
  const e=FL[+id],lv=e[4]?e[4][0].toUpperCase()+e[4].slice(1):'';
  modal(`${flPic(e,1)}<h2 style="font-size:26px;text-transform:uppercase">${esc(e[1])}</h2>
  <p class="sub">${esc(EQG[eqOf(e[3],e[1])])}${lv?' · '+lv:''}${e[2]?' · '+esc(TYG[e[2]==='olympic weightlifting'?'olympic':e[2]]||e[2]):''}</p>
- <div class="mus">${e[5].map(m=>`<span>${esc(MUSN[m]||m)}</span>`).join('')}${e[6].map(m=>`<span class="s">${esc(MUSN[m]||m)}</span>`).join('')}</div>
+ <div class="mus">${e[5].map(m=>`<span>${esc(MUSN[m]||m)}</span>`).join('')}${e[6].map(m=>`<span class="s">${esc(MUSN[m]||m)}</span>`).join('')}</div>${ngAnimBox(ngPat(e[1]))}
  ${e[7].length?`<h3 style="margin-top:10px">How to do it</h3><ol class="steps2">${e[7].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
  <p class="sub">Photos flip between the start and end position. Bold = main muscles, grey = helping muscles.</p>
  <div class="row" style="margin-top:8px">${ytBtn(e[1])}<button type="button" class="btn" data-act="closemodal">Close</button></div>`)}
@@ -1917,7 +1918,7 @@ const PWLES=['flexiones en la pared','flexiones inclinadas','flexiones de rodill
 const PWPIKE='<div class="pic" style="display:flex;align-items:center;justify-content:center;cursor:default"><svg viewBox="0 0 100 100" style="width:90%;height:90%"><line x1="6" y1="88" x2="94" y2="88" stroke="#bbb" stroke-width="3"/><g stroke="#dc2626" stroke-width="6" stroke-linecap="round" fill="none"><path d="M30 86 L40 62 L58 30 L82 86"/></g><circle cx="33" cy="70" r="8" fill="#dc2626"/></svg></div>';
 function pwPic(k){if(k==='pk'||!IMG.has(PWID[k]))return PWPIKE;return pic(PWID[k]).replace('data-act="zoom" data-id=','data-pwzoom=')}
 function pwYT(q,qs){const es=C1ES();q=String(q).replace(/\s+exercise$/i,'');qs=String(qs).replace(/\s+ejercicio$/i,'');return `<a class="yt" href="${ytURL(es?qs:q)}" target="_blank" rel="noopener">${YTI}${es?'Ver en YouTube':'Watch on YouTube'}</a>`}
-function pwHow(k,open){const es=C1ES(),t=PWHOW[k];if(!t)return'';return `<details ${open?'open':''} style="margin:10px 0;padding:10px 12px;border-radius:12px;background:light-dark(#eef2f6,#262b30);color:light-dark(#111,#f2f2f2);text-align:left"><summary style="font-weight:700;cursor:pointer">❓ ${es?'Cómo se hace':'How to do it'}: ${pwIc(k)} ${es?PWX[k][2]:PWX[k][1]}</summary><div style="display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-top:8px"><div style="width:96px">${pwPic(k)}</div><div>${pwYT(PWYT[k][0],PWYT[k][1])}<p class="sub" style="margin:6px 0 0;font-size:12px;color:light-dark(#444,#c9cdd0)">${k==='pk'?(es?'Cadera arriba como una V invertida.':'Hips up like an upside-down V.'):(es?'Las fotos muestran el inicio y el final. Toca para verlo grande.':'Photos show the start and finish. Tap to see it big.')}</p></div></div><ol style="margin:8px 0 0;padding-left:20px">${t[es?1:0].map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ol></details>`}
+function pwHow(k,open){const es=C1ES(),t=PWHOW[k];if(!t)return'';return `<details ${open?'open':''} style="margin:10px 0;padding:10px 12px;border-radius:12px;background:light-dark(#eef2f6,#262b30);color:light-dark(#111,#f2f2f2);text-align:left"><summary style="font-weight:700;cursor:pointer">❓ ${es?'Cómo se hace':'How to do it'}: ${pwIc(k)} ${es?PWX[k][2]:PWX[k][1]}</summary><div style="display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-top:8px"><div style="width:96px">${pwPic(k)}</div><div>${pwYT(PWYT[k][0],PWYT[k][1])}<p class="sub" style="margin:6px 0 0;font-size:12px;color:light-dark(#444,#c9cdd0)">${k==='pk'?(es?'Cadera arriba como una V invertida.':'Hips up like an upside-down V.'):(es?'Las fotos muestran el inicio y el final. Toca para verlo grande.':'Photos show the start and finish. Tap to see it big.')}</p></div></div>${ngAnimBox(NGA_PW[k])}<ol style="margin:8px 0 0;padding-left:20px">${t[es?1:0].map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ol></details>`}
 function pwGallery(){const es=C1ES();return `<section class="card"><details><summary style="font-weight:800;cursor:pointer;font-size:17px">🎬 ${es?'Todos los ejercicios – fotos, pasos y YouTube':'Every exercise – pictures, steps and YouTube'}</summary>${Object.keys(PWX).map(k=>pwHow(k,false)).join('')}</details></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pwzoom]');if(!b)return;e.preventDefault();e.stopPropagation();try{techOpen(b.dataset.pwzoom)}catch(x){}},true);
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
@@ -2290,7 +2291,7 @@ const BXFEET=[['forward','adelante'],['back','atrás'],['left','izquierda'],['ri
 const BXIMG=new Set(['rtwist','fastskip','buttkick','longjump','latbound','plyopu','splitjump','carioca','latcone','frontcone','conesprint','closepu','sldl']);
 {const M={twist:'rtwist',askip:'fastskip',butt:'buttkick',broad:'longjump',latbound:'latbound',skater:'latbound',clappu:'plyopu',splitjump:'splitjump',carioca:'carioca',linehop:'latcone',linehopfb:'frontcone',star:'conesprint',shuttle:'conesprint',diamond:'closepu',slrdl:'sldl'};const go=()=>{for(const k in M)if(BXE[k])BXE[k][3]=M[k]};go();setTimeout(go,0)}
 function bxPic(k){const e=BXE[k];if(e[3]&&BXIMG.has(e[3]))return `<div class="pic" style="cursor:default"><img src="img/${e[3]}-0.jpg" alt="${esc(C1ES()?e[1]:e[0])}" loading="lazy"><img class="b" src="img/${e[3]}-1.jpg" alt="" loading="lazy"></div>`;if(e[3]&&IMG.has(e[3]))return pic(e[3]).replace('data-act="zoom" data-id=','data-pwzoom=');return `<div class="pic" style="display:flex;align-items:center;justify-content:center;font-size:44px;background:light-dark(#fff,#262b30);cursor:default">${e[2]}</div>`}
-function bxHow(k,open){const e=BXE[k],es=C1ES();return `<details ${open?'open':''} style="margin:8px 0;padding:10px 12px;border-radius:12px;background:light-dark(#eef2f6,#262b30);color:light-dark(#111,#f2f2f2);text-align:left"><summary style="font-weight:700;cursor:pointer">${e[2]} ${es?e[1]:e[0]}</summary><div style="display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;margin-top:8px"><div style="width:88px">${bxPic(k)}</div><div>${pwYT(e[4],e[5])}</div></div><ol style="margin:8px 0 0;padding-left:20px">${e[es?7:6].map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ol></details>`}
+function bxHow(k,open){const e=BXE[k],es=C1ES();return `<details ${open?'open':''} style="margin:8px 0;padding:10px 12px;border-radius:12px;background:light-dark(#eef2f6,#262b30);color:light-dark(#111,#f2f2f2);text-align:left"><summary style="font-weight:700;cursor:pointer">${e[2]} ${es?e[1]:e[0]}</summary><div style="display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;margin-top:8px"><div style="width:88px">${bxPic(k)}</div><div>${pwYT(e[4],e[5])}</div></div>${ngAnimBox(NGA_BX[k])}<ol style="margin:8px 0 0;padding-left:20px">${e[es?7:6].map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ol></details>`}
 function bxDur(w,L,k){return w.rec&&BXE[k]&&BXE[k][8]==='side'?60:w.work[L]}
 function bxMins(w,L){if(w.wk)return Math.round((w.wk.reduce((a,b)=>a+b,0)+w.rs.reduce((a,b)=>a+b,0)+60)/60);const R=bxR(w,L),one=w.st.reduce((a,k)=>a+bxDur(w,L,k),0)+(w.st.length-1)*w.rest[L];return Math.round((R*one+(R-1)*w.rr[L]+60)/60)}
 async function bxClock(sec,lab,kind){const S=window.PWSPEED||1;let end=Date.now()+sec*1000/S,next=4,said10=false,cue=0,half=false;
@@ -2507,6 +2508,277 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  else if(b.dataset.mwundo){delete M.done[td];save()}
  else{bxSt().goal='belly';try{cgGen()}catch(x){}save();go('circ');return}
  const y=scrollY;render();scrollTo(0,y)},true);
+/* ===== 🎬 Animated figures for every movement pattern ===== */
+const NGA=(()=>{
+ const K=['h','n','p','le','lh','re','rh','lk','lf','rk','rf'];
+ const P=a=>{const o={};K.forEach((k,i)=>o[k]=[a[i*2],a[i*2+1]]);return o};
+ const M=o=>{const r={};for(const k in o)r[k]=[160-o[k][0],o[k][1]];return r};
+ const SH=(o,dx,dy,skip)=>{const r={};for(const k in o)r[k]=(skip&&skip.includes(k))?o[k].slice():[o[k][0]+dx,o[k][1]+dy];return r};
+ const W=(o,ch)=>{const r={};for(const k in o)r[k]=o[k].slice();for(const k in ch)r[k]=ch[k];return r};
+ const S=P([80,26,80,40,80,86,80,63,81,84,79,63,79,84,80,113,80,140,79,113,79,140]);
+ const FS=P([80,26,80,40,80,86,72,62,70,82,88,62,90,82,74,113,72,140,86,113,88,140]); // front stand
+ // squat
+ const sqA=W(S,{le:[96,46],lh:[114,46],re:[95,46],rh:[113,46]});
+ const sqB=P([94,56,90,68,62,104,106,70,124,70,105,70,123,70,88,110,80,140,87,110,79,140]);
+ // lunge
+ const luA=P([80,26,80,40,80,86,68,64,80,84,67,64,79,84,92,113,104,140,68,113,56,140]);
+ const luB=P([80,44,80,58,80,104,68,82,80,102,67,82,79,102,104,106,104,140,72,128,52,138]);
+ // hinge
+ const hiA=W(S,{lh:[84,84],rh:[83,84]});
+ const hiB=P([116,56,104,62,66,90,104,84,104,106,103,84,103,106,84,114,78,140,83,114,77,140]);
+ const kbA=W(S,{le:[96,50],lh:[112,48],re:[95,50],rh:[111,48]});
+ const kbB=P([114,60,102,66,66,92,94,86,84,108,93,86,83,108,84,114,80,140,83,114,79,140]);
+ // push-up (facing left)
+ const puA=P([44,104,56,110,98,124,54,125,52,140,55,125,53,140,120,132,142,138,120,132,142,138]);
+ const puB=P([42,124,54,128,98,132,68,122,52,140,69,122,53,140,120,136,142,139,120,136,142,139]);
+ const plA=P([44,112,56,118,98,124,56,140,72,140,57,140,73,140,120,131,142,138,120,131,142,138]);
+ const spA=P([48,106,56,114,98,126,56,140,70,140,56,96,56,76,120,132,142,138,120,132,142,138]);
+ const spB=W(spA,{p:[98,132],lk:[120,136],rk:[120,136]});
+ const pkA=P([48,102,58,106,96,66,53,123,48,140,54,123,49,140,114,102,132,140,114,102,132,140]);
+ const pkB=P([44,128,54,124,94,74,66,128,48,140,67,128,49,140,113,106,132,140,113,106,132,140]);
+ // lying on bench (head left)
+ const beA=P([42,98,54,102,96,104,56,82,56,62,57,82,57,62,116,108,122,140,115,108,121,140]);
+ const beB=W(beA,{le:[66,112],lh:[58,90],re:[67,112],rh:[59,90]});
+ // front-view arms
+ const flA=W(FS,{le:[60,48],lh:[42,56],re:[100,48],rh:[118,56]});
+ const flB=W(FS,{le:[66,54],lh:[78,60],re:[94,54],rh:[82,60]});
+ const ohA=W(FS,{le:[62,52],lh:[64,36],re:[98,52],rh:[96,36]});
+ const ohB=W(FS,{le:[66,22],lh:[72,4],re:[94,22],rh:[88,4]});
+ const lrA=W(FS,{le:[74,62],lh:[72,82],re:[86,62],rh:[88,82]});
+ const lrB=W(FS,{le:[60,42],lh:[42,40],re:[100,42],rh:[118,40]});
+ const frA=S,frB=W(S,{le:[98,42],lh:[118,40],re:[97,42],rh:[117,40]});
+ // pull-up / pulldown (front)
+ const pupA=P([80,32,80,46,80,90,62,26,64,8,98,26,96,8,76,112,76,134,84,112,84,134]);
+ const pupB=P([80,12,80,24,80,68,56,30,64,8,104,30,96,8,76,92,76,114,84,92,84,114]);
+ const pdA=P([80,32,80,46,80,96,62,26,64,8,98,26,96,8,72,104,72,132,88,104,88,132]);
+ const pdB=W(pdA,{le:[56,58],lh:[66,40],re:[104,58],rh:[94,40]});
+ // rows
+ const roA=P([78,52,74,66,66,112,96,78,118,84,95,78,117,84,96,98,118,112,95,98,117,112]);
+ const roB=W(roA,{h:[74,52],n:[70,66],le:[54,84],lh:[84,92],re:[53,84],rh:[83,92]});
+ const brA=P([120,58,108,64,70,88,108,86,108,108,107,86,107,108,84,114,80,140,83,114,79,140]);
+ const brB=W(brA,{le:[90,70],lh:[102,88],re:[89,70],rh:[101,88]});
+ // arms
+ const cuA=W(S,{le:[82,64],lh:[83,86],re:[81,64],rh:[82,86]});
+ const cuB=W(cuA,{lh:[98,50],rh:[97,50]});
+ const trA=W(S,{le:[82,64],lh:[98,52],re:[81,64],rh:[97,52]});
+ const trB=W(trA,{lh:[86,86],rh:[85,86]});
+ const diA=P([82,30,80,44,80,90,80,64,80,84,79,64,79,84,74,112,62,128,73,112,61,128]);
+ const diB=P([83,48,80,62,78,106,64,72,80,84,63,72,79,84,72,126,60,134,71,126,59,134]);
+ // machines
+ const lpA=P([34,54,40,66,62,102,52,96,62,106,51,96,61,106,82,66,104,78,81,66,103,78]);
+ const lpB=W(lpA,{lk:[92,82],lf:[120,66],rk:[91,82],rf:[119,66]});
+ const leA=P([64,42,62,56,62,100,62,80,70,100,61,80,69,100,88,100,90,128,87,100,89,128]);
+ const leB=W(leA,{lf:[116,100],rf:[115,100]});
+ const lcA=P([38,104,50,108,94,110,52,124,60,118,51,124,59,118,120,110,146,110,119,110,145,110]);
+ const lcB=W(lcA,{lf:[124,84],rf:[123,84]});
+ const caA=S,caB=SH(S,0,-7,['lf','rf']);
+ // floor
+ const brdA=P([40,132,50,134,80,136,62,138,76,140,61,138,75,140,100,112,112,140,99,112,111,140]);
+ const brdB=W(brdA,{p:[84,114],lk:[104,108],rk:[103,108]});
+ const suA=P([38,132,50,134,92,136,60,128,72,124,60,128,72,124,106,114,124,140,105,114,123,140]);
+ const suB=W(suA,{h:[88,88],n:[80,100],le:[92,104],lh:[104,106],re:[91,104],rh:[103,106]});
+ const crB=W(suA,{h:[72,104],n:[66,114],le:[78,118],lh:[90,116],re:[77,118],rh:[89,116]});
+ const lgA=P([38,132,50,134,92,136,60,138,74,140,60,138,74,140,116,136,140,136,115,136,139,136]);
+ const lgB=W(lgA,{lk:[94,112],lf:[96,88],rk:[93,112],rf:[95,88]});
+ const hoA=P([44,122,54,126,90,134,40,120,26,114,40,120,26,114,114,128,138,122,113,128,137,122]);
+ const hoB=SH(hoA,0,1);
+ const smA=P([40,132,52,134,92,136,36,134,22,134,35,134,21,134,116,136,140,136,115,136,139,136]);
+ const smB=W(smA,{h:[40,122],n:[52,128],le:[36,122],lh:[22,116],re:[35,122],rh:[21,116],lk:[116,132],lf:[140,124],rk:[115,132],rf:[139,124]});
+ const dbA=P([38,132,50,134,92,136,52,114,52,94,51,114,51,94,94,112,116,112,93,112,115,112]);
+ const dbB=W(dbA,{le:[36,128],lh:[22,128],rk:[118,130],rf:[140,126]});
+ const dbC=W(dbA,{re:[35,128],rh:[21,128],lk:[118,130],lf:[140,126]});
+ const bdA=P([46,104,56,110,96,110,56,125,56,140,55,125,55,140,98,140,122,140,97,140,121,140]);
+ const bdB=W(bdA,{le:[40,106],lh:[22,102],rk:[118,110],rf:[142,108]});
+ const ccA=W(bdA,{h:[48,98],n:[56,112],p:[96,112]});
+ const ccB=W(bdA,{h:[50,122],n:[56,106],p:[96,106]});
+ const chA=P([38,132,50,128,92,128,34,136,18,138,33,136,17,138,68,138,94,140,67,138,93,140]);
+ const chB=SH(chA,0,1);
+ const mcA=W(puA,{lk:[80,120],lf:[96,134]});
+ const mcB=W(puA,{rk:[80,120],rf:[96,134]});
+ // full-body
+ const crouch=P([96,72,92,84,66,104,102,110,104,140,101,110,103,140,88,110,80,140,87,110,79,140]);
+ const jumpUp=SH(W(S,{le:[82,18],lh:[84,0],re:[81,18],rh:[83,0]}),0,-12);
+ const jjA=W(FS,{lk:[78,113],lf:[78,140],rk:[82,113],rf:[82,140],le:[74,62],lh:[72,82],re:[86,62],rh:[88,82]});
+ const jjB=SH(W(FS,{lk:[70,113],lf:[60,138],rk:[90,113],rf:[100,138],le:[66,24],lh:[60,6],re:[94,24],rh:[100,6]}),0,-2,['lf','rf']);
+ const ruA=P([84,26,82,40,78,86,90,58,100,50,70,60,64,72,96,104,92,128,72,112,62,136]);
+ const ruB=P([84,26,82,40,78,86,70,60,64,72,90,58,100,50,72,112,62,136,96,104,92,128]);
+ const maA=P([80,26,80,40,80,86,90,58,98,72,72,60,66,76,96,92,94,116,80,113,80,140]);
+ const maB=P([80,26,80,40,80,86,72,60,66,76,90,58,98,72,80,113,80,140,96,92,94,116]);
+ const bkA=W(S,{lk:[82,112],lf:[66,96]}),bkB=W(S,{rk:[81,112],rf:[65,96]});
+ const jsB=SH(S,0,-14);
+ const bxjA=SH(W(crouch,{le:[70,100],lh:[58,108],re:[69,100],rh:[57,108]}),-30,0);
+ const bxjB=SH(W(S,{lk:[92,104],lf:[86,124],rk:[91,104],rf:[85,124],le:[96,46],lh:[112,40],re:[95,46],rh:[111,40]}),-6,-22);
+ const bxjC=SH(crouch,28,-20),bxjD=SH(S,30,-20);
+ const brjA=SH(W(crouch,{le:[70,100],lh:[58,108],re:[69,100],rh:[57,108]}),-50,0);
+ const brjB=SH(W(S,{lk:[96,100],lf:[92,120],rk:[95,100],rf:[91,120],le:[96,40],lh:[112,30],re:[95,40],rh:[111,30]}),-26,-14);
+ const brjC=SH(crouch,10,0);
+ const stA=SH(S,-24,0),stB=SH(W(S,{lk:[98,100],lf:[104,121]}),-24,0),stC=SH(S,12,-20);
+ const skA=SH(W(FS,{p:[80,88],rk:[92,104],rf:[108,118],lk:[76,113],lf:[74,140],re:[98,56],rh:[104,70],le:[64,52],lh:[56,62]}),-24,0);
+ const skB=SH(M(skA),0,0);
+ const thA=P([94,56,90,68,62,104,104,78,96,60,103,78,95,60,88,110,80,140,87,110,79,140]);
+ const thB=W(S,{le:[84,20],lh:[86,0],re:[83,20],rh:[85,0]});
+ const shA=W(FS,{}),shB=SH(FS,0,-5,['lk','lf','rk','rf','p']);
+ const fpA=W(S,{le:[98,40],lh:[118,38],re:[97,40],rh:[117,38]}),fpB=W(S,{le:[70,40],lh:[88,30],re:[69,40],rh:[87,30]});
+ const rwA=P([92,70,86,84,70,120,102,92,112,98,101,92,111,98,92,98,112,124,91,98,111,124]);
+ const rwB=P([48,66,52,80,60,120,60,104,74,98,59,104,73,98,86,120,112,124,85,120,111,124]);
+ const biA=P([82,38,78,52,70,96,90,70,102,80,89,70,101,80,92,90,88,116,88,108,84,132]);
+ const biB=W(biA,{lk:[88,108],lf:[84,132],rk:[92,90],rf:[88,116]});
+ const rpA=W(FS,{le:[70,64],lh:[64,80],re:[90,64],rh:[96,80]}),rpB=SH(rpA,0,-6);
+ const gd=P([86,34,82,48,78,92,94,60,100,46,86,66,92,46,92,116,102,140,68,116,58,140]);
+ const jab=W(gd,{le:[110,50],lh:[128,46]}),crs=W(gd,{n:[86,48],h:[90,34],re:[106,52],rh:[130,47]});
+ const rol=P([98,58,92,70,76,104,104,80,108,66,96,84,100,66,94,120,102,140,68,120,58,140]);
+ const bnA=gd,bnB=SH(gd,4,-6);
+ const wsA=P([66,26,64,40,64,86,64,62,66,82,64,62,66,82,66,112,68,140,66,112,68,140]);
+ const wsB=P([62,58,60,72,60,110,72,90,86,104,72,90,86,104,92,110,92,140,92,110,92,140]);
+ const beaA=P([44,98,56,104,96,104,54,122,50,140,55,122,51,140,104,124,124,140,103,124,123,140]);
+ const beaB=W(beaA,{le:[46,122],lh:[38,140],rk:[96,124],rf:[116,140]});
+ const twA=P([62,78,66,92,80,128,78,106,94,114,77,106,93,114,100,112,118,118,99,112,117,118]);
+ const twB=W(twA,{le:[64,110],lh:[72,124],re:[63,110],rh:[71,124]});
+ const hsA=P([84,80,80,94,70,136,92,118,96,126,91,118,95,126,96,138,120,138,95,138,119,138]);
+ const hsB=P([104,104,92,106,70,136,104,118,118,128,103,118,117,128,96,138,120,138,95,138,119,138]);
+ const qdA=W(S,{lk:[82,114],lf:[70,96],le:[74,74],lh:[70,96],re:[98,56],rh:[112,50]}),qdB=SH(qdA,0,1);
+ const hfA=P([84,48,82,62,80,108,82,84,84,106,81,84,83,106,102,108,104,140,72,138,48,138]);
+ const hfB=W(hfA,{h:[90,50],n:[88,64],p:[86,110],le:[88,86],lh:[90,108],re:[87,86],rh:[89,108]});
+ const csA=P([112,44,104,56,84,98,114,62,128,58,113,62,127,58,104,118,110,140,68,120,54,140]);
+ const csB=SH(csA,4,0,['lf','rf','lh','rh']);
+ const xsA=W(FS,{le:[86,54],lh:[60,52],re:[98,62],rh:[86,54]}),xsB=SH(xsA,0,1,['lf','rf','lk','rk','p']);
+ const knA=P([38,132,50,134,92,136,66,120,84,112,65,120,83,112,86,112,100,108,85,112,99,108]),knB=W(knA,{lk:[90,114],lf:[104,112],rk:[89,114],rf:[103,112]});
+ const brA2=P([38,132,50,134,92,136,60,138,74,140,60,138,74,140,116,136,140,136,115,136,139,136]),brB2=SH(brA2,0,-1,['p','lk','lf','rk','rf','h']);
+ const lsA=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[94,92],lf:[110,76]}),lsB=W(S,{le:[72,70],lh:[70,90],re:[96,56],rh:[106,70],lk:[96,112],lf:[122,108]});
+ const D={
+  squat:{k:[sqA,sqB,sqB,sqA,sqA],t:[1,.3,1,.5]},
+  lunge:{k:[luA,luB,luB,luA,luA],t:[1,.3,1,.5]},
+  hinge:{k:[hiA,hiB,hiB,hiA,hiA],t:[1.1,.3,1,.5],pr:'bb'},
+  kbswing:{k:[kbB,kbA,kbB],t:[.55,.55],pr:'kb'},
+  pushup:{k:[puA,puB,puB,puA,puA],t:[.9,.2,.8,.5]},
+  plank:{k:[plA,SH(plA,0,1)],t:[1.5,1.5],hold:1},
+  sideplank:{k:[spA,spB,spA],t:[1.2,1.2],hold:1},
+  pike:{k:[pkA,pkB,pkB,pkA,pkA],t:[.9,.3,.9,.5]},
+  bench:{k:[beA,beB,beB,beA,beA],t:[1,.2,.9,.5],pr:'bench,bb'},
+  fly:{k:[flA,flB,flB,flA,flA],t:[1,.3,1,.4]},
+  ohp:{k:[ohA,ohB,ohB,ohA,ohA],t:[.9,.3,1,.4],pr:'db'},
+  latraise:{k:[lrA,lrB,lrB,lrA,lrA],t:[1,.3,1,.4],pr:'db'},
+  frontraise:{k:[frA,frB,frB,frA,frA],t:[1,.3,1,.4],pr:'db'},
+  pullup:{k:[pupA,pupB,pupB,pupA,pupA],t:[1,.3,1,.4],pr:'bar'},
+  pulldown:{k:[pdA,pdB,pdB,pdA,pdA],t:[1,.3,1,.4],pr:'seat,hbar'},
+  row:{k:[roA,roB,roB,roA,roA],t:[.9,.3,1,.4],pr:'cable'},
+  bentrow:{k:[brA,brB,brB,brA,brA],t:[.9,.3,1,.4],pr:'db'},
+  curl:{k:[cuA,cuB,cuB,cuA,cuA],t:[.9,.3,1,.4],pr:'db'},
+  tricep:{k:[trA,trB,trB,trA,trA],t:[.9,.3,1,.4],pr:'cableup'},
+  dips:{k:[diA,diB,diB,diA,diA],t:[1,.2,.9,.4],pr:'dipbars'},
+  legpress:{k:[lpA,lpB,lpB,lpA,lpA],t:[1,.2,1,.4],pr:'plate'},
+  legext:{k:[leA,leB,leB,leA,leA],t:[.9,.4,1,.4],pr:'seat2'},
+  legcurl:{k:[lcA,lcB,lcB,lcA,lcA],t:[.9,.3,1,.4],pr:'bench2'},
+  calf:{k:[caA,caB,caB,caA,caA],t:[.6,.4,.8,.4]},
+  bridge:{k:[brdA,brdB,brdB,brdA,brdA],t:[.9,.6,.9,.4]},
+  situp:{k:[suA,suB,suA],t:[1,1]},
+  crunch:{k:[suA,crB,crB,suA],t:[.8,.3,.8]},
+  legraise:{k:[lgA,lgB,lgB,lgA,lgA],t:[1,.2,1.2,.4]},
+  hollow:{k:[hoA,hoB],t:[1.5,1.5],hold:1},
+  superman:{k:[smA,smB,smB,smA,smA],t:[.8,1,.8,.5]},
+  deadbug:{k:[dbA,dbB,dbA,dbC,dbA],t:[1,1,1,1]},
+  birddog:{k:[bdA,bdB,bdB,bdA,bdA],t:[1,1,1,.5]},
+  catcow:{k:[ccA,ccB,ccA],t:[1.6,1.6]},
+  child:{k:[chA,chB],t:[1.6,1.6],hold:1},
+  mtc:{k:[mcA,mcB],t:[.3,.3]},
+  burpee:{k:[S,M(crouch),puA,M(crouch),jumpUp,S],t:[.5,.4,.4,.4,.5,.4]},
+  jj:{k:[jjA,jjB],t:[.4,.4]},
+  run:{k:[ruA,ruB],t:[.32,.32]},
+  march:{k:[maA,maB],t:[.5,.5]},
+  butt:{k:[bkA,bkB],t:[.3,.3]},
+  jumpsquat:{k:[sqB,jsB,S,sqB],t:[.35,.4,.35,.6]},
+  boxjump:{k:[bxjA,bxjB,bxjC,bxjD,bxjD],t:[.4,.35,.5,.6,.01],pr:'box'},
+  broad:{k:[brjA,brjB,brjC,brjC],t:[.4,.4,.7,.01]},
+  stepup:{k:[stA,stB,stC,stB,stA],t:[.6,.6,.6,.6],pr:'box2'},
+  skater:{k:[skA,skB],t:[.6,.6]},
+  thruster:{k:[thA,thB,thA],t:[.8,.8],pr:'bb'},
+  shrug:{k:[shA,shB,shB,shA],t:[.6,.5,.6],pr:'db'},
+  facepull:{k:[fpA,fpB,fpB,fpA],t:[.8,.4,.8],pr:'cable2'},
+  rower:{k:[rwA,rwB,rwB,rwA],t:[.7,.3,.9]},
+  bike:{k:[biA,biB],t:[.35,.35],pr:'bikeseat'},
+  rope:{k:[rpA,rpB],t:[.25,.25]},
+  box:{k:[gd,jab,gd,gd,crs,gd,gd],t:[.22,.25,.2,.22,.25,.45]},
+  def:{k:[gd,rol,gd,gd],t:[.5,.5,.6]},
+  bounce:{k:[bnA,bnB],t:[.3,.3]},
+  wallsit:{k:[wsA,wsB,wsB,wsA,wsA],t:[1.2,2.2,1,.8],pr:'wall'},
+  bear:{k:[beaA,beaB],t:[.5,.5]},
+  twist:{k:[twA,twB],t:[.6,.6]},
+  hamst:{k:[hsA,hsB,hsB,hsA],t:[1.4,1.5,1.4],hold:1},
+  quad:{k:[qdA,qdB],t:[1.5,1.5],hold:1},
+  hipflex:{k:[hfA,hfB,hfB,hfA],t:[1.3,1.4,1.3],hold:1},
+  calfstretch:{k:[csA,csB,csB,csA],t:[1.3,1.4,1.3],pr:'wallr',hold:1},
+  xshoulder:{k:[xsA,xsB],t:[1.5,1.5],hold:1},
+  knees:{k:[knA,knB],t:[1.5,1.5],hold:1},
+  breath:{k:[brA2,brB2],t:[2,2],hold:1},
+  legswing:{k:[lsA,lsB],t:[.6,.6]}
+ };
+ return {D,K};
+})();
+window.NGA=NGA;
+window.NGDBG=()=>({EX,FL:typeof FL!=='undefined'?FL:[],ngPat});
+function ngPat(name,cat){const n=String(name||'').toLowerCase();const R=[
+ [/pike/,'pike'],[/wall sit/,'wallsit'],[/shadow box/,'box'],[/bear crawl/,'bear'],[/burpee/,'burpee'],[/mountain climb/,'mtc'],[/jumping jack|star jump/,'jj'],
+ [/jump squat|squat jump|tuck jump|knee tuck/,'jumpsquat'],[/box jump/,'boxjump'],[/broad jump|long jump/,'broad'],[/skater|lateral bound/,'skater'],[/step[- ]?up|stair|step mill|stepmill/,'stepup'],
+ [/lunge|split squat|bulgarian/,'lunge'],[/leg press/,'legpress'],[/leg extension/,'legext'],[/leg curl|hamstring curl|nordic/,'legcurl'],[/calf raise|calf press/,'calf'],
+ [/hip thrust|glute bridge|bridge|pelvic/,'bridge'],[/swing/,'kbswing'],[/thruster/,'thruster'],[/deadlift|rdl|good morning|romanian|hinge|pull[- ]?through/,'hinge'],[/squat|sit to stand/,'squat'],
+ [/bench press|chest press|floor press|incline press|decline press/,'bench'],[/fly|flye|pec deck|crossover/,'fly'],[/push[- ]?up|press[- ]?up|pushup/,'pushup'],[/dip/,'dips'],
+ [/overhead press|shoulder press|military press|push press|arnold|landmine press/,'ohp'],[/lateral raise|side raise/,'latraise'],[/front raise/,'frontraise'],
+ [/pull[- ]?up|chin[- ]?up|muscle[- ]?up/,'pullup'],[/pull[- ]?down/,'pulldown'],[/face pull|rear delt|reverse fly|band pull/,'facepull'],[/rower|rowing machine|erg/,'rower'],
+ [/bent[- ]?over row|dumbbell row|one[- ]arm row|single[- ]arm row|t-bar|renegade|inverted row|pendlay/,'bentrow'],[/row/,'row'],[/shrug/,'shrug'],
+ [/curl/,'curl'],[/tricep|pushdown|push-down|skull|kickback|overhead extension/,'tricep'],[/side plank|side bridge/,'sideplank'],[/plank/,'plank'],
+ [/crunch/,'crunch'],[/sit[- ]?up|v[- ]?up|jackknife/,'situp'],[/leg raise|knee raise|flutter|scissor|leg lift/,'legraise'],[/hollow/,'hollow'],[/superman|back extension|hyperextension/,'superman'],
+ [/dead ?bug/,'deadbug'],[/bird ?dog/,'birddog'],[/russian twist|twist/,'twist'],[/cat[- –]?cow|cat stretch/,'catcow'],[/child/,'child'],
+ [/run|jog|sprint|treadmill|high knee/,'run'],[/walk|march/,'march'],[/butt kick/,'butt'],[/bike|cycl|spin/,'bike'],[/rope|skipping/,'rope'],
+ [/hamstring|toe touch|forward fold|forward bend/,'hamst'],[/quad/,'quad'],[/hip flexor|kneeling lunge stretch/,'hipflex'],[/calf stretch/,'calfstretch'],[/shoulder stretch|cross[- ]body|cross-body/,'xshoulder'],
+ [/knees? to chest|knee hug/,'knees'],[/breath/,'breath'],[/leg swing/,'legswing'],
+ [/knee.?to.?chest|figure.?4|piriformis|glute stretch|ankle on the knee/,'knees'],[/greatest stretch|lunge stretch|hip opener/,'hipflex'],[/chest stretch|doorway|behind head/,'xshoulder'],[/adductor|groin|butterfly|straddle/,'hamst'],[/tricep.{0,3}stretch|lat stretch|overhead stretch|arm stretch/,'xshoulder'],
+ [/inchworm|walkout|walk-out/,'pike'],[/circle/,'latraise'],[/rollout|roll-out|ab roll|wheel|body-up|butt-up/,'plank'],[/clean|snatch|jerk/,'thruster'],[/slam/,'kbswing'],[/windmill|atlas stone|stone/,'hinge'],[/pullover/,'bench'],
+ [/heel touch|side bend|oblique/,'crunch'],[/hip raise|hip lift/,'bridge'],[/carry|drag|sled|yoke|walk/,'march'],[/skip/,'run'],[/jump|hop|bound|plyo/,'jumpsquat'],[/press/,'ohp'],[/raise/,'latraise']];
+ for(const[r,p]of R)if(r.test(n))return p;return ''}
+const NGA_BX={shadow:'box',speed:'box',def:'def',rope:'rope',burpee:'burpee',sprawl:'burpee',mtc:'mtc',jumpsquat:'jumpsquat',pushup:'pushup',plank:'plank',taps:'plank',jj:'jj',hk:'run',lat:'skater',bounce:'bounce',inout:'bounce',sitpunch:'situp',twist:'twist',flutter:'legraise',sidel:'sideplank',sider:'sideplank',hollow:'hollow',tuck:'jumpsquat',skater:'skater',bear:'bear',pjack:'plank',sqpunch:'squat',lunge:'lunge',sprint:'run',burpeepu:'burpee',march:'march',rlunge:'lunge',wallsit:'wallsit',bikesp:'bike',rowsp:'rower',treadsp:'run',dips:'dips',pike:'pike',squat:'squat',glute:'bridge',superman:'superman',diamond:'pushup',stepup:'stepup',askip:'march',butt:'butt',fastfeet:'run',walldrive:'run',fallstart:'run',broad:'broad',boxjump:'boxjump',splitjump:'lunge',clappu:'pushup',latbound:'skater',kbswing:'kbswing',slam:'kbswing',carioca:'skater',linehop:'bounce',linehopfb:'bounce',icky:'run',star:'bounce',shuttle:'run',slrdl:'hinge',pistol:'squat',latlunge:'lunge',
+ r_cat:'catcow',r_child:'child',r_hip:'hipflex',r_ham:'hamst',r_fig4:'knees',r_knee:'knees',r_twist:'knees',r_lunge:'hipflex',r_calf:'calfstretch',r_chest:'xshoulder',r_shoulder:'xshoulder',r_tri:'xshoulder',r_arm:'latraise',r_bird:'birddog',r_bridge:'bridge',r_tilt:'bridge',r_legs:'legswing',r_breath:'breath'};
+const NGA_PW={pu:'pushup',su:'situp',sq:'squat',bu:'burpee',di:'dips',lr:'legraise',js:'jumpsquat',pk:'pike',lu:'lunge'};
+function ngAnimBox(pat,title){if(!pat||!NGA.D[pat])return'';const es=C1ES(),d=NGA.D[pat];return `<div class="nganimw" style="margin:10px 0;padding:8px;border-radius:14px;background:light-dark(#fff,#1b1f24);border:1px solid #8884;text-align:center"><p style="margin:0 0 2px;font-weight:800;font-size:14px">🎬 ${title||(es?'Animación – cómo se mueve':'Animation – how it moves')}</p><svg class="nganim" data-pat="${pat}" viewBox="0 0 160 150" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="${es?'Animación del ejercicio':'Exercise animation'}"></svg><p class="sub" style="margin:0;font-size:12px">${d.hold?(es?'Mantén la posición y respira':'Hold the position and breathe'):(es?'Naranja = el lado más cercano a ti':'Orange = the side nearest you')}</p></div>`}
+(function(){const NS='http://www.w3.org/2000/svg',T0=performance.now();
+ const mk=(s,tag,at)=>{const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);s.appendChild(e);return e};
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ function pose(a,tm){const T=a.t.reduce((x,y)=>x+y,0);let t=tm%T,i=0;while(i<a.t.length-1&&t>a.t[i]){t-=a.t[i];i++}const A=a.k[i],B=a.k[(i+1)%a.k.length],f=ease(Math.min(1,t/a.t[i])),o={};for(const k in A)o[k]=[A[k][0]+(B[k][0]-A[k][0])*f,A[k][1]+(B[k][1]-A[k][1])*f];return o}
+ function setup(s){const d=NGA.D[s.dataset.pat];if(!d)return null;const pr=(d.pr||'').split(','),c='#888',st=(col,w)=>({fill:'none',stroke:col,'stroke-width':w||7,'stroke-linecap':'round','stroke-linejoin':'round'});
+  mk(s,'line',{x1:6,y1:141,x2:154,y2:141,stroke:c,'stroke-width':2});
+  if(pr.includes('wall'))mk(s,'rect',{x:44,y:8,width:6,height:133,fill:'#8884'});
+  if(pr.includes('wallr'))mk(s,'rect',{x:130,y:8,width:6,height:133,fill:'#8884'});
+  if(pr.includes('bench'))mk(s,'rect',{x:38,y:106,width:84,height:7,rx:2,fill:'#8886'}),mk(s,'line',{x1:50,y1:113,x2:50,y2:141,stroke:c,'stroke-width':3}),mk(s,'line',{x1:110,y1:113,x2:110,y2:141,stroke:c,'stroke-width':3});
+  if(pr.includes('bench2'))mk(s,'rect',{x:36,y:113,width:94,height:7,rx:2,fill:'#8886'}),mk(s,'line',{x1:80,y1:120,x2:80,y2:141,stroke:c,'stroke-width':3});
+  if(pr.includes('bar'))mk(s,'line',{x1:36,y1:8,x2:124,y2:8,stroke:c,'stroke-width':4});
+  if(pr.includes('seat'))mk(s,'rect',{x:62,y:96,width:36,height:6,fill:'#8886'});
+  if(pr.includes('seat2'))mk(s,'rect',{x:50,y:100,width:40,height:6,fill:'#8886'}),mk(s,'line',{x1:52,y1:100,x2:52,y2:50,stroke:c,'stroke-width':4});
+  if(pr.includes('box'))mk(s,'rect',{x:94,y:121,width:40,height:20,rx:2,fill:'#8886'});
+  if(pr.includes('box2'))mk(s,'rect',{x:84,y:121,width:44,height:20,rx:2,fill:'#8886'});
+  if(pr.includes('dipbars'))mk(s,'line',{x1:66,y1:85,x2:96,y2:85,stroke:c,'stroke-width':4}),mk(s,'line',{x1:92,y1:85,x2:92,y2:141,stroke:c,'stroke-width':3});
+  if(pr.includes('bikeseat'))mk(s,'line',{x1:62,y1:97,x2:78,y2:97,stroke:c,'stroke-width':4}),mk(s,'line',{x1:72,y1:97,x2:82,y2:141,stroke:c,'stroke-width':3}),mk(s,'circle',{cx:90,cy:116,r:10,fill:'none',stroke:c,'stroke-width':2});
+  const F={far:'#8a8f98',near:'#e0632e',body:'currentColor'};
+  const o={d,rl:mk(s,'polyline',st(F.far)),ra:mk(s,'polyline',st(F.far)),t:mk(s,'line',st(F.body,8)),ll:mk(s,'polyline',st(F.near)),la:mk(s,'polyline',st(F.near)),h:mk(s,'circle',{r:9,fill:F.body}),pr:[]};
+  if(pr.includes('bb'))o.pr.push(['bb',mk(s,'circle',{r:9,fill:'none',stroke:'currentColor','stroke-width':3})]);
+  if(pr.includes('db'))o.pr.push(['db',mk(s,'rect',{width:12,height:6,rx:2,fill:'currentColor'})]);
+  if(pr.includes('kb'))o.pr.push(['kb',mk(s,'circle',{r:6,fill:'currentColor'})]);
+  if(pr.includes('plate'))o.pr.push(['plate',mk(s,'line',{stroke:c,'stroke-width':5,'stroke-linecap':'round'})]);
+  if(pr.includes('cable')||pr.includes('cable2'))o.pr.push(['cable',mk(s,'line',{stroke:c,'stroke-width':1.5})]);
+  if(pr.includes('cableup'))o.pr.push(['cableup',mk(s,'line',{stroke:c,'stroke-width':1.5})]);
+  if(pr.includes('hbar'))o.pr.push(['hbar',mk(s,'line',{stroke:c,'stroke-width':4})]);
+  s.style.color='light-dark(#1d2430,#e8e8e8)';return o}
+ const pl=(...p)=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+ function frame(now){const red=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('svg.nganim').forEach(s=>{if(!s._ng)s._ng=setup(s);const o=s._ng;if(!o)return;if(!s.isConnected||!s.getClientRects().length)return;
+   const q=pose(o.d,red?0.6:(now-T0)/1000);
+   o.rl.setAttribute('points',pl(q.p,q.rk,q.rf));o.ra.setAttribute('points',pl(q.n,q.re,q.rh));o.t.setAttribute('x1',q.n[0]);o.t.setAttribute('y1',q.n[1]);o.t.setAttribute('x2',q.p[0]);o.t.setAttribute('y2',q.p[1]);
+   o.ll.setAttribute('points',pl(q.p,q.lk,q.lf));o.la.setAttribute('points',pl(q.n,q.le,q.lh));o.h.setAttribute('cx',q.h[0]);o.h.setAttribute('cy',q.h[1]);
+   o.pr.forEach(([k,e])=>{const H=q.lh;if(k==='bb'){e.setAttribute('cx',H[0]);e.setAttribute('cy',H[1])}else if(k==='db'){e.setAttribute('x',H[0]-6);e.setAttribute('y',H[1]-3)}else if(k==='kb'){e.setAttribute('cx',H[0]);e.setAttribute('cy',H[1]+5)}
+    else if(k==='plate'){const f=q.lf;e.setAttribute('x1',f[0]+3);e.setAttribute('y1',f[1]-12);e.setAttribute('x2',f[0]+3);e.setAttribute('y2',f[1]+10)}
+    else if(k==='cable'){e.setAttribute('x1',H[0]);e.setAttribute('y1',H[1]);e.setAttribute('x2',156);e.setAttribute('y2',H[1]-6)}
+    else if(k==='cableup'){e.setAttribute('x1',H[0]);e.setAttribute('y1',H[1]);e.setAttribute('x2',104);e.setAttribute('y2',2)}
+    else if(k==='hbar'){e.setAttribute('x1',q.lh[0]-10);e.setAttribute('y1',q.lh[1]);e.setAttribute('x2',q.rh[0]+10);e.setAttribute('y2',q.rh[1])}})});
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)})();
 document.addEventListener('change',e=>{if(tab!=='prison')return;const t=e.target,c=pwCo();if(t.id==='pwcp')c.pace=t.value;else if(t.id==='pwcr')c.rest=+t.value;else if(t.id==='pwcc')c.count=t.checked;else if(t.id==='pwct')c.tips=t.checked;else return;save()});
 document.addEventListener('click',e=>{if(tab!=='prison'||!e.target.closest)return;const b=e.target.closest('[data-pwco],[data-pwstop],[data-pwladend],[data-pwemend],[data-pwt]');if(!b)return;const d=b.dataset;
  if(d.pwco==='start'){e.stopPropagation();pwCoachStart(PWT)}else if(d.pwco==='stop'){e.stopPropagation();pwCoachStop()}else if(d.pwco==='pause'){e.stopPropagation();PWV.pause=!PWV.pause;try{PWV.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}pwSay(PWV.pause?pwQ('Paused','Pausa'):pwQ('Go','Vamos'),true);const y=scrollY;render();scrollTo(0,y)}
