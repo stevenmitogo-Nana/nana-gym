@@ -860,7 +860,7 @@ function sessionsThisWeek(){const w=week();return st.sessions.filter(s=>weekOf(s
 function parseRange(r){const m=String(r).match(/^(\d+)(?:-(\d+))?$/);if(!m)return null;return{lo:+m[1],hi:+(m[2]||m[1])}}
 const idOf=(slot,place)=>place==='home'?slot.h:slot.g;
 function lastOf(id){const L=st.log[id];return L&&L.length?L[L.length-1]:null}
-function workSecs(r,note){const t=String(r).match(/^(\d+)s$/);if(t)return+t[1]*(note&&/each/.test(note)?2:1);if(/m$/.test(r))return 50;const rg=parseRange(r);let s=rg?Math.min(70,rg.hi*3+10):45;if(note&&/each leg|each side/.test(note))s=Math.min(90,s*1.7);return s}
+function workSecs(r,note){const t=String(r).match(/^(\d+)s$/);if(t)return+t[1]*(note&&/each/.test(note)?2:1);{const dm=String(r).match(/^(\d+)m$/);if(dm)return+dm[1]>=200?Math.round(+dm[1]*.28):50}const rg=parseRange(r);let s=rg?Math.min(70,rg.hi*3+10):45;if(note&&/each leg|each side/.test(note))s=Math.min(90,s*1.7);return s}
 /* Build today's session and fit it into 45–50 min */
 /* Rotation: each week a slot moves to the next similar exercise, so over a few weeks every machine and move gets used.
    Each exercise keeps its own weight history. Gym and home have their own rotations. */
@@ -2188,8 +2188,8 @@ const GC={on:false,stop:false,pause:false,skip:false,add:0,msg:'',big:'',sub:'',
 function gcO(){st.gc=Object.assign({tempo:'n',count:true,tips:true,setup:20,warm:true,fin:true,str:true},st.gc||{});return st.gc}
 const gQ=(a,b)=>C1ES()?b:a;
 function gcN(s){try{if(C1ES()&&window.ngTr){const r=window.ngTr(s);if(r)return r}}catch(e){}return s}
-async function gcW(ms){let left=ms/(window.PWSPEED||1),last=Date.now();while(left>0){if(GC.stop)throw 'stop';if(GC.skip){GC.skip=false;return true}if(GC.add){left+=GC.add*1000/(window.PWSPEED||1);GC.add=0}await new Promise(r=>setTimeout(r,Math.min(100,left)));const now=Date.now(),dt=now-last;last=now;if(!GC.pause)left-=dt}if(GC.stop)throw 'stop';return false}
-async function gcSpeak(t){if(GC.stop)throw 'stop';await pwSay(t);while(GC.pause)await gcW(100);if(GC.stop)throw 'stop'}
+async function gcW(ms,clock){let left=ms/(window.PWSPEED||1),last=Date.now();while(left>0){if(GC.stop)throw 'stop';if(GC.skip){GC.skip=false;return true}if(GC.add){if(clock)return false;left+=GC.add*1000/(window.PWSPEED||1);GC.add=0}await new Promise(r=>setTimeout(r,Math.min(100,left)));const now=Date.now(),dt=now-last;last=now;if(!GC.pause)left-=dt;else GC.held=(GC.held||0)+dt}if(GC.stop)throw 'stop';return false}
+async function gcSpeak(t){if(GC.stop)throw 'stop';await pwSay(t);while(GC.pause){if(GC.stop)throw 'stop';await new Promise(r=>setTimeout(r,100))}if(GC.stop)throw 'stop'}
 async function gcWake(on){try{if(on){if('wakeLock' in navigator&&(!GC.wl||GC.wl.released))GC.wl=await navigator.wakeLock.request('screen')}else if(GC.wl){GC.wl.release();GC.wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(GC.on&&document.visibilityState==='visible')gcWake(true)});
 function gcDraw(full){let o=$('gcov');if(!GC.on){if(o)o.remove();return}
@@ -2202,7 +2202,7 @@ function gcDraw(full){let o=$('gcov');if(!GC.on){if(o)o.remove();return}
 function gcSet(msg,big,sub,full){GC.msg=msg;GC.big=big==null?'':big;GC.sub=sub||'';gcDraw(full)}
 function gcQueue(pl,c){const Q=[],used=new Set();pl.slots.forEach((sl,i)=>{if(used.has(i))return;if(sl.ss){const g=[];pl.slots.forEach((x,k)=>{if(x.ss===sl.ss){g.push(k);used.add(k)}});const mx=Math.max(...g.map(k=>pl.slots[k].sets));for(let j=0;j<mx;j++){const r=g.filter(k=>j<pl.slots[k].sets);r.forEach((k,p)=>Q.push({i:k,j,ss:p<r.length-1}))}}else{used.add(i);for(let j=0;j<sl.sets;j++)Q.push({i,j,ss:false})}});return Q.filter(q=>!((c.sets[q.i]||[])[q.j]||{}).ok)}
 function gcKg(c,q,sl){const row=c.sets[q.i]||[];if(row[q.j]&&row[q.j].kg)return row[q.j].kg;for(let k=q.j-1;k>=0;k--)if(row[k]&&row[k].kg)return row[k].kg;if(sl.bw)return'';return suggest(sl).kg||''}
-function gcRepTxt(sl){const ts=timedSecs(sl.reps),rg=parseRange(sl.reps),each=twoSided(sl)?gQ(' each side',' por lado'):'';if(ts)return ts>=60&&ts%60===0?gQ(ts/60+' minutes',ts/60+' minutos')+each:gQ(ts+' seconds',ts+' segundos')+each;if(rg)return(rg.lo===rg.hi?rg.hi:gQ(rg.lo+' to '+rg.hi,rg.lo+' a '+rg.hi))+gQ(' reps',' repeticiones')+each;return sl.reps}
+function gcRepTxt(sl){const ts=timedSecs(sl.reps),rg=parseRange(sl.reps),each=twoSided(sl)?gQ(' each side',' por lado'):'';if(ts)return ts>=60&&ts%60===0?gQ(ts/60+' minutes',ts/60+' minutos')+each:gQ(ts+' seconds',ts+' segundos')+each;if(rg)return(rg.lo===rg.hi?rg.hi:gQ(rg.lo+' to '+rg.hi,rg.lo+' a '+rg.hi))+gQ(' reps',' repeticiones')+each;const dm=String(sl.reps).match(/^(\d+)m$/);if(dm)return dm[1]+gQ(' metres',' metros');return sl.reps}
 function gcRefresh(i){if(tab!=='today')return;const c=st.cur;if(i!=null&&st.focus&&c)c.fi=i;const y=scrollY;rToday();if(i!=null){const e=$('exc'+i);if(e)e.scrollIntoView({block:'start'});else scrollTo(0,y)}else scrollTo(0,y)}
 async function gcCount(n,ms,label){const o=gcO();for(let r=1;r<=n;r++){gcSet(label,r+' / '+n,'');if(o.count)pwSay(r===n&&n>2?gQ(r+', last one',r+', la última'):r);else pwBeep(660,60);if(await gcW(ms))return true}return false}
 async function gcClock(sec,label,sub,opts){opts=opts||{};const S=window.PWSPEED||1;let end=Date.now()+sec*1000/S,said10=false,half=false;
@@ -2210,7 +2210,7 @@ async function gcClock(sec,label,sub,opts){opts=opts||{};const S=window.PWSPEED|
   gcSet(label,left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left,sub);
   if(opts.half&&!half&&left<=sec/2){half=true;pwBeep(660,250);pwSay(gQ('Switch sides','Cambia de lado'))}
   if(left===10&&!said10&&sec>=20){said10=true;pwSay(gQ('10 seconds','10 segundos'))}if(left<=3)pwBeep(880,90);
-  const t0=Date.now();await gcW(1000);if(GC.pause){end+=Date.now()-t0}}
+  const h0=GC.held||0;if(await gcW(Math.min(1000,Math.max(100,(end-Date.now())*S)),true))return true;end+=(GC.held||0)-h0}
  return false}
 async function gcGD(k){const c=st.cur;if(!c)return;const w=c.day==='T'?'full':((PROG[c.prog]||{}).days||{})[c.day]?.w||'full';let L;try{L=GP.list(c,k,w)}catch(e){return}const from=L.findIndex((_,i)=>!(c[k]||{})[i]);if(from<0)return;
  gcSet(k==='warm'?gQ('🔥 Warm-up','🔥 Calentamiento'):gQ('🧘 Stretch','🧘 Estiramientos'),'');GD.start(k,from);
@@ -2235,14 +2235,14 @@ async function gcRun(){const o=gcO();let c=st.cur;const pl=curPlan(c);
    if(o.tips&&!tipped[sl.id]){tipped[sl.id]=1;await gcSpeak(gcN(E[3]))}
    if(prev==null||!GC.restedInto){pwSay(gQ(`Get set up. Starting in ${o.setup} seconds.`,`Prepárate. Empezamos en ${o.setup} segundos.`));await gcClock(o.setup,gQ('Get set up','Prepárate')+': '+name,gcRepTxt(sl)+(kg?' · '+kg+' kg':''))}}
   else if(newEx)gcRefresh(q.i);
-  GC.restedInto=false;GC.log=null;gcSet(name,'',gQ('Set ','Serie ')+(q.j+1)+' / '+sl.sets+(kg?' · '+kg+' kg':''),true);pwBeep(990,250);
-  await gcSpeak(gQ(`${name}. Set ${q.j+1} of ${sl.sets}. ${ts?gcRepTxt(sl):(rg?rg.hi+' reps'+(two?' each side':''):sl.reps)}${kgT}. Go!`,`${name}. Serie ${q.j+1} de ${sl.sets}. ${ts?gcRepTxt(sl):(rg?rg.hi+' repeticiones'+(two?' por lado':''):sl.reps)}${kgT}. ¡Vamos!`));
+  GC.skip=false;GC.add=0;GC.restedInto=false;GC.log=null;gcSet(name,'',gQ('Set ','Serie ')+(q.j+1)+' / '+sl.sets+(kg?' · '+kg+' kg':''),true);pwBeep(990,250);
+  await gcSpeak(gQ(`${name}. Set ${q.j+1} of ${sl.sets}. ${ts?gcRepTxt(sl):(rg?rg.hi+' reps'+(two?' each side':''):gcRepTxt(sl)+', press skip when you finish')}${kgT}. Go!`,`${name}. Serie ${q.j+1} de ${sl.sets}. ${ts?gcRepTxt(sl):(rg?rg.hi+' repeticiones'+(two?' por lado':''):gcRepTxt(sl)+', pulsa saltar cuando acabes')}${kgT}. ¡Vamos!`));
   const lab=name+' · '+gQ('set ','serie ')+(q.j+1)+'/'+sl.sets;
   if(ts)await gcClock(ts*(two?2:1),lab,kg?kg+' kg':'',{half:two});
-  else if(rg){const ms={s:4000,n:3000,f:2200}[o.tempo]||3000;let sk=await gcCount(rg.hi,ms,lab+(two?' · '+gQ('first side','primer lado'):''));if(two&&!sk){pwBeep(660,250);await gcSpeak(gQ('Switch sides.','Cambia de lado.'));await gcCount(rg.hi,ms,lab+' · '+gQ('second side','segundo lado'))}}
+  else if(rg){const ms=/^(jj|mtc|flutter|rope)$/.test(sl.id)?({s:2000,n:1500,f:1200}[o.tempo]||1500):({s:4000,n:3000,f:2200}[o.tempo]||3000);let sk=await gcCount(rg.hi,ms,lab+(two?' · '+gQ('first side','primer lado'):''));if(two&&!sk){pwBeep(660,250);await gcSpeak(gQ('Switch sides.','Cambia de lado.'));await gcCount(rg.hi,ms,lab+' · '+gQ('second side','segundo lado'))}}
   else await gcClock(workSecs(sl.reps,sl.note),lab,sl.reps);
   pwBeep(1047,200);
-  c=st.cur;if(!c)return;const row=(c.sets[q.i]=c.sets[q.i]||[]),x=(row[q.j]=row[q.j]||{});x.kg=x.kg||String(kg||'');x.reps=x.reps||(ts?sl.reps:(rg?String(rg.hi):''));x.ok=true;if(!c.t0)c.t0=Date.now();c.tl=Date.now();
+  c=st.cur;if(!c)return;GC.skip=false;const row=(c.sets[q.i]=c.sets[q.i]||[]),x=(row[q.j]=row[q.j]||{});x.kg=x.kg||String(kg||'');x.reps=x.reps||(ts?sl.reps:(rg?String(rg.hi):''));x.ok=true;if(!c.t0)c.t0=Date.now();c.tl=Date.now();
   if(x.kg)for(let k=q.j+1;k<sl.sets;k++){row[k]=row[k]||{};if(!row[k].ok&&!row[k].kg)row[k].kg=x.kg}save();gcRefresh();
   prev=q;const nx=Q[n+1];if(!nx)break;const nsl=pl.slots[nx.i],nname=gcN(EX[nsl.id][0]);
   GC.log={i:q.i,j:q.j};
@@ -2270,7 +2270,7 @@ document.addEventListener('change',e=>{const t=e.target,o=gcO(),m={gct:['tempo',
 document.addEventListener('input',e=>{const t=e.target;if((t.id!=='gckg'&&t.id!=='gcrp')||!GC.log||!st.cur)return;const c=st.cur,L=GC.log,row=(c.sets[L.i]=c.sets[L.i]||[]),x=(row[L.j]=row[L.j]||{});
  if(t.id==='gcrp')x.reps=t.value;else{x.kg=t.value;const n=curPlan(c).slots[L.i].sets;for(let k=L.j+1;k<n;k++){row[k]=row[k]||{};if(!row[k].ok)row[k].kg=t.value}}save()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gc]');if(!b)return;e.stopPropagation();const a=b.dataset.gc;
- if(a==='start')gcStart();else if(a==='stop')gcStop();else if(a==='skip'){GC.skip=true;if(GD.s&&GD.s.ph!=='done'){GD.s.paused=false;GD.s.end=Date.now();GD.tick()}}else if(a==='add')GC.add+=30;
+ if(a==='start')gcStart();else if(a==='stop')gcStop();else if(a==='skip'){GC.skip=true;GC.pause=false;try{speechSynthesis.cancel()}catch(x){}if(GD.s&&GD.s.ph!=='done'){GD.s.paused=false;GD.s.end=Date.now();GD.tick()}}else if(a==='add')GC.add+=30;
  else if(a==='pause'){GC.pause=!GC.pause;try{GC.pause?speechSynthesis.pause():speechSynthesis.resume()}catch(x){}gcDraw(true)}},true);
 /* ===== Daily 100: hands-free coach ===== */
 function c1Co(){st.c1co=Object.assign({what:'both',reps:25,rest:60},st.c1co||{});return st.c1co}
@@ -2645,7 +2645,7 @@ function mwCard(){const M=mwSt(),es=C1ES(),T=(a,b)=>es?b:a,td=iso(new Date()),D=
  const strip=D.map((d,i)=>{const kk=M.plan[i],ok=mwDone(kk,d),cur=i===ti;return `<div style="text-align:center;padding:6px 0;border-radius:12px;${cur?'outline:2px solid #1d4ed8;':''}${ok?'background:#16a34a33':''}"><div style="font-size:11px;font-weight:800;opacity:.75">${wd[i]}</div><div style="font-size:22px;line-height:1.2">${(MWO[kk]||MWO.rest)[0]}</div><div style="font-size:12px;height:14px">${ok?'✅':d<td&&kk!=='rest'?'·':''}</div></div>`}).join('');
  const c1=(st.d100||{})[td]||{},pu=c1.pu||0,su=c1.su||0,hund=OWN()||Object.keys(st.d100||{}).length>0;
  let act='';
- if(k==='gym')act=dn?`<p style="margin:0;font-weight:700">✅ ${T('Gym done today. Great work!','Gimnasio hecho hoy. ¡Buen trabajo!')}</p>`:`<p class="sub" style="margin:0">${T('Your workout is below – press 🎧 Start hands-free workout.','Tu entreno está abajo: pulsa 🎧 Empezar entreno manos libres.')}</p>`;
+ if(k==='gym')act=dn?`<p style="margin:0;font-weight:700">✅ ${T('Gym done today. Great work!','Gimnasio hecho hoy. ¡Buen trabajo!')}</p>`:st.cur&&st.cur.day==='T'?`<p class="sub" style="margin:0">${T('Fitness test day – your test is below.','Día de prueba física: tu prueba está abajo.')}</p>`:`<p class="sub" style="margin:0">${T('Your workout is below – press 🎧 Start hands-free workout.','Tu entreno está abajo: pulsa 🎧 Empezar entreno manos libres.')}</p>`;
  else if(k==='boxclass')act=dn?`<p style="margin:0;font-weight:700">✅ ${T('Boxing class done. Well done, champ!','Clase de boxeo hecha. ¡Muy bien, campeón!')}</p><button type="button" class="btn" style="margin-top:6px" data-mwundo="1">↩️ ${T('Undo','Deshacer')}</button>`:`<button type="button" class="btn pri" style="width:100%;font-size:17px;padding:12px;background:#16a34a;border-color:#16a34a;color:#fff" data-mwwent="1">✅ ${T('I went to boxing','Fui a boxeo')}</button><p class="sub" style="margin:8px 0 4px">${T('Can’t make the class? Do one of these instead:','¿No puedes ir a clase? Haz uno de estos:')}</p><div class="grid2"><button type="button" class="btn" data-hub="box">🥊 ${T('Boxing at home','Boxeo en casa')}</button><button type="button" class="btn" data-mwcirc="1">🔥 ${T('Belly-fat circuit','Circuito barriga')}</button></div>`;
  else if(k==='rest')act=`<p class="sub" style="margin:0">${hund?T('Rest and recover. A walk is great. Still do your Daily 100.','Descansa y recupera. Caminar es genial. Haz igualmente tus 100 al día.'):T('Rest and recover. A walk is great.','Descansa y recupera. Caminar es genial.')}</p>`;
  else act=dn?`<p style="margin:0;font-weight:700">✅ ${T('Done today!','¡Hecho hoy!')}</p>`:`<button type="button" class="btn pri" style="width:100%;font-size:17px;padding:12px;background:#1d4ed8;border-color:#1d4ed8;color:#fff" ${k==='circ'?'data-mwcirc="1"':`data-hub="${o[3]}"`}>${o[0]} ${T('Start','Empezar')}: ${es?o[2]:o[1]}</button>`;
