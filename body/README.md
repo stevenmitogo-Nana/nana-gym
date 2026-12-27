@@ -1,1 +1,1 @@
-Body shapes made from the MakeHuman base mesh and targets (makehumancommunity/makehuman), released under CC0 1.0.
+Body, skin, hair, clothes, shoes and eyes: MakeHuman assets, released under CC0 1.0 (public domain) by Data Collection AB, Joel Palmius and Jonas Hauquier; bun hairstyle by RehmanPolanski (MakeHuman community asset pack hair01, CC0 1.0). Packaged via ara3d-data (CC0 1.0).
