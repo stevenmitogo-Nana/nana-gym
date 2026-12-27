@@ -4066,6 +4066,23 @@ function musCard(){const es=C1ES(),n=musWeek(),tot=Object.values(n).reduce((a,b)
  ${MG.map(g=>{const v=n[g[0]],c=v>=10?'#16a34a':v>=6?'#f59e0b':'#dc2626';return`<div style="display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:6px 0"><span>${g[2]} ${g[es?1:0]}</span><div style="height:12px;border-radius:7px;background:#8883;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,v/20*100)}%;background:${c}"></i></div><b style="text-align:right">${v}</b></div>`}).join('')}
  <p style="margin:10px 0 0;font-weight:700">${!tot?(es?'Aún no hay series esta semana – ¡a entrenar!':'No sets logged this week yet – let’s go!'):low.length?(es?'⚠️ Poco trabajo esta semana: ':'⚠️ Needs more work this week: ')+low.join(', '):(es?'✅ ¡Semana equilibrada!':'✅ Nicely balanced week!')}</p></section>`}
 const _rHistM=rHist;rHist=function(){_rHistM();const v=$('view');if(v)v.insertAdjacentHTML('afterbegin',musCard())};
+/* ===== Today: everything that is not the gym workout opens and closes with one tap ===== */
+{const c=document.createElement('style');c.textContent='.fdh{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0;padding:0;background:none;border:0;color:inherit;font:inherit;font-size:18px;font-weight:800;text-align:left;cursor:pointer}.fdh>span{flex:1;min-width:0}.fdh:after{content:"";flex:none;width:11px;height:11px;margin:0 6px 4px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(-135deg) translate(-3px,-3px);transition:transform .15s}.shut>.fdh:after{transform:rotate(45deg)}.fdh.s{font-size:16px;font-weight:700;border-top:1px solid #8883;margin-top:10px}.tfx{display:none!important}.tfold.shut>*:not(.fdh):not(.tfkp){display:none!important}section.tfold.shut{padding-top:6px;padding-bottom:6px}section.tfold.shut:has(>.tfkp){padding-top:14px}';document.head.appendChild(c)}
+function fdGet(){try{return JSON.parse(localStorage.getItem('ng-fold')||'{}')}catch(e){return{}}}
+function foldIt(el,key,title,keep,open){if(!el||el.classList.contains('tfold'))return;const m=fdGet(),op=key in m?!!m[key]:!!open;el.classList.add('tfold');el.classList.toggle('shut',!op);
+ const b=document.createElement('button');b.type='button';b.className='fdh'+(keep?' s':'');b.dataset.tfold=key;b.setAttribute('aria-expanded',op);const t=document.createElement('span');b.appendChild(t);let at=null;
+ if(keep)[...el.children].forEach(x=>{if(x.matches(keep)){x.classList.add('tfkp');at=x}});
+ if(title)t.textContent=title;else{const h=el.querySelector('h3');if(!h){el.classList.remove('tfold','shut');return}t.textContent=h.textContent;h.classList.add('tfx')}
+ if(at)at.after(b);else el.prepend(b)}
+function tdFold(){if(tab!=='today')return;const v=$('view');if(!v)return;const T=bxQ,mw=$('mwcard'),gym=!$('tdgym');
+ if(mw&&!mw.classList.contains('tfold')){foldIt(mw,gym?'mwg':'mwx','','',!gym);const g=mw.querySelector(':scope>p:not(.sub)'),b=mw.querySelector('.fdh');if(g&&b&&/👋/.test(g.textContent)){g.classList.add('tfkp');mw.prepend(g)}}
+ foldIt($('profcard'),'prof');foldIt($('wkcard'),'wk','📊 '+T('My results this week','Mis resultados de la semana'));
+ const he=v.querySelector(':scope>section>.hero');if(he)foldIt(he.parentElement,'opt',T('Change workout, gym or home','Cambiar entreno, gimnasio o casa'),'.hero',!gym);
+ const gc=$('gccard');if(gc&&gc.querySelector('[data-gc="start"]'))foldIt(gc,'gc',T('How it works and settings','Cómo funciona y ajustes'),'[data-gc="start"]');
+ v.querySelectorAll('.card>[data-gd="go"]').forEach(x=>{const k=x.dataset.k,c=x.parentElement,n=c.querySelectorAll('ul.list>li').length;if(n)foldIt(c,'l'+k,k==='warm'?T('See the '+n+' warm-up moves','Ver los '+n+' ejercicios de calentamiento'):T('See the '+n+' stretches','Ver los '+n+' estiramientos'),'[data-gd="go"]')});
+ foldIt($('fincard'),'fin',T('Finisher','Final'),'',true)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tfold]');if(!b)return;e.stopPropagation();const el=b.parentElement,op=el.classList.contains('shut');el.classList.toggle('shut',!op);b.setAttribute('aria-expanded',op);const m=fdGet();m[b.dataset.tfold]=op?1:0;try{localStorage.setItem('ng-fold',JSON.stringify(m))}catch(x){}},true);
+{const go=()=>{try{tdFold()}catch(e){console.error(e)}};new MutationObserver(go).observe($('view'),{childList:true,subtree:true});setTimeout(go,60)}
 /* ===== Tidy Today: plan first, workout second, everything else folded ===== */
 function tdTidy(){try{const v=$('view');if(!v||tab!=='today')return;const es=C1ES(),T=(a,b)=>es?b:a;
  const qk=v.querySelector(':scope>section.qk'),body=$('tdmorebody');
